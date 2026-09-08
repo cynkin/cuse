@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/CompUse.iml" filepath="$PROJECT_DIR$/.idea/CompUse.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/cuse.iml" filepath="$PROJECT_DIR$/.idea/cuse.iml" />
     </modules>
   </component>
 </project>
