@@ -12,6 +12,10 @@ and `.png`. Setup: planner `qwen3:8b` at `PLANNER_CTX` 4096, vision MAI-UI Q6_K 
 
 ## 1. popup — the planner tries Subscribe instead of closing the pop-up
 
+**Passed on the first run after reflection was added (`1ab306d`):** reflection
+said "a modal popup is blocking the email field ... click No thanks", and it did.
+Keep this open until it has passed a few more times.
+
 `py .\scripts\bench.py --task popup` — 0/1 on the last run (it passed the run
 before, when it clicked "No thanks").
 
@@ -117,6 +121,19 @@ ticked" on a form with only a newsletter box), and the vision model is known to
 say yes to exactly that claim (`check_models.py`, verifier "known limit"). A
 safer shape may be to re-check only steps skipped at the stuck limit while
 clicks were being reported as covered, or only field-content steps, never ticks.
+
+## 7. cookies — the banner is never named, so reflection guesses a pop-up
+
+See `docs/handoff-fable.md`, section A: reflection told it to press "No thanks or
+Close", a `look` for "a pop-up" got "no pop-up", and both steps were skipped.
+Suggested fix: name the buttons now on the page in the covered-click note.
+
+## 8. wizard — the confirmation dialog after Save order goes unnoticed
+
+See `docs/handoff-fable.md`, section B: the click opened "Save this order?", the
+planner kept looking for Save order, and reflection decided the order was already
+saved and said to go Back. Suggested fix: after an action that moved the screen
+and ticked nothing, name the controls that newly appeared.
 
 ## Ideas for later: training the models on these tasks
 
