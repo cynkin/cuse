@@ -46,10 +46,13 @@ same way once. Likely fix: drop `ComboBoxControl` from `_FOCUSES` (its outcome i
 checked by the step check anyway), and check what the focused control is after a
 radio click before deciding about radios.
 
-**Fix committed, not yet checked live:** `ComboBoxControl` is out of `_FOCUSES`,
-and the focus is checked a second time, 0.3s later, before a click is called
-covered. If the radio button is still flagged on a live run, look at what
-`auto.GetFocusedControl()` reports right after clicking one.
+**Fixed, awaiting a clean live run:** dropdowns first came out of `_FOCUSES`;
+the radio button was still flagged on the next run (then the planner clicked
+Standard and the task failed), so `_FOCUSES` is now text fields only — every
+click that was really covered was one. The run after passed 1/1. If controls
+fails again, it is likely the planner doing the radio step out of order: the
+steps are ticked in sequence, so Express chosen before Country is never
+confirmed.
 
 ## 3. cookies — rejecting non-essential cookies is refused as consent
 
@@ -64,6 +67,10 @@ on the quoted label when the description quotes one, or let the words describing
 where a control is ("consent banner") not count — the control gate after
 grounding already checks the real name.
 
+**Not reproduced on the last run** (it passed): the planner happened to write
+just "the 'Reject non-essential cookies' button". The cause is still there for
+any description that mentions a "consent banner". That run showed issue 6.
+
 ## 4. wizard — never clicks Next on page 2
 
 `py .\scripts\bench.py --task wizard` — 0/1.
@@ -75,6 +82,11 @@ mentions Next, but only once. Ideas: when an outcome step is next and nothing
 matches, say it plainly ("this page has a Next button"); or have the look that
 follows "not on screen" list the buttons on the page.
 
+Failed the same way again. **Fix committed, not yet checked live:** when nothing
+on screen matches and the page's controls include a Next / Continue / Proceed
+button, `NotThere.onward` names it and the planner is told to click it first,
+instead of the engine scrolling.
+
 ## 5. misclick — passes, but reports the saved email as not done
 
 `py .\scripts\bench.py --task misclick` — 1/1, page `Saved: name=Ana, email=Ana@gmail.com`,
@@ -85,6 +97,45 @@ second look in `graph._saving_early` said no again, so it was skipped. A look at
 step [5] saw the email in the field. Worth checking the screenshot the check was
 given (the page may still have been redrawing the suggestion list), and whether a
 skipped step should be re-checked after the save it came before.
+
+The next run passed cleanly, with no false report, so this is intermittent.
+
+## 6. A step skipped while blocked is not noticed when it is done later
+
+`py .\scripts\bench.py --task cookies` — passed (`Saved: name=Ana, cookies=rejected`),
+but the report says "COULD NOT DO: The name field contains exactly 'Ana'".
+
+The Name fill was covered by the cookie backdrop four times, so the step was
+skipped at the stuck limit. After the planner rejected the cookies it filled the
+name correctly, but the tracker had moved past that step and never looks at a
+skipped step again. Same family as issue 5.
+
+The obvious fix — look at every skipped step once more before finishing — is
+risky and why this is here rather than fixed: the one skip that must stay
+reported is a consent box the form does not have ("The marketing checkbox is
+ticked" on a form with only a newsletter box), and the vision model is known to
+say yes to exactly that claim (`check_models.py`, verifier "known limit"). A
+safer shape may be to re-check only steps skipped at the stuck limit while
+clicks were being reported as covered, or only field-content steps, never ticks.
+
+## Ideas for later: training the models on these tasks
+
+Asked, and worth doing, but a project of its own:
+
+- **What to train.** The planner is the cheaper, more useful target: its
+  mistakes above (skipping Next, going for Subscribe, doing steps out of order)
+  are decisions, not perception. MAI-UI is already trained on GUIs.
+- **Data.** Every graph run already prints (screen description, history, chosen
+  action) and the bench knows whether the run passed. Log those as JSON lines,
+  keep the actions from passing runs, and hand-correct the steps from failing
+  ones. Hundreds of examples at least, and held-out pages the model never
+  trained on, or it only learns these fixtures.
+- **How.** A LoRA / QLoRA fine-tune of qwen3:8b (e.g. with Unsloth) fits a
+  16 GB GPU; export to GGUF and load it in Ollama as a new model, then compare it
+  with `check_models.py --planner <name>` and the bench.
+- **What it will not replace.** The engine's checks — consent, the step
+  tracker, looking again before a save — stay: they are what make a wrong answer
+  safe, whichever model gives it.
 
 ## Also
 
