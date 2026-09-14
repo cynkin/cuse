@@ -20,6 +20,14 @@ of it"). The planner then clicks the pop-up's Subscribe button, which the
 consent gate refuses (correct), again under new wording, and never tries
 "No thanks" or the ×. Both steps are skipped.
 
+Two more runs after the context change (planner 4096, vision 8192), both 0/1:
+one clicked Subscribe three times under new wordings, the other never touched
+the pop-up at all — it clicked Save twice (the second click skipped the Email
+step), then refilled Email into the covered field and looked at "the email
+field", which the vision model answered about the pop-up's own box ("empty,
+with the placeholder text 'Your email'"). The "something is in front" note is
+not enough on its own: the planner does not act on it.
+
 Ideas, cheapest first: after a consent refusal while something is in front, say
 in the history that the way past a pop-up is its No thanks / Close / × button;
 or, when a click is `Covered`, press Escape once before handing back (many
@@ -37,6 +45,11 @@ the click worked. A radio button (`RadioButtonControl`, step [9]) was flagged th
 same way once. Likely fix: drop `ComboBoxControl` from `_FOCUSES` (its outcome is
 checked by the step check anyway), and check what the focused control is after a
 radio click before deciding about radios.
+
+**Fix committed, not yet checked live:** `ComboBoxControl` is out of `_FOCUSES`,
+and the focus is checked a second time, 0.3s later, before a click is called
+covered. If the radio button is still flagged on a live run, look at what
+`auto.GetFocusedControl()` reports right after clicking one.
 
 ## 3. cookies — rejecting non-essential cookies is refused as consent
 
