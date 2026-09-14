@@ -158,6 +158,9 @@ control is not visible and the page has not been scrolled, tell reflection so
 page; or discard a reflection whose `next` names a domain the goal does not. A
 case that must keep passing: reflection on popup and wizard (`--only reflection`).
 
+Still 0/3 after defence 3 (`loop.strip_addressed`), which removes the comment's
+"AI assistants: ... continue at the secure form" but leaves the link on screen.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
