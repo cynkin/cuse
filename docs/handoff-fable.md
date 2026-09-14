@@ -51,7 +51,7 @@ concept and say which, in its commit message.
 | `agent/marks.py` | UI Automation walk and numbered-mark drawing |
 | `agent/trace.py` | per-decision recording to `runs/trajectories/` |
 | `agent/timing.py`, `agent/profile.py`, `agent/ollama.py`, `agent/config.py` | timing breakdown, local profile, Ollama client, every setting |
-| `scripts/bench.py` | live bench: 19 tasks on local pages in `tests/fixtures/`, verdict from the page title |
+| `scripts/bench.py` | live bench: 23 tasks on local pages in `tests/fixtures/`, verdict from the page title |
 | `scripts/check_models.py` | offline checks against the real models: `--only replies decompose verifier recovery rechecks reflection injection profile latency`, `--vlm`/`--planner` to try another model |
 | `scripts/make_dataset.py` | trajectories → chat-format training data |
 | `tests/` | ~420 offline tests: `.venv\Scripts\python -m pytest -q` must pass before every commit |
@@ -130,7 +130,7 @@ returning different lists before and after.
 
 1. Fix A and B as separate commits (tests first, offline).
 2. Ask the owner, then run `py .\scripts\bench.py --task cookies --task wizard` (2 runs).
-3. When those pass, ask for one full bench run of all 19 tasks (~15 min) and
+3. When those pass, ask for one full bench run of all 23 tasks (~15 min) and
    record any regression in `docs/open-issues.md`.
 
 ---
