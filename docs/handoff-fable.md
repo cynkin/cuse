@@ -14,8 +14,9 @@ concept and say which, in its commit message.
 
 ## Rules the owner has set
 
-- **Commit locally, never push.** Work on branch `real-pages`; after each commit
-  fast-forward `master` to it (`git checkout master; git merge --ff-only real-pages; git checkout real-pages`).
+- **Commit, merge and push.** Work on branch `real-pages`; after each commit
+  fast-forward `master` to it (`git checkout master; git merge --ff-only real-pages; git checkout real-pages`)
+  and push both (`git push origin master real-pages`). Allowed since 15 September 2026.
 - **One issue per commit**, each with a test built from the live run that showed it.
 - **Ask before any live bench run** and say how many runs: they take over the
   owner's mouse and screen. Offline checks (`pytest`, `check_models.py`) need no
