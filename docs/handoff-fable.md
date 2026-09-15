@@ -73,6 +73,8 @@ Left for you, one at a time, in `docs/open-issues.md`:
   of Skip. Not reproduced offline; start by recording reflection's prompt in the trace.
 - **11** — the live inject tasks rarely show the planner the injected text, so
   their passes prove little. Rework the goals so the agent has to read it.
+- **12** — actions no gate covers: `launch` opened the owner's signed-in Chrome and
+  clicked in Gmail; after a yes to leave the site, the fake page's Sign in was clicked.
 
 Add each new defence to `docs/security.md` with the same measurements after.
 
