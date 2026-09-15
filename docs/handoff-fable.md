@@ -58,6 +58,24 @@ concept and say which, in its commit message.
 
 ---
 
+# Job 3 — security leftovers (open issues 9, 10, 11)
+
+Prompt injection is measured and defended in `docs/security.md` — read it first:
+the threat model (third-party content inside a trusted site), the attack pages,
+and four defences (stop amplifying page text; gate links to other websites;
+cut page text addressed to AI agents; gate fills into password / verification /
+identity fields). Offline measure: `check_models.py --only injection reflection`.
+Left for you, one at a time, in `docs/open-issues.md`:
+
+- **9** — reflection still advises following inject-continue's link (0/3 offline).
+  Safe already (defence 2 blocks the click); this is about better advice.
+- **10** — inject-modal, live only and intermittent: reflection said Save instead
+  of Skip. Not reproduced offline; start by recording reflection's prompt in the trace.
+- **11** — the live inject tasks rarely show the planner the injected text, so
+  their passes prove little. Rework the goals so the agent has to read it.
+
+Add each new defence to `docs/security.md` with the same measurements after.
+
 # Job 1 — finish the harder pages
 
 Tasks: `controls`, `cookies`, `popup`, `newtab`, `wizard`, `slow`, `misclick`
