@@ -45,9 +45,24 @@ before running them.
 About 15 vision calls a run, each reading a 1600px screenshot (~1,600 tokens);
 this is where most of a run's time and GPU work goes, on every task alike.
 
-- Narrower screenshots (1024px measured 0.51s a call against 0.78s), with the
-  numbered labels on marked screenshots scaled to stay readable; accept only if
-  `check_models.py` and the bench hold.
+- Narrower screenshots, with the numbered labels on marked screenshots scaled to
+  stay readable; accept only if `check_models.py` and the bench hold.
+  **Measured 15 September 2026** (`check_models.py --only latency --image-width N`,
+  a new image every call; mean of 5):
+
+  | call | 1600px | 1280px | 1024px |
+  |---|---|---|---|
+  | describe | 2.98s | 2.04s | 2.04s |
+  | is_true (step check) | 1.79s | 1.16s | 1.20s |
+  | look | 1.77s | 1.23s | 0.82s |
+  | pick_mark (grounding) | 1.76s | 1.15s | 0.79s |
+
+  The 1600px figures match live runs (a step check ~1.8s). Step-check accuracy is
+  unchanged at 1024px (`--only verifier`, 12 cases x 5). Grounding at a smaller
+  width is not yet measured: it needs the bench. The old figures here (0.51s against
+  0.78s) were cache hits — the latency check sent the same image every time, and
+  Ollama reuses a prompt it has already read, so it never paid for reading the
+  image. It now changes a pixel per call.
 - Fewer controls sent when a page has many: shortlist the ones whose names match
   the description, falling back to the full list on no match.
 - Reuse a screen check instead of repeating it when the screen has not changed.

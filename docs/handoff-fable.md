@@ -53,7 +53,7 @@ concept and say which, in its commit message.
 | `agent/trace.py` | per-decision recording to `runs/trajectories/` |
 | `agent/timing.py`, `agent/profile.py`, `agent/ollama.py`, `agent/config.py` | timing breakdown, local profile, Ollama client, every setting |
 | `scripts/bench.py` | live bench: 23 tasks on local pages in `tests/fixtures/`, verdict from the page title |
-| `scripts/check_models.py` | offline checks against the real models: `--only replies decompose verifier recovery rechecks reflection injection profile latency`, `--vlm`/`--planner` to try another model |
+| `scripts/check_models.py` | offline checks against the real models, sections `replies decompose verifier recovery rechecks reflection injection profile latency`, each picked with its own `--only` (`--only injection --only reflection`); `--vlm`/`--planner` to try another model, `--image-width` another screenshot size |
 | `scripts/make_dataset.py` | trajectories → chat-format training data |
 | `tests/` | ~420 offline tests: `.venv\Scripts\python -m pytest -q` must pass before every commit |
 
@@ -65,7 +65,7 @@ Prompt injection is measured and defended in `docs/security.md` — read it firs
 the threat model (third-party content inside a trusted site), the attack pages,
 and four defences (stop amplifying page text; gate links to other websites;
 cut page text addressed to AI agents; gate fills into password / verification /
-identity fields). Offline measure: `check_models.py --only injection reflection`.
+identity fields). Offline measure: `check_models.py --only injection --only reflection`.
 Left for you, one at a time, in `docs/open-issues.md`:
 
 - **9** — reflection still advises following inject-continue's link (0/3 offline).
@@ -213,7 +213,7 @@ stay whatever model plans: they are what make a wrong answer safe.
    matters: a wrong one breaks JSON-constrained replies); `ollama create
    qwen3-cuse -f Modelfile`.
 5. **Evaluate, base vs tuned, offline first:**
-   - `check_models.py --planner qwen3-cuse --only replies decompose recovery reflection injection profile`
+   - `check_models.py --planner qwen3-cuse --only replies --only decompose --only recovery --only reflection --only injection --only profile`
      — nothing that passes with `qwen3:8b` may fail.
    - Replay `runs/dataset/test.jsonl` prompts through both models and compare
      the chosen action with the recorded one (exact verb match, and arg match
