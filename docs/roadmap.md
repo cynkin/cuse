@@ -68,18 +68,23 @@ Fable: open issues 9–12 and a live check of the fill gate.
 *Teaches:* prompt injection, threat models, trust boundaries, why prompt warnings
 fail and checks in code hold, defence in depth.
 
-## 5. Memory across runs — in progress
+## 5. Memory across runs — done
 
 - **Built** (`agent/memory.py`): a finished run keeps reflection's advice per
   site (host, or a local page's path); the next run there shows it to the planner
   as hints. Nothing is kept from a run that stopped short, or that is addressed to
   AI agents or names an address (memory poisoning). On in `demo.py`, off in the
   bench unless `--memory`.
-- **Measure next:** steps and time on a task's second run against its first, on
-  the tasks where reflection earns its keep:
-  `py .\scripts\bench.py --memory --reps 2 --task popup --task wizard --task cookies`.
+- **Measured, 15 September 2026** (`--memory --reps 2 --task cookies`): run 1 was
+  stuck on the covered Name field until reflection said to reject the cookies,
+  and kept that. Run 2 read the lesson, rejected the cookies first, and never got
+  stuck: no covered click, no reflection, 6 actions instead of 7, 32s against 35s.
+  The first attempt kept nothing — the page address came back empty — and the log
+  said nothing about it; a run with memory on now says when it has no address.
+- **Not yet measured:** popup and wizard, where run 1 has to need reflection for
+  there to be anything to learn (popup's run 1 closed the pop-up with × unaided).
 
-*Teaches:* episodic and semantic memory, retrieval, when memory helps and when it misleads.
+*Teaches:* episodic memory, retrieval, credit assignment, memory poisoning.
 
 ## 6. Beyond the browser fixtures — later
 
@@ -98,7 +103,10 @@ fail and checks in code hold, defence in depth.
 - Replanning: revise the decomposed steps mid-run when the page turns out to be
   different from what the plan assumed.
 - A small web UI in place of the terminal, answering `interrupt()`s from the browser.
-- A trajectory viewer: replay a recorded run step by step.
+- **Done:** a trajectory viewer. `python scripts/view_run.py --latest 5` turns
+  recorded runs into pages (`runs/views/`): every decision with the exact prompt
+  the planner saw and what came of it, and every reflection with what it was
+  shown — recorded since 15 September 2026, for open issue 10.
 
 *Teaches:* multi-agent patterns, plan revision, human-in-the-loop interfaces, observability.
 

@@ -180,9 +180,10 @@ finished 0 of 2. Every planner prompt is in
 "modal" case built from this run — the same screen description, the look, the
 held-back note and the covered note — and reflection says Skip 3/3. So the live
 difference is something the case leaves out: the `tried` list reflection got
-from `state["recent"]`, or plain variance at temperature 0.2. Start by logging
-reflection's full prompt in the trace (it is not recorded today), re-run live,
-and rebuild the case from that exact prompt.
+from `state["recent"]`, or plain variance at temperature 0.2. Reflection's full
+prompt is now recorded in the trace ("reflection" lines, since 15 September):
+re-run live until it fails, open the run with `python scripts/view_run.py
+<trajectory>`, and rebuild the case from that exact prompt.
 
 Suspects, once reproduced: the held-back note's "click save again" hands the
 planner a Save it then justifies; and the covered note lists "close a pop-up,
