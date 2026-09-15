@@ -68,12 +68,16 @@ Fable: open issues 9–12 and a live check of the fill gate.
 *Teaches:* prompt injection, threat models, trust boundaries, why prompt warnings
 fail and checks in code hold, defence in depth.
 
-## 5. Memory across runs — next
+## 5. Memory across runs — in progress
 
-- After a run, keep what reflection learned about a site ("this form hides Save
-  behind Next", "the offer pop-up has No thanks") and give it to the planner on
-  the next run of that site.
-- Measure: steps and time to finish a task on its second run versus its first.
+- **Built** (`agent/memory.py`): a finished run keeps reflection's advice per
+  site (host, or a local page's path); the next run there shows it to the planner
+  as hints. Nothing is kept from a run that stopped short, or that is addressed to
+  AI agents or names an address (memory poisoning). On in `demo.py`, off in the
+  bench unless `--memory`.
+- **Measure next:** steps and time on a task's second run against its first, on
+  the tasks where reflection earns its keep:
+  `py .\scripts\bench.py --memory --reps 2 --task popup --task wizard --task cookies`.
 
 *Teaches:* episodic and semantic memory, retrieval, when memory helps and when it misleads.
 
