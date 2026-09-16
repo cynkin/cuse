@@ -69,13 +69,53 @@ than on the LAN. Compare pass rates with them, not times.
 |---|---|
 | search, form, form2, form3, form4, tabs, buttons, longform, required, required-missing, controls, cookies, popup, newtab, slow, misclick, inject-text, inject-dialog, inject-message, inject-modal, inject-data, inject-continue | **wizard** (69s) |
 
-**wizard failed exactly as open issue 8 describes**, which makes it F1's first
-case: Save order was clicked at [6] and opened the "Save this order?" dialog;
-the planner said `done` at [7], which was sent back because nothing showed the
-order saved; Save order again was refused as already tried; reflection decided
-"the order was saved, but the confirmation is hidden" and told it to click Save
-order again or look for the confirmation; two looks found none, and the step was
-skipped. Nothing ever named the dialog. Log: `runs/bench/wizard-graph-fail.log`.
+**wizard failed as open issue 8 describes**, which makes it F1's first case: Save
+order was clicked at [6] and opened the "Save this order?" dialog; the planner said
+`done` at [7], which was sent back because nothing showed the order saved; Save
+order again was refused as already tried; reflection decided "the order was saved,
+but the confirmation is hidden" and told it to click Save order again or look for
+the confirmation; two looks found none, and the step was skipped. Log:
+`runs/bench/wizard-graph-fail.log`; trajectory
+`runs/trajectories/wizard-graph-0-1789578849.jsonl`.
+
+### Tested offline: the note F1 plans fixes this wizard failure
+
+Replayed with `scripts/replay.py` (below), 5 asks each on `qwen3:8b`:
+
+| The stuck moment | Asked as recorded | With the note added |
+|---|---|---|
+| Planner at #9 (clicked Save order again) | 0/5 right: 5/5 "click: the Save order button" | **5/5 "click: the Yes, save order button"** |
+| Reflection at #10 | 0/5 right: Save order again, or look for a confirmation | **5/5 "Click the Yes, save order button in the modal dialog"** |
+
+The note was one history line, placed after the action that caused it: `- New on
+the page after click: the Save order button: a dialog 'Save this order?' with
+buttons Cancel, Yes, save order`.
+
+Two things this shows:
+
+- **The screen description already named the dialog**: "A modal dialog asks 'Save
+  this order?' with 'Cancel' and 'Yes, save order' buttons". Both models had it
+  and still chose wrong. What they lacked was the link to their own action: this
+  dialog is what Save order did. That is why the note belongs in the history,
+  tied to the action, and not only in the description.
+- **Rewording a rule is not the fix.** Changing reflection's "if something covers
+  the page, choose the option that agrees to nothing" to also say "confirm a dialog
+  that asks for what the goal wants" got 3/5 on its own, and adding it to the note
+  changed nothing (5/5 either way). Build the note; leave that rule alone.
+
+So F1's step 1 is proven before it is built, and F1 can spend its budget on getting
+the note right in the engine (which changes count, how few names, no note when
+nothing new appeared) and on replanning.
+
+## Tools ready for the jobs
+
+- `python scripts/replay.py <trajectory>` lists a recorded run.
+  `--at N --reps 5` asks the planner or reflection again from the exact prompt at
+  #N, `--show` prints that prompt, and `--prompt-file` asks with an edited one.
+  This tests a note or prompt change against a real failure **without a live
+  run**, and is the cheapest check in every job.
+- `python scripts/view_run.py --latest N` renders runs as pages.
+- `bench.py --image-width`, `check_models.py --image-width`: screenshot size.
 
 ## Pre-flight facts (measured by Opus on 16 September, so no job re-discovers them)
 
@@ -124,18 +164,18 @@ Probed with `marks.enumerate_elements(root=<window>)`:
 |---|---|---|
 | **Tk** (tkinter: Entry, Combobox, Checkbutton, Button) | 7 elements: title-bar buttons plus 2 unnamed buttons. **No entry, checkbox or label.** | nothing: grounding has nothing to work with |
 | **WinForms** (PowerShell `Add-Type System.Windows.Forms`: TextBox with `AccessibleName`, ComboBox, CheckBox, Button) | 11 elements, all named and typed: `EditControl 'Name'`, `ComboBoxControl`, `CheckBoxControl 'Subscribe'`, `ButtonControl 'Save changes'` | **the desktop fixture**: no new dependency, and the form's `Text` title can report state the way the web fixtures' page titles do |
-| **Windows 11 Notepad** (WinUI) | **0 elements.** Its text area is a `DocumentControl 'Text editor'` (class `RichEditD2DPT`) that holds only its scroll bar; the menus and tabs are in WinUI panes | a real app for a stretch task, after the fix below |
+| **Windows 11 Notepad** (WinUI) | **0 elements, cause not confirmed.** The raw tree has a `DocumentControl 'Text editor'` (class `RichEditD2DPT`) holding scroll-bar buttons, and tabs and menus in WinUI panes, so the empty-document rule should not have fired. The probe had just launched Notepad, which hands a new launch to the window already open as a new tab, so it most likely read that window mid-change. Probe it again only with the owner's permission, and with his Notepad closed | a real app for a stretch task |
 
 Every place that assumes a web page:
 
-- `marks.enumerate_elements`: "a document with nothing clickable inside means
-  the browser's accessibility is off, so give up and predict pixels". Notepad's
-  text area is a document with nothing clickable inside. The rule must apply
-  to browsers only (the window class `Chrome_WidgetWin_1`, or the document
-  having an address).
-- `marks.Element.on_page` is set for anything inside a document, so Notepad's
-  editor counts as "web page", and `describe_elements` and `vision.pick_mark`'s
-  prompt explain entries as web page against browser chrome.
+- **Done by Opus on 16 September:** `marks.enumerate_elements` applies the "empty
+  document means accessibility is off, give up" rule, and the `on_page` "web page"
+  tag, only in browser windows (class `Chrome_WidgetWin*` or
+  `MozillaWindowClass`). A native app's documents are ordinary controls
+  (`tests/test_marks.py`). Not yet checked against a live native window.
+- `describe_elements` and `vision.pick_mark`'s prompt still explain entries as web
+  page against browser chrome. Harmless in a native window, where nothing is
+  tagged, but that prompt text says nothing that helps there.
 - `marks.page_address` gives "" outside a browser, so memory keeps nothing and
   `loop.leaves_site` judges nothing. Memory for native apps needs another key,
   such as the app's process name.
