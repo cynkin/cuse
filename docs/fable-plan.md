@@ -298,8 +298,16 @@ signed-in Chrome and clicked around Gmail (issue 12).
 3. **Gate `launch`** (issue 12): an app the goal does not name needs a yes, and a
    browser launched by the agent always gets its own throwaway profile, never the
    owner's.
-4. **Desktop bench tasks.** A small WinForms app (see pre-flight: Tk is invisible to
-   UI Automation) in `tests/fixtures/desktop/` whose
+4. **Desktop bench tasks.** *Started by Opus on 16 September:*
+   `tests/fixtures/desktop/form.ps1` (WinForms: Name, a Delivery dropdown, a "Send
+   me offers" distractor, Save changes; the title reports the state), task
+   `desktop-form` in `bench.py`, and `bench.open_app` / `close_app`, which start
+   and end only the app's own process. Checked without the mouse: the bench finds
+   the window by its ready title, and grounding lists
+   `Name [Edit]`, `Delivery [ComboBox]`, `Send me offers [CheckBox]`,
+   `Save changes [Button]`. **Not yet run live.** Still to build: the tasks below,
+   and a judge for a file on disk. A small WinForms app (see pre-flight: Tk is
+   invisible to UI Automation) in `tests/fixtures/desktop/` whose
    window title reports its state (the same judge the web tasks use), plus 3–4
    tasks: fill and save in the app; save a note in Notepad to a path, judged by
    the file on disk; a task whose best route is the shell tool. Extend
