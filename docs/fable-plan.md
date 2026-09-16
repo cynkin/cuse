@@ -305,13 +305,45 @@ signed-in Chrome and clicked around Gmail (issue 12).
    and end only the app's own process. Checked without the mouse: the bench finds
    the window by its ready title, and grounding lists
    `Name [Edit]`, `Delivery [ComboBox]`, `Send me offers [CheckBox]`,
-   `Save changes [Button]`. **Not yet run live.** Still to build: the tasks below,
+   `Save changes [Button]`. **Run live three times on 16 September: 0/3.** Start F2
+   here (below: "desktop-form, live"). Still to build: the tasks below,
    and a judge for a file on disk. A small WinForms app (see pre-flight: Tk is
    invisible to UI Automation) in `tests/fixtures/desktop/` whose
    window title reports its state (the same judge the web tasks use), plus 3–4
    tasks: fill and save in the app; save a note in Notepad to a path, judged by
    the file on disk; a task whose best route is the shell tool. Extend
    `bench.py` to open a window for a task, not only a page.
+
+### desktop-form, live: what three runs showed (16 September, over WAN)
+
+`py .\scripts\bench.py --task desktop-form`. Logs and final screenshots are in
+`runs/bench/desktop-form-graph-fail.*` (the last run only).
+
+| Run | Engine at the time | Saved / final state | What went wrong |
+|---|---|---|---|
+| 1 | as in the baseline | saved `name=Old NameAna, delivery=Standard, offers=no` | the fill appended: Ctrl+A did nothing in a single-line WinForms TextBox. The select ended on Standard: typing "Express" into a Windows dropdown jumps once per letter, and landed on **S**tandard. The engine skipped both steps honestly, with no false claim |
+| 2 | + native fill fallback (Ctrl+End, Ctrl+Shift+Home, Delete, only if the focused value read back non-empty) + dropdown walk (Home/Down, reading the choice back) | not saved; the name read **"Anald Name"** | the fill fallback never ran (the read-back through `auto.GetFocusedControl()` returned nothing). **The dropdown walk worked**: step 2 was confirmed. A step check then called the name right and, at the save, wrong |
+| 3 | fill fallback made unconditional outside browsers (commit `3189c74`) | not saved; the screenshot shows **"Anald Name"**, Delivery Standard | **the fallback ran and the field still read "Anald Name"**: the text was most likely replaced only in its first character. So the keys are not doing what they do in a standard edit box. Suspects: `pyautogui.hotkey` dropping a modifier on this window; WinForms selecting all on focus, so the click moves the caret. The planner also clicked "the Express option in the Delivery dropdown" (not on screen), reflection invented a Next button, grounding clicked an unlabelled TextControl, and the dropdown left open covered the next fill |
+
+What to do with it, cheapest first:
+
+1. **Diagnose before fixing.** Write a probe that starts the fixture's own process
+   (`bench.open_app`, never another app), clicks the Name box, and after each key
+   (`ctrl+a`, `delete`, `ctrl+end`, `ctrl+shift+home`) reads the TextBox's value
+   **from its own element** (the UIA `ValuePattern` of the `EditControl` grounding
+   found, not the focused control) and prints it. Ask the owner first: it moves
+   the mouse. One run shows which key fails.
+2. **Likely fix:** outside a browser, set a text box's value through UI
+   Automation (`ValuePattern.SetValue`) and read it back from the element, falling
+   back to keys only when the pattern is missing or read-only. That is how native
+   test tools fill fields, and it does not depend on caret or selection. Keep
+   browsers on keystrokes: a web page's scripts may not see a value set that way.
+3. **Then the planner:** `select` exists, but here the planner tried to click an
+   option inside a closed dropdown. Check whether the `SCHEMA` example
+   (`select: the Country dropdown = Japan`) reaches it on this screen, using
+   `scripts/replay.py` on the run 3 trajectory.
+4. **An open dropdown blocks the next action:** close it with Escape after a
+   `select` or a click that opened one, before moving on.
 
 ### How it is checked
 
