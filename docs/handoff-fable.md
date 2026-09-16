@@ -1,9 +1,9 @@
 # Handoff: rules, environment, code map, and the open jobs
 
-**Fable sessions from 17 September: the jobs are in `docs/fable-plan.md`** (a $75
-budget, F1–F3 and a reserve). Read the rules, environment and code map here, then
-go there. Jobs 1–3 below are now **Opus's queue**, not Fable's: prompt tuning and
-live-run loops, cheaper on Opus.
+**Fable sessions from 17 September: see `docs/fable-plan.md`** for the $75 of
+credits, what has happened so far, measured facts and ideas. It is context, not
+a task list: what to work on is Fable's call. Jobs 1–3 below are older notes, kept
+for their detail.
 
 Read this whole file, then `docs/open-issues.md` (the per-issue detail) and
 `README.md` before changing anything.
