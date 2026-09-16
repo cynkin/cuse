@@ -59,6 +59,95 @@ Arena setup.
 2. `py .\scripts\view_run.py --latest 23` to have the pages ready.
 3. In the Fable session: model Fable 5.1, effort high, unneeded connectors off.
 
+## Pre-flight facts (measured by Opus on 16 September, so no job re-discovers them)
+
+### Never touch the owner's own windows
+
+A probe for these notes found Notepad by its window title and then force-closed
+every `notepad.exe` to clean up. That closed the **owner's own Notepad**, which
+had unsaved tabs open. Any script that opens a window must remember that
+process's id and close only that process. Find windows by that process or by a
+unique `[cuse]` title, never by an app name. This matters most in F2.
+
+### For F1: everything that assumes the plan never changes (`agent/graph.py`)
+
+A revised plan invalidates every value below that holds a step **index**, and
+`unmet` holds step **text** behind a reducer that only appends.
+
+| State | What it holds | Written by | Read by | What a revised plan does to it |
+|---|---|---|---|---|
+| `subgoals` | the step texts | `decompose` (only) | everything | the thing being revised |
+| `current` | index of the first step not done | `_confirm`, `_skip`, `_recheck_before_save`, `check_done`, `_look_further` | nearly every node; `after_progress` compares it with `len(subgoals)` | must point at the same place in the new list |
+| `unmet` | texts of skipped steps | `_skip` | `finish`, `_report_unmet`, `_pass_still_done` (matches by text), `graph.proven_lessons` (memory), `trace` end line | **`Annotated[list, operator.add]`: an update can only append.** Removing a step no longer in the plan needs a different reducer, or a separate field |
+| `already` | how many steps were true before the run | `baseline` | `finish` ("nothing to do", "N already true") | a count against the old plan |
+| `challenged` | index whose `done` or early save was sent back once | `_saving_early`, `check_done` | same | index |
+| `reverified` | indexes already rechecked before a save | `_recheck_before_save` | same | indexes |
+| `still_done` | indexes still true when an earlier step was redone | `_recheck_before_save` | `_pass_still_done` | indexes |
+| `reflected` | index last reflected on (once per step) | `reflect` | the route into `reflect` | index |
+| `scrolled` | screens scrolled for the current step | `_look_further`, reset by `_confirm` | `_look_further` | per step |
+| `reflections` | `{step: index, problem, next}` | `reflect` | `proven_lessons` (memory) | index |
+
+Also: `RECORD` steps ("saved", "submitted") get special treatment in
+`_saving_early`, `_mention_errors` and baseline's `hold_records`, so a revised
+plan that adds or moves a record step changes when saves are held back. The
+recorder (`trace.decide`) writes `steps[current]` for each decision. And
+`loop.decompose(goal, problems)` already re-asks with feedback, via
+`loop.plan_problems`.
+
+The two failures F1 is for are written up in `docs/handoff-fable.md` (job 1,
+sections A and B) and `docs/open-issues.md` (issues 7 and 8). Open one with
+`py .\scripts\view_run.py runs\trajectories\wizard-graph-1-1789446573.jsonl`.
+
+### For F2: what UI Automation sees outside a browser
+
+Probed with `marks.enumerate_elements(root=<window>)`:
+
+| Window | What the walk returns | Use it for |
+|---|---|---|
+| **Tk** (tkinter: Entry, Combobox, Checkbutton, Button) | 7 elements: title-bar buttons plus 2 unnamed buttons. **No entry, checkbox or label.** | nothing: grounding has nothing to work with |
+| **WinForms** (PowerShell `Add-Type System.Windows.Forms`: TextBox with `AccessibleName`, ComboBox, CheckBox, Button) | 11 elements, all named and typed: `EditControl 'Name'`, `ComboBoxControl`, `CheckBoxControl 'Subscribe'`, `ButtonControl 'Save changes'` | **the desktop fixture**: no new dependency, and the form's `Text` title can report state the way the web fixtures' page titles do |
+| **Windows 11 Notepad** (WinUI) | **0 elements.** Its text area is a `DocumentControl 'Text editor'` (class `RichEditD2DPT`) that holds only its scroll bar; the menus and tabs are in WinUI panes | a real app for a stretch task, after the fix below |
+
+Every place that assumes a web page:
+
+- `marks.enumerate_elements`: "a document with nothing clickable inside means
+  the browser's accessibility is off, so give up and predict pixels". Notepad's
+  text area is a document with nothing clickable inside. The rule must apply
+  to browsers only (the window class `Chrome_WidgetWin_1`, or the document
+  having an address).
+- `marks.Element.on_page` is set for anything inside a document, so Notepad's
+  editor counts as "web page", and `describe_elements` and `vision.pick_mark`'s
+  prompt explain entries as web page against browser chrome.
+- `marks.page_address` gives "" outside a browser, so memory keeps nothing and
+  `loop.leaves_site` judges nothing. Memory for native apps needs another key,
+  such as the app's process name.
+- `primitives.act` `launch` is Win key, type the name, Enter, with no gate and no
+  way to know which window opened (issue 12).
+- `scripts/bench.py`: `open_page` starts Chrome; `fixture_window` finds a
+  top-level window whose title starts with `[cuse]`; `judge` reads that title;
+  `close_chrome` kills by profile. A desktop task needs an opener and a closer
+  keyed to its own process, and can keep the title judge unchanged.
+
+### For F3: how much room the planner prompt has
+
+351 recorded planner prompts from 52 runs, counted by Ollama (`qwen3:8b`,
+`prompt_eval_count`):
+
+| | characters | tokens |
+|---|---|---|
+| smallest | 4,469 | 1,155 |
+| median | 5,192 | 1,327 |
+| 90th percentile | 6,025 | 1,518 |
+| largest | 6,715 | 1,677 |
+| fixed part in every prompt (`SCHEMA` + profile) | 4,570 | **1,184** |
+
+About 3.9 characters per token. `PLANNER_CTX` is 4,096, and the reply needs up to
+300 (`num_predict`). So today's longest prompt leaves about **2,100 tokens**, and
+the fixed part alone is 29% of the window. These runs are all short tasks: a
+long task's history and notes have to fit in that 2,100. Freeing room by
+trimming `SCHEMA` is an option, but check it against `check_models.py --only
+replies`.
+
 ---
 
 ## F1. Replanning, and seeing what an action changed — $20
@@ -151,7 +240,8 @@ signed-in Chrome and clicked around Gmail (issue 12).
 3. **Gate `launch`** (issue 12): an app the goal does not name needs a yes, and a
    browser launched by the agent always gets its own throwaway profile, never the
    owner's.
-4. **Desktop bench tasks.** A small Tk app in `tests/fixtures/desktop/` whose
+4. **Desktop bench tasks.** A small WinForms app (see pre-flight: Tk is invisible to
+   UI Automation) in `tests/fixtures/desktop/` whose
    window title reports its state (the same judge the web tasks use), plus 3–4
    tasks: fill and save in the app; save a note in Notepad to a path, judged by
    the file on disk; a task whose best route is the shell tool. Extend
