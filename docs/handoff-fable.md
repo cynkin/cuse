@@ -1,7 +1,12 @@
-# Handoff to Fable: finish the harder pages, then fine-tune the planner
+# Handoff: rules, environment, code map, and the open jobs
 
-Two self-contained jobs. Read this whole file, then `docs/open-issues.md` (the
-per-issue detail) and `README.md` before changing anything.
+**Fable sessions from 17 September: the jobs are in `docs/fable-plan.md`** (a $75
+budget, F1–F3 and a reserve). Read the rules, environment and code map here, then
+go there. Jobs 1–3 below are now **Opus's queue**, not Fable's: prompt tuning and
+live-run loops, cheaper on Opus.
+
+Read this whole file, then `docs/open-issues.md` (the per-issue detail) and
+`README.md` before changing anything.
 
 ## The project in one paragraph
 
