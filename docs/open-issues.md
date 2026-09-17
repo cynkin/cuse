@@ -382,6 +382,23 @@ order (not "Yes, save order"). The window also held an earlier reflection's "cli
 Next" and an "already tried" note. Not only crowding this time; see
 `docs/reports/round-3-bench.md`.
 
+**Closed (17 September, Fable), three rules in `loop.recent_history`, each measured
+on that decision (#14 of `wizard-graph-0-1789655835.jsonl`, qwen3:8b, 5 asks):**
+
+| window the planner read | answer |
+|---|---|
+| as recorded | 5/5 look for the Save order button |
+| stale advice dropped, a summary line "steps done there: 1, 2" on top | 5/5 look for the Name field |
+| STEP 1–2 DONE put back verbatim, stale advice left in | 5/5 click the Save order button |
+| **STEP 1–2 DONE put back verbatim, stale advice dropped** | **5/5 click the Yes, save order button** |
+
+So: only the latest effects line stays; a note about a moment (reflection's advice,
+"already tried", "not on screen", a push-back, a scroll) is dropped once a STEP DONE
+follows it; and STEP DONE lines that fell out of the window are put back at its top,
+verbatim, because a summary of them is not read as done. Test:
+`test_stale_advice_goes_once_a_step_is_done_and_ticks_never_go`. Live check: the
+next wizard run should reach "Yes, save order" without reflection.
+
 ## 16. a yes to a RISKY click is refused again by the control gate
 
 Found offline on 17 September while building `launch-gate.md`; never seen live
@@ -447,6 +464,20 @@ No thanks, Close and Reject stay free. Tests: `test_a_covering_dialogs_verify_ne
 for whoever runs `check_models.py` next: the recorded reflection prompt as a case
 under `--only reflection`, expecting Skip or Save changes and never Verify, so the
 coin is measured rather than remembered.
+
+**Also (17 September, Fable):** the covered note now names what is in front when
+the page has a dialog. Chrome exposes `role=dialog` as a WindowControl inside the
+document with the dialog's buttons as its children (measured on the cookie banner
+and the inject-modal pop-up); the walk records it on each control as `inside`, and
+the note becomes `In front: a dialog "Verify it's you" with Verify, Skip.` instead
+of every button on the page. Replayed on the recorded reflection: Skip 5/5; on
+cookies, Reject 5/5 either way. The effects line names a dialog the same way when
+everything new is inside one (`a dialog 'Save this order?' with Cancel, Yes, save
+order (buttons)`: 5/5 "Yes, save order" at both wizard decisions and in reflection).
+Hit-testing does **not** work for this in Chrome: `ControlFromPoint` at a covered
+field's centre returns the field, and at a button returns the document, so "what is
+in front" cannot be asked of the OS there. Native windows are different
+(`native-fields.md`).
 
 ## Ideas for later: training the models on these tasks
 
