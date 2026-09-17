@@ -504,6 +504,45 @@ that reaches it another way (`a list cell`, so the fill types instead). Tests:
 `test_a_list_cell_is_not_a_target`, `test_set_value_refuses_a_cell`. The Save As
 dialog's real `File name:` box, an Edit inside a ComboBox, is still collected.
 
+## 19. reference — the planner never writes a note, so the page-1 fact is lost
+
+`py .\scripts\bench.py --task reference --reps 3` on 17 September, after
+`91cf2e7` (working-notes, notes built): **0/3**, no false claims, all three saved
+`name=Ana, delivery=express, ref=`. Transcript kept as
+`runs/bench/reference-graph-3runs-17sept.txt`; trajectories
+`runs/trajectories/reference-graph-{0,1,2}-17896675*.jsonl`.
+
+Every run: fill Name, click Next, no `look` at the reference and no `note:`. On
+page 2 it looked for "the reference number at the top of the page" (not there),
+went on to page 3, tried to fill "reference number from the first page" and
+"123456" (both refused as made up, correctly), skipped the step and saved. No
+run went Back to page 1.
+
+Replayed, qwen3:8b, the page-1 decision ([2] click Next, #3 of
+`reference-graph-0-1789667488.jsonl`), 5 asks each:
+
+| prompt | answer |
+|---|---|
+| as recorded (the description does not mention the reference) | 5/5 click: the Next button |
+| the description with "Your reference: RX-7731" in it | 5/5 click: the Next button |
+| as recorded + a rule: "When the goal needs something from this page later, on another page (a reference, a code, a number), read it with `look` and keep it with `note` before leaving the page." | 5/5 click: the Next button |
+| both of the above | 5/5 click: the Next button |
+
+The rule was a probe, not built. So the mechanism exists but an 8B planner does
+not use it here, even with the value in front of it and an instruction saying
+when. Two things point the other way: the goal puts the reference "on the last
+page", and the prompt says to do the goal's steps strictly in order; the tracker's
+step 3 (the reference field) comes after step 2 (Express). The vision summary also
+leaves the reference text out, so without a `look` the planner does not know it is
+there.
+
+Ideas, for the design: have decompose write a step that makes the read explicit
+("The reference shown on the first page has been noted") before leaving page 1,
+since the tracker, not the planner, is what keeps order; or have the engine take
+a note itself when a `look` answer contains a value the goal refers to. Measure
+either with replay on #3 before any live run. The full bench the design asked for
+was not run after this failure.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
