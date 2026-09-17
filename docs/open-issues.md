@@ -342,6 +342,14 @@ Ctrl+Shift+Home, Delete and Ctrl+A, Delete both left 'ld Name'. The leading susp
 is pyautogui sending these keys without the extended-key flag. The keystroke
 fallback still uses them, and the dropdown's fallback walk uses Home.
 
+**Round 3 (17 September):** the planner clicked the "Send me offers" box the goal never
+mentions, and it was refused as `RISKY` on the word "send", the right outcome for the
+wrong reason (`docs/reports/round-3-bench.md`). Fixed in the round-2/3 review: a tick
+is judged by `RISKY_TICK` (delete, remove, pay, reset, password...) and never by the
+words that only say what a form does when sent, and "send me / receive / special
+offers" and "promotions" are consent words, so that box is now `CONSENT` unless the
+goal names it. Test: `test_a_tick_is_never_risky_and_offers_are_consent`.
+
 ## 15. defence 3 cuts a screen description that only mentions an AI assistant
 
 Seen in desktop-form runs 1 and 2 on 17 September (both passed):

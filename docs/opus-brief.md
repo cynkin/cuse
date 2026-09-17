@@ -12,8 +12,13 @@ This is how to work from one so the review reads a single report and the
 | `native-fields.md` | review before the 19th, round 1 | 18 Sept |
 | `launch-gate.md` | review before the 19th, round 2 | 19 Sept morning |
 | `skipped-steps.md` | review before the 19th, round 2 | 19 Sept morning |
-| fixes from rounds 1–2, then the full bench | round 3 | 19 Sept afternoon |
-| `tools-beyond-gui.md`, `working-notes.md`, `hosted-roles.md` | for later | when the owner says |
+| fixes from rounds 1–2, then the full bench | round 3, done 17 Sept | see `docs/reviews/` |
+| `working-notes.md` | for later, **first**: it is what wizard and the long tasks now need (open issue 13) | when the owner says |
+| `tools-beyond-gui.md`, `hosted-roles.md` | for later | after working-notes |
+
+All four reviewed designs landed and were reviewed by 17 September
+(`docs/reviews/round-1.md`, `round-2-3.md`). From here on nobody reviews: the
+"for later" designs' acceptance criteria are the review.
 
 Each design says its status at the top. A "for later" design has acceptance
 criteria you can check yourself; do every one of them before calling it done.
