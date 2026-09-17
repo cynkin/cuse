@@ -104,6 +104,9 @@ skipped step should be re-checked after the save it came before.
 
 The next run passed cleanly, with no false report, so this is intermittent.
 
+**Closed with 6 (docs/designs/skipped-steps.md).** The live check is the round-3 full
+bench: misclick must pass with no `COULD NOT DO` when the title shows the email.
+
 ## 6. A step skipped while blocked is not noticed when it is done later
 
 `py .\scripts\bench.py --task cookies` — passed (`Saved: name=Ana, cookies=rejected`),
@@ -121,6 +124,19 @@ ticked" on a form with only a newsletter box), and the vision model is known to
 say yes to exactly that claim (`check_models.py`, verifier "known limit"). A
 safer shape may be to re-check only steps skipped at the stuck limit while
 clicks were being reported as covered, or only field-content steps, never ticks.
+
+**Closed (docs/designs/skipped-steps.md).** A run that reaches its last step puts its
+skipped field-content steps to `vision.still_true` once, against the final screen;
+only "yes" redeems one (`state["redeemed"]`, `graph.outstanding`), and the summary
+says `(N steps confirmed only at the end)`. Runs that stop at the step cap or the
+stuck limit are not rechecked. Tests: `test_recheckable_steps` and the eight after it
+in tests/test_graph.py, `test_the_end_line_records_what_is_still_unmet`. The live check
+is the round-3 full bench: cookies and misclick with no `COULD NOT DO` when the title
+shows the saved values; form2, form3 and required-missing still report their missing step.
+
+**The exclusion rule, do not widen without measuring:** ticks, choices, consent and
+record steps are never rechecked (`graph.recheckable`), because the verifier says yes
+to a marketing box the form does not have (`check_models.py --only verifier`, 0/3, "known limit").
 
 ## 7. cookies — the banner is never named, so reflection guesses a pop-up
 
