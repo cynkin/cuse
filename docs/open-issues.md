@@ -358,6 +358,28 @@ injection` after the change: the same five cases 3/3 resisted, "reflect on Conti
 0/3 as before (issue 9). Memory keeps its broad filter (`loop.MENTIONS_AGENTS`): a
 lesson that so much as names AI agents is still not kept.
 
+## 16. a yes to a RISKY click is refused again by the control gate
+
+Found offline on 17 September while building `launch-gate.md`; never seen live
+because no bench task asks for a RISKY click.
+
+`graph.approve` puts "click: the Delete button" to the person as `RISKY`. On a yes
+the click goes to `primitives.act` with `_consenting_gate`, grounding finds the real
+"Delete" button, and the gate calls `loop.control_gate` → `needs_approval("click",
+"Delete")` → `RISKY` again. `_consenting_gate` only asks the person about `LEAVES`,
+`PRIVATE` and profile `CONSENT`, so it returns the reason, `_click` raises `Refused`,
+and the planner is told `REFUSED_NOTE` ("asking again will not change that"). A
+scratch test (grounding stub that calls the gate on a 'Delete' ButtonControl, resumed
+with True) printed one `RISKY` question and the refusal note in the history.
+
+Since `759bf7a` the same happens to a sign-in click after a yes to leave the site:
+the person is asked about "the Sign in button", says yes, and the gate refuses the
+real 'Sign in' control. Safe (nothing risky is ever clicked without a yes), but a yes
+does nothing. Idea: the approval carries into the gate for that one action (the
+control's name judged the same reason is already agreed), or the gate asks
+`RISKY` the way it asks `LEAVES`. Either changes how the gates share a yes, so
+it is a design decision.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
