@@ -245,6 +245,24 @@ Two live `demo.py` runs on 15 September 2026:
   yes to leave covers the navigation only; on a page reached that way, treat
   sign-in / submit buttons as RISKY.
 
+**Both bullets closed (docs/designs/launch-gate.md, defence 5 in
+`docs/security.md`).** A `launch` the goal does not name needs a yes (`LAUNCH`,
+refused unattended with `loop.LAUNCH_NOTE`), and after it the history names the
+window in front; with the launch refused, a goal about a pop-up that is not there
+has nothing left to try, is skipped at the stuck limit and reported. After a yes to
+a `LEAVES` link the run is `off_site`, and sign-in, sign-up, continue, next, verify,
+authorize and allow clicks ask again (`RISKY`). Tests:
+`test_launch_needs_a_yes_unless_the_goal_names_the_app`,
+`test_sign_in_clicks_are_risky_only_off_site`, `test_the_plain_loop_shares_the_launch_gate`,
+`test_an_unnamed_launch_is_refused_unattended_with_a_note`,
+`test_an_unnamed_launch_is_put_to_the_person`, `test_a_launch_the_goal_names_goes_ahead_unasked`,
+`test_after_a_launch_the_window_in_front_is_named`,
+`test_after_leaving_the_site_a_sign_in_click_needs_a_yes`,
+`test_a_refused_leave_does_not_mark_the_run_off_site`. Not live-checked.
+
+**The gap left:** `key: win` and `key: alt+tab` reach other windows as well, and no
+gate sees them.
+
 ## 13. effects lines crowd the planner's history window
 
 `py .\scripts\bench.py --task wizard` — passed, but not as `effects.md` predicted.
