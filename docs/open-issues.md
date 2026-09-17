@@ -543,6 +543,70 @@ a note itself when a `look` answer contains a value the goal refers to. Measure
 either with replay on #3 before any live run. The full bench the design asked for
 was not run after this failure.
 
+## 20. native tasks — the description is of the whole screen, not of the task's window
+
+Round of native-suite live runs, 17 September (`docs/reports/native-suite.md`).
+The fixture windows are small, so MAI-UI describes the owner's desktop around them
+and the planner acts on it:
+
+- desktop-menu: "the Obsidian window", and the planner looked for a File menu there;
+- desktop-two: "a dark input field with the text '/compact' at the bottom of the
+  screen" (this session's own terminal) offered as the field to fill;
+- desktop-two baseline: `[x] step 1/3 already true before the run: The second window
+  is open` — before anything was opened;
+- desktop-menu reflection: "Use the chat input to type '/theme dark'".
+
+Web tasks do not show this: a maximised Chrome fills the screen. desktop-form does
+not either, because its two fields are all the task needs.
+
+Ideas: describe the window the run is working in rather than the screen — the
+handle is already in `state["windows"]`, and a screenshot can be cropped to its
+rect before `vision.describe` (the marks walk is already window-scoped); or say in
+the description which window is the task's. Measure on the fixtures above, where
+every run has the owner's desktop behind them.
+
+## 21. a value the agent read with `look` is refused as made up
+
+desktop-two, all three runs, 17 September. The agent read the code correctly
+(`look: the code shown in the main window -> 4817`) and the fill was then refused:
+`('4817' is not in the goal, the details or on the screen: made up)`. `loop.value_source`
+judges against the goal, the profile and the screen description; a look answer,
+which is exactly how the planner is told to read a value it needs
+(`SCHEMA`: "use `look` to read it exactly before filling it in"), is not among them.
+So the engine tells the planner to read values with `look` and then refuses what it read.
+
+Fix: count the run's look answers (and, once they are used, its notes) as a source
+in `value_source`. Both are page text the agent read, not invention. Tests: the
+existing value-source tests, plus one where the value appears only in a look answer.
+
+## 22. a bench run ends in an error when the agent asks a question
+
+desktop-two run 1: the agent chose `ask: What is the code shown in the main window?`,
+`graph.run` called `input()`, the bench's captured stdin gave EOF, and the run ended
+`EOFError` -> verdict `error` (`runs/bench/desktop-two-graph-error.log`). A question
+always waits, even unattended (by design), but under the bench nobody can answer.
+The bench already answers scripted choices (`_scripted`); an `ask` has no such path.
+
+Ideas: the bench answers `ask` with a fixed "nobody is here to answer" (what
+check_models does), and the run carries on and reports what it could not do; or a
+task declares its answers as it declares choices. An error verdict hides whether
+the task would have passed.
+
+## 23. a WinForms TreeView's nodes are not in the walk (PowerShell 5.1)
+
+desktop-list, 17 September. `tests/fixtures/desktop/list.ps1` builds a TreeView with
+Current and Archive; UI Automation shows the two nodes as `TreeControl 'Folders'`
+(the name comes from the label beside the tree, the role is outline, not outline
+item), so the walk collects neither and nothing can ground "the Archive folder".
+Removing the tree's `AccessibleName` changed nothing. The ListView in the same
+window is exposed properly (three ListItems, cells dropped by the section-1 rule).
+
+This is .NET Framework WinForms accessibility, which is what `powershell` (5.1)
+runs; PowerShell 7 is not installed on this machine, so the fixture cannot be moved
+to modern .NET here. Until it is, the design's "expand the Archive folder" half of
+desktop-list cannot pass, and a tree in a real application may or may not behave the
+same way — a real app (Explorer's folder pane) would say which.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
