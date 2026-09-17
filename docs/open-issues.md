@@ -498,6 +498,12 @@ happened live. Fix in `native-suite.md` section 1: cells are not collected by th
 walk, and `_set_value` refuses a control whose parent is a list, data or tree item.
 Until that lands, no task that opens a file dialog.
 
+**Closed the same evening (Fable):** the walk no longer collects an EditControl whose
+parent is a list, data or tree item (`marks.ITEM_KINDS`), and `_set_value` refuses one
+that reaches it another way (`a list cell`, so the fill types instead). Tests:
+`test_a_list_cell_is_not_a_target`, `test_set_value_refuses_a_cell`. The Save As
+dialog's real `File name:` box, an Edit inside a ComboBox, is still collected.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
