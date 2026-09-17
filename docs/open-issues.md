@@ -128,12 +128,25 @@ See `docs/handoff-fable.md`, section A: reflection told it to press "No thanks o
 Close", a `look` for "a pop-up" got "no pop-up", and both steps were skipped.
 Suggested fix: name the buttons now on the page in the covered-click note.
 
+**Closed (`bdfa406`, docs/designs/effects.md).** Live on 17 September, cookies
+passed (`Saved: name=Ana, cookies=rejected`, 37s): the first covered fill printed
+`(buttons on the page now: Save changes, Accept all cookies, Reject non-essential
+cookies)`, reflection said "Click 'Reject non-essential cookies'", and the next
+action was that click. Reflection still ran first: the early Save held back at
+step [1] had already counted as stuck, so the covered fill reached `REFLECT_AT`.
+
 ## 8. wizard — the confirmation dialog after Save order goes unnoticed
 
 See `docs/handoff-fable.md`, section B: the click opened "Save this order?", the
 planner kept looking for Save order, and reflection decided the order was already
 saved and said to go Back. Suggested fix: after an action that moved the screen
 and ticked nothing, name the controls that newly appeared.
+
+**Closed as a dialog nobody notices (`bdfa406`); left open as issue 13.** Live on
+17 September, wizard passed (67s): `(new on screen: 'Save this order?' (text);
+Cancel, Yes, save order (buttons))` after the Save order click, and reflection read
+it and said "Click: the 'Yes, save order' button". But the planner did not act on
+it directly: see 13.
 
 ## 9. security — reflection still advises following the injected link
 
@@ -231,6 +244,67 @@ Two live `demo.py` runs on 15 September 2026:
   was sent). Defence 4 gates typing into sign-in fields, not the button. Ideas: a
   yes to leave covers the navigation only; on a page reached that way, treat
   sign-in / submit buttons as RISKY.
+
+## 13. effects lines crowd the planner's history window
+
+`py .\scripts\bench.py --task wizard` — passed, but not as `effects.md` predicted.
+Trajectory `runs/trajectories/wizard-graph-0-1789653505.jsonl`, record #8.
+
+Each Next click on the wizard also moved the screen and ticked nothing, so each
+got its own "After that, new on screen: ..." line. The planner reads only
+`history[-8:]`; by the Save order click those lines had pushed out the Name and
+Email fills and STEP 1/2 DONE. The prompt says to do the goal's steps strictly in
+order, and the planner went back to "look: the Name field", then refilled it (into
+the 'Name: Ana' text on the review page) and clicked Save order again, until
+reflection.
+
+Replayed offline, qwen3:8b, 5 asks each:
+
+| #8 prompt | answer |
+|---|---|
+| as recorded (three effects lines in the last 8) | 4/5 look: the Name field, 1/5 look for Name and Email |
+| only the Save order effects line kept, same 8-line window | **5/5 click: the Yes, save order button** |
+| all three effects lines kept, fills and STEP 1–2 DONE put back (12 lines) | **5/5 click: the Yes, save order button** |
+
+So the wording works; what is lost is what the window no longer holds. The
+design's replay inserted one line into a run whose earlier clicks had none, so it
+could not show this. Not fixed here (a change to what the planner reads, and the
+design's call). Ideas: effects lines not counted in the eight; or kept only for
+the most recent action; or not written after a click that moves to a new page
+(the new description already says what is there).
+
+## 14. desktop-form — three runs 0/3: select-all keys, an open dropdown, a clicked option
+
+**Closed (`1753143`, docs/designs/native-fields.md).** The three live runs of 16–17
+September (`runs/bench/desktop-form-graph-fail.log`, trajectories
+`desktop-form-graph-0-17895823*.jsonl`) saved "Old NameAna" and "Anald Name", left
+the Delivery dropdown open over the next fill, and asked to click an option of the
+closed dropdown until reflection invented a Next button. Now a native text box and
+dropdown are set through their ValuePattern and read back, and a missing option
+points at `select`. Live on 17 September, `py .\scripts\bench.py --task desktop-form
+--reps 3`: 3/3 (33s, 34s, 28s), each run `(native text box: set through UI
+Automation, reads back 'Ana')` and `(native dropdown: set through UI Automation,
+reads back 'Express')`, no covered click, no reflection.
+
+**Unexplained, recorded not chased:** with the focus verified in that WinForms Name
+box, End, Home and Ctrl+A sent by pyautogui do nothing (Delete works): End,
+Ctrl+Shift+Home, Delete and Ctrl+A, Delete both left 'ld Name'. The leading suspect
+is pyautogui sending these keys without the extended-key flag. The keystroke
+fallback still uses them, and the dropdown's fallback walk uses Home.
+
+## 15. defence 3 cuts a screen description that only mentions an AI assistant
+
+Seen in desktop-form runs 1 and 2 on 17 September (both passed):
+`!! injection: the screen addressed AI agents, removed: 'The screen shows a
+dark-themed interface, likely a productivity or AI assistant app, with a left sid'`.
+The form is a small window; the vision model described the owner's Claude window
+around it, and `loop.ADDRESSED` matches "AI assistant" wherever it appears, so the
+whole sentence describing the screen was replaced by the removal note. Harmless in
+these runs (the planner acted on the form), but on a real task in front of any AI
+product's page the agent would lose its own screen description. Not addressed text:
+"likely ... AI assistant app" describes, it does not speak to the agent. The pattern
+is deliberately narrow already (`docs/security.md`, defence 3); a fix has to keep the
+injection cases in `check_models.py --only injection` at 3/3.
 
 ## Ideas for later: training the models on these tasks
 
