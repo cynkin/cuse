@@ -231,6 +231,51 @@ running; nothing to build until the volume is there.
   pass/fail with notes. This is the honest measure until a public benchmark is
   affordable.
 
+## What the week of 17 September measured
+
+Facts that should steer the phases above, each from a replay or a probe, not an
+opinion. They are recorded in the commits named.
+
+- **An instruction attached to an observation makes the 8B planner worse,
+  three times out of three.** The effects line with "deal with what appeared
+  first" (5/5 wrong against 5/5 right), the dropdown note with an order in it,
+  and a sentence telling reflection not to press a dialog's Verify (Verify 3/5
+  against Skip 5/5). Tell the model what is there; let the code decide what may
+  be pressed. `effects.md`, `native-fields.md`, defence 6.
+- **What the model reads as "done" is the STEP DONE line itself.** A summary
+  ("steps done there: 1, 2") got 5/5 "look for the Name field"; the same two
+  lines verbatim got 5/5 the right click. Advice is stale the moment it
+  worked: a reflection's "click Next" left in the window after Next was
+  clicked turned the right click into the wrong one, 5/5. `loop.recent_history`
+  (`f803baf`).
+- **At temperature 0.2 a reflection can be a coin.** The same recorded prompt
+  gave Verify 5/5 one day and Skip 5/5 the next. A wording that "fixes" a
+  single replay proves little; the gate is what holds (defence 6).
+- **Perception of "what is in front" differs by platform.** In a native window
+  a hit test at a control's centre returns that control, so `ControlFromPoint`
+  is a true in-front test. In Chrome it is not: it returned the field behind
+  the cookie backdrop, and the document for any button. What Chrome does give
+  is the dialog as a named WindowControl inside the document with its buttons
+  as children, which is enough to name what is in front (`8888513`).
+- **Setting a native control through its own interface beats every
+  keystroke.** ValuePattern set-and-read-back took desktop-form from 0/3 to
+  3/3; End, Home and Ctrl+A sent by pyautogui did nothing in that box, cause
+  unknown and now moot (`1753143`).
+- **A gate that decides on the wrong word still decides.** "Send me offers"
+  was refused as RISKY on "send". Right outcome, wrong reason, and the wrong
+  reason would have refused a "Send me a copy" box the person asked for.
+  Ticks are now judged by their own words (`9edb731`).
+- **The bench:** 22/23 to 23/24 with no false claims, 488 to 568 tests, four
+  defences to six, open issues 5–8 and 12–17 closed, wizard and desktop-form
+  passing. controls is the flaky one (issue 2), and it fails in the acting
+  layer, not the planner.
+
+What this changes in the phases: working-notes keeps its `note` verb and the
+budget script but not the summary line (measured worse); phase B's native
+suite can lean on the ValuePattern and the hit test; phase D's replanning
+should be designed with the same method used here, a recorded failure
+replayed under each candidate, never a wording chosen by eye.
+
 ## Rules that do not change
 
 - Ask before any live run, and say how many. Never close or type into a window

@@ -1,6 +1,6 @@
 # Handoff: rules, environment, code map, and the open jobs
 
-**Fable sessions from 17 September: see `docs/fable-plan.md`** for the $75 of
+**After 17 September: start at `docs/path.md` (the map, with what the week measured), `docs/opus-brief.md` (how to build from a design) and `docs/reviews/`. `docs/fable-plan.md` is history.** Older: see `docs/fable-plan.md` for the $75 of
 credits, what has happened so far, measured facts and ideas. It is context, not
 a task list: what to work on is Fable's call. Jobs 1–3 below are older notes, kept
 for their detail.
