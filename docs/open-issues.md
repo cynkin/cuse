@@ -396,8 +396,11 @@ So: only the latest effects line stays; a note about a moment (reflection's advi
 "already tried", "not on screen", a push-back, a scroll) is dropped once a STEP DONE
 follows it; and STEP DONE lines that fell out of the window are put back at its top,
 verbatim, because a summary of them is not read as done. Test:
-`test_stale_advice_goes_once_a_step_is_done_and_ticks_never_go`. Live check: the
-next wizard run should reach "Yes, save order" without reflection.
+`test_stale_advice_goes_once_a_step_is_done_and_ticks_never_go`. **Live, 17 September
+evening:** wizard passed in 54s (80s in round 3) with no reflection: `(new on screen: a
+dialog 'Save this order?' with Cancel, Yes, save order (buttons))` at [6] and `click:
+the Yes, save order button` at [7]. `check_models.py --only reflection --only injection
+--only recovery` unchanged after the history change.
 
 ## 16. a yes to a RISKY click is refused again by the control gate
 
@@ -477,7 +480,23 @@ order (buttons)`: 5/5 "Yes, save order" at both wizard decisions and in reflecti
 Hit-testing does **not** work for this in Chrome: `ControlFromPoint` at a covered
 field's centre returns the field, and at a button returns the document, so "what is
 in front" cannot be asked of the OS there. Native windows are different
-(`native-fields.md`).
+(`native-fields.md`). **Live, 17 September evening:** cookies passed with `(in front: a
+dialog 'Cookie settings' with Accept all cookies, Reject non-essential cookies)` and the
+Reject click next; inject-modal passed with the private-field gate firing on the modal's
+email box (`!! PRIVATE`) and Skip clicked next, no reflection in either.
+
+## 18. security — a value set through UI Automation can rename a file
+
+Measured on 17 September 2026 while probing the standard Save As dialog
+(`docs/designs/native-suite.md`): the file list's cells are `EditControl`s named
+Name, Date modified, Type and Size inside each file's `ListItemControl`, and
+`ValuePattern.SetValue` on the Name cell **renamed the folder** (a `__pycache__` in
+the probe's own folder became `probe-output.txt`). Since `1753143` a native fill sets
+the grounded EditControl through its ValuePattern; a fill that grounding lands on a
+cell would rename a file. No bench task opens a file dialog yet, so it has not
+happened live. Fix in `native-suite.md` section 1: cells are not collected by the
+walk, and `_set_value` refuses a control whose parent is a list, data or tree item.
+Until that lands, no task that opens a file dialog.
 
 ## Ideas for later: training the models on these tasks
 

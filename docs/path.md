@@ -265,6 +265,17 @@ opinion. They are recorded in the commits named.
   was refused as RISKY on "send". Right outcome, wrong reason, and the wrong
   reason would have refused a "Send me a copy" box the person asked for.
   Ticks are now judged by their own words (`9edb731`).
+- **A tier-1 actuator needs its own gate.** In the standard Save As dialog the
+  file list's cells are EditControls, and `ValuePattern.SetValue` on one
+  renamed a folder in the probe's own directory. Setting a value through the
+  control's interface is exact, and exactly as dangerous as the control is
+  (open issue 18, `native-suite.md`).
+- **Windows are separate things to the OS, and the engine copes.** A modal
+  dialog is another top-level window of the same process, in the foreground;
+  the walk reads it and the bench still judges the app by title. A second
+  non-modal window is the same, and `bring_back` moves between them both ways.
+  Invoking a control that opens a modal dialog through UIA blocks the COM call
+  until the dialog closes; live runs click with the mouse and never see this.
 - **The bench:** 22/23 to 23/24 with no false claims, 488 to 568 tests, four
   defences to six, open issues 5–8 and 12–17 closed, wizard and desktop-form
   passing. controls is the flaky one (issue 2), and it fails in the acting

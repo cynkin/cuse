@@ -14,7 +14,8 @@ This is how to work from one so the review reads a single report and the
 | `skipped-steps.md` | review before the 19th, round 2 | 19 Sept morning |
 | fixes from rounds 1–2, then the full bench | round 3, done 17 Sept | see `docs/reviews/` |
 | `working-notes.md` | for later, **first**: it is what wizard and the long tasks now need (open issue 13) | when the owner says |
-| `tools-beyond-gui.md`, `hosted-roles.md` | for later | after working-notes |
+| `native-suite.md` | for later, second: its section 1 closes open issue 18 | after working-notes |
+| `tools-beyond-gui.md`, `hosted-roles.md` | for later | after native-suite |
 
 All four reviewed designs landed and were reviewed by 17 September
 (`docs/reviews/round-1.md`, `round-2-3.md`). From here on nobody reviews: the
