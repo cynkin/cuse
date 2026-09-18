@@ -16,7 +16,7 @@ reader who was not there.
 | Design | Status | Order |
 |---|---|---|
 | `several-windows.md`, `tried-on-this-screen.md` | built 18 September, reports in `docs/reports/`; tried-on-this-screen's live half is owed and runs inside `grounding-by-name.md`'s batch | done |
-| `before-acting.md` | **first**: the act path checks the window in front (issue 33); the covered rule judges the grounded control (issue 32). Two commits, inject-modal x3 | 1 |
+| `before-acting.md` | **first**: section 1 (issue 33, the act path checks the window in front) is built; section 2 (issue 32, the covered rule judges the grounded control) is one commit, inject-modal x3 | 1 |
 | `grounding-by-name.md` | second: a control the planner names is found by its name (issue 34; desktop-save, desktop-menu). Its 41-run batch is also tried-on-this-screen's live check | 2 |
 | issue 31's decision (`docs/open-issues.md`) | a sixth decomposer example, kept only if every other plan is unchanged offline; desktop-two x3 if it holds | 3 |
 | `task-window.md`, `handover.md` | built 18 September, reports in `docs/reports/` | done |

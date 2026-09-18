@@ -923,7 +923,9 @@ Sessions driving the bench should send no chat output while a run holds the scre
 
 **Design (18 September evening, Fable): `docs/designs/before-acting.md` section 1.**
 `act` makes `_foreground`'s check again before grounding; an update from it means the
-action is not taken this step and the run re-perceives.
+action is not taken this step and the run re-perceives. **Built by Fable the same
+evening** (`graph.act`, four tests named in the design; 685 passed). Live evidence
+waits for the next full bench: the report says whether the `not acting` line appeared.
 
 ## 34. grounding picks another control while the one the planner named is in the walk
 

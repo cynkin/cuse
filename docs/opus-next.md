@@ -12,7 +12,8 @@ docs/designs/grounding-by-name.md, and open issues 31 to 34 in
 docs/open-issues.md. The runs they come from are in docs/reports/several-windows.md
 and docs/reports/tried-on-this-screen.md. Read more only if you need it.
 
-Build before-acting.md (two commits; inject-modal x3 with my yes), then
+Build before-acting.md section 2 (section 1 is already built; one commit,
+inject-modal x3 with my yes), then
 grounding-by-name.md (one commit; its live batch of 41 runs is also
 tried-on-this-screen's owed live check, ask first with the count). Then issue
 31's decision, measured offline before anything is kept. One report per design
@@ -29,7 +30,7 @@ The 18 September runs said three things, and the order follows from them.
    happened once, stopped only by the hit test, and it is the one finding that is
    about safety rather than pass rate. The fix is the check `perceive` already
    makes, made again at the moment of acting: small, exact, no live run of its
-   own. `before-acting.md` section 1.
+   own. `before-acting.md` section 1, built by Fable that evening.
 2. **A gate that judges the planner's words refuses the right button** (issue
    32). The covered rule matched "Verify" in a dialog's title inside the words
    for the Skip button. The consent gate already judges the real control from
@@ -59,8 +60,8 @@ offline cases decide whether it is built), `unseen-tasks.md`, `hosted-roles.md`,
 
 - **No live runs.** The weekly allowance was at 100% and extra usage at the
   owner's limit; the designs are what a Fable session is for.
-- **No code.** The two designs name every branch and test; nothing in them is
-  too subtle to hand over.
+- **Code only for issue 33.** Its check is ten lines and the safety one, and the
+  week had no Opus left. The rest of the two designs name every branch and test.
 - **desktop-list (issue 23) and desktop-menu's `theme=Light`** stay open.
   desktop-menu's first failure is the grounding miss; what happens in the dialog
   after it is not yet seen in a run that got there cleanly, so it is measured by
