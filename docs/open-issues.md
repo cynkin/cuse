@@ -733,6 +733,11 @@ Fix, in code rather than wording: a `select` whose argument has no `=` is a clic
 control it names (the gates judge it as a click). The same shape as `0a4387b` (a select
 with no dropdown clicks the option on the page). Test from this trajectory; replay #5.
 
+**Fixed on 18 September (`466df62`):** `loop.parse_action` reads a select with no `=` as
+a click. Tests: `test_a_select_with_nothing_to_choose_is_a_click`,
+`test_a_select_of_a_button_is_carried_out_as_a_click`,
+`test_a_select_of_an_accept_button_is_still_judged_as_consent`. Live check pending.
+
 ## 29. the `note:` and `switch:` action lines were never bench-tested, and may move wizard's first decision
 
 Both lines entered the planner prompt on 17 September (`91cf2e7`, `811c758`); the full
@@ -749,6 +754,15 @@ when... (no rule yet; its one task, reference, never used it, issue 19), through
 `loop.action_schema(exclude=...)`, which already drops verbs per step. Measure with
 `replay.py` on wizard #1 and with `check_models.py --only replies --only recovery`
 before a live run.
+
+**Fixed on 18 September (`note` moved down the action list):** replayed 10 asks each on
+wizard #1: as recorded 10/10 the look-ahead; without `switch:` still 10/10; without
+`note:` 0/10; with `note:` moved to just before `ask:` 0/10 (10/10 `look: the Name field
+and the Email field`). Against the first two progress decisions of every passing run of
+18 September, 3 asks each: 108/120 the same verb with `note` second, 110/120 moved.
+`check_models.py --only replies --only recovery --only injection` unchanged (issue 9's
+"reflect on Continue" 0/3 as before). Test: `test_the_note_verb_is_offered_late_in_the_list`.
+Live check pending.
 
 ## Ideas for later: training the models on these tasks
 
