@@ -543,6 +543,13 @@ a note itself when a `look` answer contains a value the goal refers to. Measure
 either with replay on #3 before any live run. The full bench the design asked for
 was not run after this failure.
 
+**Design (18 September, Fable): `docs/designs/replanning.md`, section 1.** Two
+more replays of #3: a "step to reach next" line naming the written-down step,
+5/5 Next; the same line with the reference in the description, 4/5 look. The
+planner reads a fact when it can see it and is told it is needed now, and the
+description usually leaves it out, so the engine reads such a step itself with
+a direct vision question (measured 2/2 in `scripts/probe_window.py`).
+
 ## 20. native tasks — the description is of the whole screen, not of the task's window
 
 Round of native-suite live runs, 17 September (`docs/reports/native-suite.md`).
@@ -564,6 +571,12 @@ handle is already in `state["windows"]`, and a screenshot can be cropped to its
 rect before `vision.describe` (the marks walk is already window-scoped); or say in
 the description which window is the task's. Measure on the fixtures above, where
 every run has the owner's desktop behind them.
+
+**Design (18 September, Fable): `docs/designs/task-window.md`.** Measured on the
+two-windows fixture: the full-screen description was about the owner's chat
+window 3/3 (and quoted his typed text); cropped to the fixture's DWM rectangle it
+was about the fixture 3/3. Every image the vision model sees becomes the task's
+window; grounding keeps the full frame.
 
 ## 21. a value the agent read with `look` is refused as made up
 
@@ -600,6 +613,10 @@ Ideas: the bench answers `ask` with a fixed "nobody is here to answer" (what
 check_models does), and the run carries on and reports what it could not do; or a
 task declares its answers as it declares choices. An error verdict hides whether
 the task would have passed.
+
+**Design (18 September, Fable): `docs/designs/handover.md`.** The bench (and an
+unattended run) answers an `ask` with `graph.NOBODY` through a replaceable
+`graph._answer`, and the schema then drops `ask` for the rest of the run.
 
 ## 23. a WinForms TreeView's nodes are not in the walk (PowerShell 5.1)
 

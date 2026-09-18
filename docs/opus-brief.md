@@ -6,23 +6,32 @@ This is how to work from one so the review reads a single report and the
 
 ## Which designs, in what order
 
-| Design | Status | Lands |
-|---|---|---|
-| `effects.md` | review before the 19th, round 1 | 18 Sept |
-| `native-fields.md` | review before the 19th, round 1 | 18 Sept |
-| `launch-gate.md` | review before the 19th, round 2 | 19 Sept morning |
-| `skipped-steps.md` | review before the 19th, round 2 | 19 Sept morning |
-| fixes from rounds 1–2, then the full bench | round 3, done 17 Sept | see `docs/reviews/` |
-| `working-notes.md` | for later, **first**: it is what wizard and the long tasks now need (open issue 13) | when the owner says |
-| `native-suite.md` | for later, second: its section 1 closes open issue 18 | after working-notes |
-| `tools-beyond-gui.md`, `hosted-roles.md` | for later | after native-suite |
-
 All four reviewed designs landed and were reviewed by 17 September
-(`docs/reviews/round-1.md`, `round-2-3.md`). From here on nobody reviews: the
-"for later" designs' acceptance criteria are the review.
+(`docs/reviews/round-1.md`, `round-2-3.md`); working-notes and native-suite
+landed on the 17th (`docs/reports/`). From 19 September nobody reviews: each
+design's acceptance criteria are the review, and the report is written for a
+reader who was not there.
 
-Each design says its status at the top. A "for later" design has acceptance
-criteria you can check yourself; do every one of them before calling it done.
+| Design | Status | Order |
+|---|---|---|
+| `task-window.md` | for later, **first**: the vision model is shown the task's window, not the desktop (issue 20); a foreign window in front is brought back or handed over | 1 |
+| `handover.md` | second: a CAPTCHA, a private field and an unanswered `ask` pause the run instead of ending or crashing it (rank 9, issue 22) | 2 |
+| `replanning.md` | third: a "written down" step the engine reads itself (issue 19), then replanning, measured on the decomposer before it is built (rank 2) | 3 |
+| `unseen-tasks.md` | the number for rank 1: six pages built by a session that has not read the prompts, plus three open-goal decompose cases | 4 |
+| `hosted-roles.md` | measured against the open-goal cases and the unseen suite; a default changes only by its own rule | 5 |
+| `drag-and-clipboard.md` | ranks 4 and 6: `drag`, `scroll: left/right`, `holding ctrl`, `copy`, `paste`, `window` | 6 |
+| `tools-beyond-gui.md` | rank 8: files and commands, gated | 7 |
+| `native-suite.md` section 4, `working-notes.md` | done except the read-only Settings task (after task-window) | as they come |
+
+Ranks 7 (email, calendar) and the CLI half of rank 8 have no design: email
+and calendar are composed from a web client, the send gate (`RISKY` has
+"send") and the date fields that already work, and belong on the hand-run
+real-site list (`unseen-tasks.md` section 2) before any fixture; the CLI is
+`tools-beyond-gui.md`'s `run` verb.
+
+Every live batch still needs the owner's yes with the number of runs said
+first. A design that turns out wrong in a way you can show goes to
+`docs/open-issues.md` with its evidence, and the part that stands is built.
 
 ## Model and effort
 

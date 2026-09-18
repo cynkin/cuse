@@ -51,3 +51,25 @@ From `docs/open-issues.md` and the last two reports:
 - Opus: the weekly allowance is at 89% and resets on 20 September.
 - Live runs take over the owner's screen: each batch needs his yes, with the
   number of runs said first.
+
+## Fable's plan for the list, 18 September
+
+Read with `docs/opus-brief.md` (the order) and `docs/path.md` (the
+measurements). Hardest first, as asked; each rank gets a design with a number,
+or a reason it needs none yet.
+
+| Rank | Decision | Where |
+|---|---|---|
+| 1 open-ended goals | measure before building: six unseen pages and three open-goal decompose cases; the decomposer (local, then hosted) is the first lever | `designs/unseen-tasks.md`, `hosted-roles.md` |
+| 2 recovery and replanning | the engine reads a "written down" step itself (measured); replanning is built only if the decomposer passes three offline cases | `designs/replanning.md` |
+| 3 interruptions | a window the task did not open in front is brought back or handed over, never acted on; keys that switch windows are refused; an expired session is a sign-in handover | `designs/task-window.md` s.2-3, `handover.md` |
+| 4 drag and spatial | `drag`, `scroll: left/right`, `holding ctrl/shift`, `window` (TransformPattern measured: CanMove, CanResize) | `designs/drag-and-clipboard.md` |
+| 5 multi-application | the vision model sees the task's window (measured 3/3 against 0/3); issue 21 fixed in `51c9313`; desktop-two 3/3 is the bar | `designs/task-window.md` s.1 |
+| 6 clipboard | `copy` reads the clipboard text into the history, `paste` is gated as a fill, and the agent never writes the clipboard, so every format the source put there survives | `designs/drag-and-clipboard.md` |
+| 7 email, calendar | no design: composed from a web client, the send gate and date fields; on the hand-run real-site list first | `designs/unseen-tasks.md` s.2 |
+| 8 files, CLI | as designed | `designs/tools-beyond-gui.md` |
+| 9 CAPTCHA, 2FA | hand over and take the task back; the agent never solves or types either; a `captcha` fixture; 2FA is a hand-run real task | `designs/handover.md` |
+
+Left undesigned on purpose: drawing and canvas apps, right-click menus, WinUI
+apps whose walk returns nothing, and any public benchmark. Each is named in a
+design's "not in scope" with what it waits for.

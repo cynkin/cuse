@@ -287,6 +287,33 @@ suite can lean on the ValuePattern and the hit test; phase D's replanning
 should be designed with the same method used here, a recorded failure
 replayed under each candidate, never a wording chosen by eye.
 
+## What 18 September measured, and the order from here
+
+Fable's last day. Three measurements, each in a design or a commit:
+
+- **The vision model describes the wrong window.** On the two-windows
+  fixture with the owner's chat open behind it, the full-screen description
+  was about the chat 3/3 and quoted his typed text; the same screenshot
+  cropped to the fixture's rectangle was about the fixture 3/3, with its code
+  in the description. `scripts/probe_window.py`, `designs/task-window.md`.
+  This is issue 20, the cause behind most of the 10 native failures of the
+  17th, and a privacy line as well.
+- **The planner takes a read only when it can see the fact and is told the
+  fact is what is needed now**: 4/5 with both, 5/5 Next with either alone
+  (`designs/replanning.md`). A direct question to the vision model gets the
+  value 2/2. So the engine reads a "written down" step itself, as it checks
+  every other step, and no planner wording is involved.
+- **The engine refused what its own look had read** (issue 21): fixed in
+  `51c9313`; a look answer or a note is a value source.
+
+Order from here, hardest first as the owner asked, each with a number:
+task-window (desktop-two 3/3), handover (captcha 3/3, no error verdicts),
+replanning (reference 3/3), unseen-tasks (a number for rank 1, whatever it
+is), hosted-roles measured on it, drag-and-clipboard, tools-beyond-gui.
+Phase D's replanning is built only if the decomposer passes its offline
+cases; otherwise the cases are the deliverable and the hosted decomposer is
+what is measured next.
+
 ## Rules that do not change
 
 - Ask before any live run, and say how many. Never close or type into a window
