@@ -711,6 +711,45 @@ recorded three steps for this goal on 17 September. `plan_problems` could flag "
 clickable" and "is clicked" as it flags other uncheckable steps; measure with
 `check_models.py --only decompose`.
 
+## 28. cookies — reflection says "selecting", the planner writes `select:` for a button
+
+Full bench, 18 September, cookies 0/2 (`runs/trajectories/cookies-graph-0-1789709231.jsonl`,
+`cookies-graph-0-1789710291.jsonl`). Reflection: "Close the 'Cookie settings' dialog by
+selecting 'Reject non-essential cookies'". Next decision, replayed 5 asks each:
+
+| prompt | answer |
+|---|---|
+| as recorded | 5/5 `select: the Reject non-essential cookies button` |
+| without the `note:` and `switch:` action lines | 5/5 `select: ...` |
+| "selecting" changed to "clicking" | 5/5 `click: the Reject non-essential cookies button` |
+
+`select: X` with no `=` fails to parse as a select (`ValueError`), is remembered as tried,
+and the banner is never answered. The rule the agent works under is the fair one: the
+planner is told to answer a banner "with the choice that shares the least (Reject, or
+Necessary only)", and only accepting words are gated (`loop.CONSENT`), so "Reject
+non-essential cookies" is always free to press.
+
+Fix, in code rather than wording: a `select` whose argument has no `=` is a click on the
+control it names (the gates judge it as a click). The same shape as `0a4387b` (a select
+with no dropdown clicks the option on the page). Test from this trajectory; replay #5.
+
+## 29. the `note:` and `switch:` action lines were never bench-tested, and may move wizard's first decision
+
+Both lines entered the planner prompt on 17 September (`91cf2e7`, `811c758`); the full
+bench of 18 September was the first run of the web tasks since. wizard failed 0/2 (it
+passed 17 September). Its first decision (`wizard-graph-0-1789709346.jsonl`, #1),
+replayed 5 asks each: as recorded 3/5 look for the Express option first (the
+out-of-order start the failing runs made); without the two lines 0/5 (4/5 look at Name
+and Email, 1/5 fill Name); with the 17 September description (which says the Next button
+is disabled) 0/5. Small numbers, and the description varies from run to run even at
+temperature 0 (the window probe got two wordings from three asks of one image).
+
+Ideas: offer `switch` only when the run has more than one window, and `note` only
+when... (no rule yet; its one task, reference, never used it, issue 19), through
+`loop.action_schema(exclude=...)`, which already drops verbs per step. Measure with
+`replay.py` on wizard #1 and with `check_models.py --only replies --only recovery`
+before a live run.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
