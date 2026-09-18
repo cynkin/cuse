@@ -662,6 +662,12 @@ in front; or the history saying which windows the run has (`Windows of this task
 '[cuse] Two windows', 'Second window' (in front).`), as an observation, so that
 `switch` has a name to use. Replay #8 and #13 of the trajectory above under each.
 
+**Again, 18 September after handover (`5478e6b`): desktop-two 0/3.** All three runs
+opened the second window first and could not read the code. The first move is a coin:
+replayed 10 asks, 5/10 read the code first (3/10 with the action list as it was before
+`8d8486e`). Until the models can see or reach the other window, desktop-two passes only
+when the coin lands on reading first. This is the gap `docs/fable-next.md` hands to Fable.
+
 ## 25. a value the person gave in answer to `ask` is refused as made up
 
 Same run. `ask: What is the code shown in the main window?`, the person typed 4817,
@@ -674,6 +680,9 @@ and the next fill was refused:
 person's own answer is the best source there is. Fix: add the answers of those lines
 to `read`, with a test where the value appears only in an answer. Belongs with
 `handover.md`, which changes what an `ask` does.
+
+**Fixed 18 September (`cac8738`):** answers from `asked '...', human said '...'` lines
+count as read. Test `test_a_value_the_person_gave_is_not_made_up`.
 
 ## 26. an action that did nothing is refused later, after another action changed the screen
 

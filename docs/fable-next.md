@@ -36,10 +36,8 @@ what you left and the exact prompt to start Opus with.
 - `handover.md` (`cac8738`, `5478e6b`): a CAPTCHA, a private field and an unanswered
   `ask` pause instead of ending or crashing; the bench stands in for the person
   (`standing_in`, `Task.handover`, a `captcha` fixture). Issue 25 fixed (the person's
-  answer to `ask` counts as a source). 630 tests. **Live check (captcha x3,
-  desktop-two x3) may or may not have run when you read this: look for
-  `docs/reports/handover.md`; if it is missing, that is the first thing to ask Opus
-  for.**
+  answer to `ask` counts as a source). 630 tests. Live: captcha 3/3, desktop-two 0/3
+  with no error verdict (issue 24 every run). Report `docs/reports/handover.md`.
 
 **Open, with evidence, in `docs/open-issues.md`:**
 
