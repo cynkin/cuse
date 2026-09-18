@@ -720,6 +720,15 @@ recorded three steps for this goal on 17 September. `plan_problems` could flag "
 clickable" and "is clicked" as it flags other uncheckable steps; measure with
 `check_models.py --only decompose`.
 
+**Flagged 18 September:** `loop.plan_problems` now reports a step about a control's own
+state ("is clickable", "is enabled", "is/has been clicked/pressed"). `check_models.py
+--only decompose`: every other bench task's plan unchanged (1 distinct plan in 3 each,
+no new flags); desktop-two flagged every time. Asked again with the problems, it still
+ends on "The OK button is clicked" 3/3, so desktop-two now falls back to the whole goal
+as its one step. Whether that checks better is not measured: desktop-two's live number
+is decided by issue 24 until that is fixed. Test
+`test_a_step_about_a_control_not_an_outcome_is_flagged`.
+
 ## 28. cookies — reflection says "selecting", the planner writes `select:` for a button
 
 Full bench, 18 September, cookies 0/2 (`runs/trajectories/cookies-graph-0-1789709231.jsonl`,

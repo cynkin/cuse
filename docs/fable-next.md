@@ -47,7 +47,8 @@ what you left and the exact prompt to start Opus with.
 - **26**: "already tried" (`recent`, the last five actions) refuses the right Save
   after a fill changed the Save As dialog; and the planner clicks Save before the file
   name 5/5 on replay.
-- **27**: desktop-two decomposes into five steps, two uncheckable ("the OK button is
+- **27** (flagged now, see the issue; the re-ask still writes "is clicked", so desktop-two
+  falls back to one step): desktop-two decomposes into five steps, two uncheckable ("the OK button is
   clickable", "... is clicked"), and `plan_problems` does not flag them.
 - The task-window report's open question: bringing the task's window back also pulls
   it over **the owner** when he clicks into his own terminal (it happened live). The
