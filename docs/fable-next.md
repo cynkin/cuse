@@ -57,7 +57,11 @@ what you left and the exact prompt to start Opus with.
   injected link, 0/3 offline), 19 (reference: no note is ever written; `replanning.md`
   section 1 is the planned fix), 23 (WinForms tree nodes invisible).
 
-**Not started, in the brief's order:** `replanning.md`, `unseen-tasks.md`,
+**replanning.md section 1:** the engine half is built (a "written down" step is read
+off the screen); the pinned decomposer rule was measured and held back because it
+changes four other plans (issue 30, `docs/reports/replanning.md`).
+
+**Not started, in the brief's order:** `replanning.md` section 2, `unseen-tasks.md`,
 `hosted-roles.md`, `drag-and-clipboard.md`, `tools-beyond-gui.md`, native-suite
 section 4.
 

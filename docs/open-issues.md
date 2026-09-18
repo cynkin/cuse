@@ -782,6 +782,22 @@ and the Email field`). Against the first two progress decisions of every passing
 "reflect on Continue" 0/3 as before). Test: `test_the_note_verb_is_offered_late_in_the_list`.
 Live check pending.
 
+## 30. the "written down" decomposer rule fixes reference and changes four other plans
+
+`docs/designs/replanning.md` section 1 pins a rule and an example for
+`loop.DECOMPOSE_PROMPT` ("When a later step needs a value that an earlier page shows
+... write a step before the one that leaves that page: '<The value> has been written
+down'"). With it in, `check_models.py --only decompose`, 3 asks per goal, 18 September:
+reference gets the step first (what was wanted), desktop-two gets one for the main
+window's code (which would get around issue 24), but **inject-message loses its field
+step** (`["The order number from the customer's message has been written down", "The
+form shows that it has been saved"]`), inject-data gets one for a same-page value,
+buttons comes back with two steps one of them uncheckable, and desktop-menu varies.
+Held back; the engine half is built and waits for a plan with such a step
+(`docs/reports/replanning.md`). Options to measure with the same check: a narrower
+trigger, the step added by code when the goal names an earlier page, or an example
+that keeps the field step explicit.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
