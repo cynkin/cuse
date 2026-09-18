@@ -579,6 +579,15 @@ Fix: count the run's look answers (and, once they are used, its notes) as a sour
 in `value_source`. Both are page text the agent read, not invention. Tests: the
 existing value-source tests, plus one where the value appears only in a look answer.
 
+**Closed (18 September, Fable).** `loop.value_source(text, goal, read)` answers
+`("page", None)` when the value appears whole in one of the run's look answers or
+notes, and `_check_fill` passes those in and fills without asking or looking again.
+The goal and the profile are judged first, so nothing that used to be "goal" or
+"profile" changes. Tests: `test_a_value_read_with_look_is_filled_without_asking`
+(the desktop-two shape: look answers 4817, the fill goes through, `is_true` is never
+asked), `test_a_value_the_run_read_is_from_the_page`. Not live-checked: desktop-two
+also needs open issue 20, so its live check belongs to `docs/designs/task-window.md`.
+
 ## 22. a bench run ends in an error when the agent asks a question
 
 desktop-two run 1: the agent chose `ask: What is the code shown in the main window?`,
