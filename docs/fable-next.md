@@ -1,5 +1,9 @@
 # Next Fable session: the kickoff prompt
 
+**Superseded 18 September evening:** that Fable session ran. What it decided and the
+exact prompt for Opus are in `docs/opus-next.md`; the designs in `docs/designs/before-acting.md`
+and `docs/designs/grounding-by-name.md`.
+
 Written by Opus on 18 September 2026. It stopped because the weekly allowance was
 at 100% and extra usage was being spent (the owner's condition). Paste the block
 below into a new session with Fable selected (connectors off), in `E:\PROJECTS\cuse`.

@@ -6,6 +6,7 @@ This is how to work from one so the review reads a single report and the
 
 ## Which designs, in what order
 
+The kickoff prompt for the next Opus session is `docs/opus-next.md`.
 All four reviewed designs landed and were reviewed by 17 September
 (`docs/reviews/round-1.md`, `round-2-3.md`); working-notes and native-suite
 landed on the 17th (`docs/reports/`). From 19 September nobody reviews: each
@@ -14,14 +15,16 @@ reader who was not there.
 
 | Design | Status | Order |
 |---|---|---|
-| `several-windows.md` | for later, **first**: a look and the made-up check answered from every window of the task; the read-first step added by code (issue 30 decided); a person at the keyboard is handed the run, not covered (issue 24, the task-window report's question) | 1 |
-| `tried-on-this-screen.md` | second: "already tried" means tried on this screen, measured over every recorded run first (issue 26; desktop-save) | 2 |
+| `several-windows.md`, `tried-on-this-screen.md` | built 18 September, reports in `docs/reports/`; tried-on-this-screen's live half is owed and runs inside `grounding-by-name.md`'s batch | done |
+| `before-acting.md` | **first**: the act path checks the window in front (issue 33); the covered rule judges the grounded control (issue 32). Two commits, inject-modal x3 | 1 |
+| `grounding-by-name.md` | second: a control the planner names is found by its name (issue 34; desktop-save, desktop-menu). Its 41-run batch is also tried-on-this-screen's live check | 2 |
+| issue 31's decision (`docs/open-issues.md`) | a sixth decomposer example, kept only if every other plan is unchanged offline; desktop-two x3 if it holds | 3 |
 | `task-window.md`, `handover.md` | built 18 September, reports in `docs/reports/` | done |
-| `replanning.md` | section 1's engine half built; its decomposer rule is replaced by `several-windows.md` section 3; section 2 (replanning) still waits on its three offline decomposer cases | 3 |
-| `unseen-tasks.md` | the number for rank 1: six pages built by a session that has not read the prompts, plus three open-goal decompose cases | 4 |
-| `hosted-roles.md` | measured against the open-goal cases and the unseen suite; a default changes only by its own rule | 5 |
-| `drag-and-clipboard.md` | ranks 4 and 6: `drag`, `scroll: left/right`, `holding ctrl`, `copy`, `paste`, `window` | 6 |
-| `tools-beyond-gui.md` | rank 8: files and commands, gated | 7 |
+| `replanning.md` | section 1's engine half built; its decomposer rule is replaced by `several-windows.md` section 3; section 2 (replanning) still waits on its three offline decomposer cases | 4 |
+| `unseen-tasks.md` | the number for rank 1: six pages built by a session that has not read the prompts, plus three open-goal decompose cases | 5 |
+| `hosted-roles.md` | measured against the open-goal cases and the unseen suite; a default changes only by its own rule | 6 |
+| `drag-and-clipboard.md` | ranks 4 and 6: `drag`, `scroll: left/right`, `holding ctrl`, `copy`, `paste`, `window` | 7 |
+| `tools-beyond-gui.md` | rank 8: files and commands, gated | 8 |
 | `native-suite.md` section 4, `working-notes.md` | done except the read-only Settings task (after several-windows) | as they come |
 
 Ranks 7 (email, calendar) and the CLI half of rank 8 have no design: email

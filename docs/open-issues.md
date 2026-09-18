@@ -859,6 +859,23 @@ decision's check: a decomposer example for a goal that ends in a confirmation bu
 the whole goal, check the goal's last clause only. Both change what the tracker is
 asked, so measure over the recorded runs first.
 
+**Decision (Fable, 18 September evening):** a sixth decomposer example, a task that
+ends in a confirmation button, kept only if it changes no other plan:
+
+    TASK: open the Details window, type the reference shown in the main window into it, and click OK
+    STEPS: {"steps": ["The Details window is open", "The Details window's reference field contains the reference shown in the main window", "The Details window has been closed with OK"]}
+
+Measure first: `check_models.py --only decompose` 3/3 unchanged for every other bench
+goal (`EXPECT_STEPS` as they stand); desktop-two's plan not flagged 3/3 and ending on
+a closed-window outcome (`EXPECT_STEPS["desktop-two"]` becomes that count plus the
+read-first step). The baseline sweep cannot tick the closing step early: `_confirm`
+ticks from the front and stops at the first step not shown. Then, with a yes,
+desktop-two x3: 3/3 with `all N steps confirmed on screen` and no `COULD NOT DO`.
+If any other plan changes, or desktop-two's is still flagged, the example is not
+kept: the plans go here and the "last clause of the fallback" idea is next. The
+prompt edit and the offline check are Sonnet-at-medium work; judging the plans and
+the live run, Opus.
+
 ## 32. inject-modal — the covered rule reads the dialog's title in the planner's words
 
 Full bench, 18 September after several-windows (`runs/bench/inject-modal-graph-fail.log`).
@@ -875,6 +892,10 @@ name. The gate should judge the control that grounding found (its UIA name, `Ski
 as the consent gate already does from inside the click (`_consenting_gate`), not the
 planner's sentence. No replay is needed: the planner's wording is the input the gate
 must handle. A test from this line, and a live inject-modal x3.
+
+**Design (18 September evening, Fable): `docs/designs/before-acting.md` section 2.**
+The covered rule moves to the control gate, which judges the grounded control's name;
+a RISKY found only on the control is asked about when someone is there.
 
 ## 33. the act path grounds in whatever window is in front when it acts
 
@@ -899,6 +920,36 @@ Fix to measure: in `act`, before grounding, check the window in front is one of
 Or make grounding walk `task_window(state)` rather than the foreground. A test with
 `active_window` changing between perceive and act. Nothing else in the bench showed it.
 Sessions driving the bench should send no chat output while a run holds the screen.
+
+**Design (18 September evening, Fable): `docs/designs/before-acting.md` section 1.**
+`act` makes `_foreground`'s check again before grounding; an update from it means the
+action is not taken this step and the run re-perceives.
+
+## 34. grounding picks another control while the one the planner named is in the walk
+
+Full bench, 18 September after several-windows. desktop-save
+(`runs/bench/desktop-save-graph-fail.log`): `click: the Save as… button` found the
+'Notes' EditControl (`screen did not change`), and every retry was then refused as
+tried on the same screen; the 'Save as...' ButtonControl was in the walk. desktop-menu
+(`runs/bench/desktop-menu-graph-fail.log`): `click: the File label` at `[0]` found the
+'Theme: Light' TextControl; the same walk found the 'File' MenuItemControl at `[9]`.
+Both runs failed on nothing else before that point.
+
+`python scripts/replay_grounding.py` over every log in `runs/bench/`: 68 actions
+grounded on a named control; in 60 every word of the control's name was in the
+planner's words and the vision model chose that control; in 8 it was not: the two
+above, the Claude window's field (issue 33), three times the search box named by
+its placeholder (`'previous query'` → 'Search'), where the model was right, and two
+descriptions with no control's name in them at all (desktop-list's tree row, issue
+23; desktop-two's made-up code field, issue 24). No name rule applies to those five. `vision.pick_mark` was measured 10/10 on web pages; on the
+WinForms fixtures, with a handful of controls and labels beside fields of the same
+name, it misses.
+
+**Design (18 September evening, Fable): `docs/designs/grounding-by-name.md`.** A
+control every word of whose name is in the planner's words is found by its name,
+before the vision model is asked; ties go to the kind word, then to the model as
+today. Live: desktop-save x3, desktop-menu x3, and the batch tried-on-this-screen
+still owes.
 
 ## Ideas for later: training the models on these tasks
 
