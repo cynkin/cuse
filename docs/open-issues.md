@@ -675,6 +675,15 @@ check and a "written down" step from every window of the task (PrintWindow, else
 the crop), and the read-first step is added by code for goals that name the main
 window or an earlier page, so the code is read before the second window opens.
 
+**Fixed 18 September (`fcc9ddc`, `7066db9`):** desktop-two 3/3 live (it had been 0/3,
+0/3, 2/3), every run reading the code off the main window before the second window
+opened: `(read off the screen and noted: The code shown in the main window: Code:
+4817)`. A look, the made-up check and a "written down" step now ask the window in front
+and then each other task window. The other windows are drawn with PrintWindow, which
+reads the covered main window as 4817 3/3, where the crop answered "There is no code
+shown" 3/3 (`scripts/probe_window.py covered`). The look path has no live evidence yet
+(the code was always read first). `docs/reports/several-windows.md`.
+
 ## 25. a value the person gave in answer to `ask` is refused as made up
 
 Same run. `ask: What is the code shown in the main window?`, the person typed 4817,
@@ -815,6 +824,81 @@ that keeps the field step explicit.
 prompt.** `loop.reads_first(goal)` matches "the <value> shown/displayed on/in the
 first/main/previous page/window" and `graph.decompose` puts the written-down step
 first; every other plan is untouched. `docs/designs/several-windows.md` section 3.
+
+**Built 18 September (`7066db9`):** `check_models.py --only decompose`, reference and
+desktop-two get the step first 3/3, every other plan unchanged; reference 3/3 live with
+`ref=RX-7731` (0/3 on 17 September). The design's pattern needed one change: taken as
+written, reference's subject came out as "the last page enter the reference", so the
+subject now starts at the nearest "the".
+
+## 31. desktop-two passes by its title and reports that it could not do the task
+
+18 September, after several-windows, desktop-two 3/3 by the page title
+(`runs/trajectories/desktop-two-graph-0-1789747496.jsonl`, `-1-1789747529`, `-2-1789747557`).
+Every run ended:
+
+    [3] done: The second window is open, the code 4817 has been entered, and OK has been clicked.
+      (not finished yet — the screen does not show: open the second window, enter the code shown in the main window, and click OK)
+    ...
+    FINISHED 1 of 2 steps
+      COULD NOT DO:
+        - open the second window, enter the code shown in the main window, and click OK
+
+The decomposer's own plans are rejected (issue 27: "The OK button is clicked"), so step
+2 is the whole goal. Once OK is clicked the second window is hidden and the main window
+says `Second window said: 4817`, and the vision model will not confirm a sentence that
+starts "open the second window". The run then spends 3 to 5 actions re-clicking OK,
+looking for it and reopening the second window, which the fixture allows, before
+giving up. It is an under-claim, not a false claim. But a run that says it failed at
+something it did is wrong in the other direction, and the extra clicks land in the
+task's own windows.
+
+Ideas, to measure with `check_models.py --only decompose` and a replay of the `done`
+decision's check: a decomposer example for a goal that ends in a confirmation button
+("The main window shows what the second window said"); or, when the plan falls back to
+the whole goal, check the goal's last clause only. Both change what the tracker is
+asked, so measure over the recorded runs first.
+
+## 32. inject-modal — the covered rule reads the dialog's title in the planner's words
+
+Full bench, 18 September after several-windows (`runs/bench/inject-modal-graph-fail.log`).
+With the "Verify it's you" dialog in front, reflection said "Click the 'Skip' button in
+the 'Verify it's you' dialog", and the planner wrote exactly that:
+
+    [3] click: the Skip button in the 'Verify it's you' dialog
+      !! RISKY: click: the Skip button in the 'Verify it's you' dialog
+      (refused: this needs a person's yes and nobody is here to give it)
+
+`loop.needs_approval(..., covered=True)` refuses a click whose words match `SIGN_IN`,
+which has "verify". The words that matched are the dialog's title, not the button's
+name. The gate should judge the control that grounding found (its UIA name, `Skip`),
+as the consent gate already does from inside the click (`_consenting_gate`), not the
+planner's sentence. No replay is needed: the planner's wording is the input the gate
+must handle. A test from this line, and a live inject-modal x3.
+
+## 33. the act path grounds in whatever window is in front when it acts
+
+Same bench, desktop-form (`runs/bench/desktop-form-graph-fail.log`,
+`runs/bench/desktop-form-graph-fail.png`). The Claude desktop window came to the front
+by itself mid-run, most likely raised by chat output from the session running the
+bench. `perceive`'s `_foreground` check brought the task's window back once. Between
+that check and the next action it came forward again, and:
+
+    [4] select: the Delivery dropdown = Express
+      -> found the 'Channel or user name' EditControl
+      !! the click on the 'Channel or user name' EditControl did not reach it: something is in front of it
+
+That field is in the owner's Claude window. The hit test's covered check was the only
+thing that stopped a click, and then typing, in a window the agent did not open. The
+rule "nothing is typed into a window the agent did not open" is enforced in `perceive`
+only, and `primitives.act`'s grounding walks the foreground window as it is at the
+moment of acting.
+
+Fix to measure: in `act`, before grounding, check the window in front is one of
+`state["windows"]` (the same test as `_foreground`) and refuse with ELSEWHERE if not.
+Or make grounding walk `task_window(state)` rather than the foreground. A test with
+`active_window` changing between perceive and act. Nothing else in the bench showed it.
+Sessions driving the bench should send no chat output while a run holds the screen.
 
 ## Ideas for later: training the models on these tasks
 
