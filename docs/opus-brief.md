@@ -14,14 +14,15 @@ reader who was not there.
 
 | Design | Status | Order |
 |---|---|---|
-| `task-window.md` | for later, **first**: the vision model is shown the task's window, not the desktop (issue 20); a foreign window in front is brought back or handed over | 1 |
-| `handover.md` | second: a CAPTCHA, a private field and an unanswered `ask` pause the run instead of ending or crashing it (rank 9, issue 22) | 2 |
-| `replanning.md` | third: a "written down" step the engine reads itself (issue 19), then replanning, measured on the decomposer before it is built (rank 2) | 3 |
+| `several-windows.md` | for later, **first**: a look and the made-up check answered from every window of the task; the read-first step added by code (issue 30 decided); a person at the keyboard is handed the run, not covered (issue 24, the task-window report's question) | 1 |
+| `tried-on-this-screen.md` | second: "already tried" means tried on this screen, measured over every recorded run first (issue 26; desktop-save) | 2 |
+| `task-window.md`, `handover.md` | built 18 September, reports in `docs/reports/` | done |
+| `replanning.md` | section 1's engine half built; its decomposer rule is replaced by `several-windows.md` section 3; section 2 (replanning) still waits on its three offline decomposer cases | 3 |
 | `unseen-tasks.md` | the number for rank 1: six pages built by a session that has not read the prompts, plus three open-goal decompose cases | 4 |
 | `hosted-roles.md` | measured against the open-goal cases and the unseen suite; a default changes only by its own rule | 5 |
 | `drag-and-clipboard.md` | ranks 4 and 6: `drag`, `scroll: left/right`, `holding ctrl`, `copy`, `paste`, `window` | 6 |
 | `tools-beyond-gui.md` | rank 8: files and commands, gated | 7 |
-| `native-suite.md` section 4, `working-notes.md` | done except the read-only Settings task (after task-window) | as they come |
+| `native-suite.md` section 4, `working-notes.md` | done except the read-only Settings task (after several-windows) | as they come |
 
 Ranks 7 (email, calendar) and the CLI half of rank 8 have no design: email
 and calendar are composed from a web client, the send gate (`RISKY` has

@@ -314,6 +314,25 @@ Phase D's replanning is built only if the decomposer passes its offline
 cases; otherwise the cases are the deliverable and the hosted decomposer is
 what is measured next.
 
+## What 18 September evening measured
+
+After Opus built task-window and handover (`docs/reports/`): the crop holds
+(no other window's text reached a prompt in 9 native runs; the web bench is
+unchanged by it), and the failures moved to three places, each measured:
+
+- **Naming the task's windows to the planner does nothing**: desktop-two's
+  two made-up fills replayed 5/5 the same with a line listing the windows.
+  So a look is answered by the engine from every window of the task, and the
+  read-first step is added by code when the goal names an earlier page or
+  window (`designs/several-windows.md`; issues 24 and 30).
+- **No observation stops Save being clicked before the file name** (5/5 as
+  recorded, 5/5 with the dialog's fields named first). What lets the run
+  recover is the repeat rule: "already tried" becomes "tried on this screen"
+  (`designs/tried-on-this-screen.md`; issue 26).
+- **The engine cannot tell a person from a notification** and covered the
+  owner's terminal once. The OS's idle counter can (`several-windows.md`
+  section 4).
+
 ## Rules that do not change
 
 - Ask before any live run, and say how many. Never close or type into a window

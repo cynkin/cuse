@@ -668,6 +668,13 @@ replayed 10 asks, 5/10 read the code first (3/10 with the action list as it was 
 `8d8486e`). Until the models can see or reach the other window, desktop-two passes only
 when the coin lands on reading first. This is the gap `docs/fable-next.md` hands to Fable.
 
+**Design (18 September evening, Fable): `docs/designs/several-windows.md`.** The
+observation line was measured: #8 and #13 replayed 5/5 unchanged with `Windows of
+this task: ...` under the description. So the engine answers a look, the made-up
+check and a "written down" step from every window of the task (PrintWindow, else
+the crop), and the read-first step is added by code for goals that name the main
+window or an earlier page, so the code is read before the second window opens.
+
 ## 25. a value the person gave in answer to `ask` is refused as made up
 
 Same run. `ask: What is the code shown in the main window?`, the person typed 4817,
@@ -707,6 +714,12 @@ name (`1. The notes field contains exactly 'hello'`, `2. A file named 'notes.txt
 been saved`), so nothing ticks between the two, and the effects line after Save as…
 names Explorer's chrome ("Search, Previous Locations, Refresh ... and 31 more") and
 not the File name box.
+
+**Design (18 September evening, Fable): `docs/designs/tried-on-this-screen.md`.**
+The Save-first click is the planner's and no observation moves it (5/5 as
+recorded, 5/5 with the effects line naming the dialog's fields first); the fix
+is that "already tried" means tried on a screen that has not moved since,
+measured over every recorded refusal before a live run.
 
 ## 27. desktop-two decomposes into five steps, two of which cannot be seen
 
@@ -797,6 +810,11 @@ Held back; the engine half is built and waits for a plan with such a step
 (`docs/reports/replanning.md`). Options to measure with the same check: a narrower
 trigger, the step added by code when the goal names an earlier page, or an example
 that keeps the field step explicit.
+
+**Decided (18 September evening, Fable): the rule is added by code, not by the
+prompt.** `loop.reads_first(goal)` matches "the <value> shown/displayed on/in the
+first/main/previous page/window" and `graph.decompose` puts the written-down step
+first; every other plan is untouched. `docs/designs/several-windows.md` section 3.
 
 ## Ideas for later: training the models on these tasks
 

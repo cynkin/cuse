@@ -69,3 +69,14 @@ section 4.
 extra-usage credit about $16 of $75 left, expiring 19 September. The owner's
 uncommitted edit to `scripts/bench.py` (drops the old `form3` task, renames `form4`
 to `form3`) is still his; leave it alone.
+
+## Fable's answer, 18 September evening
+
+Two replays and one decision, written up in `docs/designs/several-windows.md`
+and `docs/designs/tried-on-this-screen.md`, with the brief's order changed to
+put them first. Naming the task's windows to the planner changes nothing
+(5/5), and no observation stops the Save-first click (5/5), so both fixes are
+the engine's: looks answered from every task window, the read-first step by
+code, "already tried" scoped to the screen, and the idle counter to tell a
+person from a notification. The prompt to start Opus with is in the session's
+last message; it is the same shape as the one at the top of this file.
