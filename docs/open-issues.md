@@ -578,6 +578,8 @@ window 3/3 (and quoted his typed text); cropped to the fixture's DWM rectangle i
 was about the fixture 3/3. Every image the vision model sees becomes the task's
 window; grounding keeps the full frame.
 
+**Closed on 18 September (task-window, `b529c27`, `9d00139`):** every image the vision model is given is cropped to the task's window (`graph.seen`). In the 9 live runs after it, no description or prompt named a window the task did not open. What the crop costs is issue 24.
+
 ## 21. a value the agent read with `look` is refused as made up
 
 desktop-two, all three runs, 17 September. The agent read the code correctly
@@ -632,6 +634,82 @@ runs; PowerShell 7 is not installed on this machine, so the fixture cannot be mo
 to modern .NET here. Until it is, the design's "expand the Archive folder" half of
 desktop-list cannot pass, and a tree in a real application may or may not behave the
 same way — a real app (Explorer's folder pane) would say which.
+
+## 24. with the second window in front, the main window cannot be read
+
+desktop-two run 3, 18 September 2026, after task-window (`b529c27`, `9d00139`).
+Trajectory `runs/trajectories/desktop-two-graph-2-1789708359.jsonl`. The run opened
+the second window **before** reading the code, and from then on the models were
+shown the second window only (`graph.seen` crops to the window in front):
+
+    [7] look: for the code shown in the main window -> there is no code shown in the main window
+    [12] look: for the code shown in the main window -> there is no code shown in the main window
+
+and the made-up check (`_check_fill`, "The text '4817' is shown somewhere on the
+screen") was asked of the same crop, so 4817 was refused even after the person said it
+(issue 25). Runs 1 and 2 passed because they read the code first
+(`look: the main window's code -> Code: 4817`). The planner never used `switch`.
+
+This is what the design put out of scope ("several task windows side by side: the
+window in front is the task's window; `switch` changes it"), and desktop-two is the
+task that needs it. Before task-window the whole screen showed both windows, which is
+why this did not happen then; that is not a reason to go back, since the same whole
+screen carried the owner's chat text.
+
+Ideas, to measure offline before any live run: a `look` or the made-up check asked of
+every window in `state["windows"]` (one crop each, first yes wins), not only the one
+in front; or the history saying which windows the run has (`Windows of this task:
+'[cuse] Two windows', 'Second window' (in front).`), as an observation, so that
+`switch` has a name to use. Replay #8 and #13 of the trajectory above under each.
+
+## 25. a value the person gave in answer to `ask` is refused as made up
+
+Same run. `ask: What is the code shown in the main window?`, the person typed 4817,
+and the next fill was refused:
+
+    [10] fill: the Code field = 4817   ('4817' is not in the goal, the details or on the screen: made up)
+
+`graph._check_fill` passes `loop.value_source` the run's look answers and notes
+(`51c9313`, issue 21) but not its `asked '...', human said '...'` history lines. The
+person's own answer is the best source there is. Fix: add the answers of those lines
+to `read`, with a test where the value appears only in an answer. Belongs with
+`handover.md`, which changes what an `ask` does.
+
+## 26. an action that did nothing is refused later, after another action changed the screen
+
+desktop-save run 2 (`runs/trajectories/desktop-save-graph-1-1789708174.jsonl`): in the
+Save As dialog the planner clicked Save with the File name box empty (nothing happened,
+correctly), filled the File name box (`reads back 'notes.txt'`), and then
+
+    [6] click: the Save button   (already tried — forcing a different approach)
+
+The Save that would have worked was refused, because "already tried" is judged on the
+last five actions (`recent`) and a fill in between does not clear it. `recent` is
+cleared when a step is ticked or the page scrolls, not when a different action moves
+the screen. The rule exists for a reason (a planner repeating a click that did
+nothing), so a change needs its own measurement: e.g. clear `recent` of an action once
+a *different* action has changed the screen since it was tried, and replay the
+desktop-save and wizard trajectories under it.
+
+Also from desktop-save, all three runs: the planner clicks Save before filling the
+File name box, although the description says the box is empty. Replayed, #3 of the
+trajectory above, 5/5 `click: the Save button`. The plan has no step for the file
+name (`1. The notes field contains exactly 'hello'`, `2. A file named 'notes.txt' has
+been saved`), so nothing ticks between the two, and the effects line after Save as…
+names Explorer's chrome ("Search, Previous Locations, Refresh ... and 31 more") and
+not the File name box.
+
+## 27. desktop-two decomposes into five steps, two of which cannot be seen
+
+18 September, 3 of 3 decompositions, `plan_problems` found nothing:
+`The second window is open`, `The code field in the main window contains the code to
+enter`, `The OK button is clickable`, `The code has been entered correctly`, `The OK
+button is clicked`. Step 3 is true of any enabled button and step 5 is an action. In
+runs 1 and 2 the title was right at step [3] and the run spent 11 more actions on
+steps 3 and 5 (60s and 52s against 26s for desktop-menu). The native-suite report
+recorded three steps for this goal on 17 September. `plan_problems` could flag "is
+clickable" and "is clicked" as it flags other uncheckable steps; measure with
+`check_models.py --only decompose`.
 
 ## Ideas for later: training the models on these tasks
 
