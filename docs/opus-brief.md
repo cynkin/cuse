@@ -20,11 +20,12 @@ reader who was not there.
 | `grounding-by-name.md` | second: a control the planner names is found by its name (issue 34; desktop-save, desktop-menu). Its 41-run batch is also tried-on-this-screen's live check | 2 |
 | issue 31's decision (`docs/open-issues.md`) | a sixth decomposer example, kept only if every other plan is unchanged offline; desktop-two x3 if it holds | 3 |
 | `task-window.md`, `handover.md` | built 18 September, reports in `docs/reports/` | done |
-| `replanning.md` | section 1's engine half built; its decomposer rule is replaced by `several-windows.md` section 3; section 2 (replanning) still waits on its three offline decomposer cases | 4 |
-| `unseen-tasks.md` | the number for rank 1: six pages built by a session that has not read the prompts, plus three open-goal decompose cases | 5 |
-| `hosted-roles.md` | measured against the open-goal cases and the unseen suite; a default changes only by its own rule | 6 |
-| `drag-and-clipboard.md` | ranks 4 and 6: `drag`, `scroll: left/right`, `holding ctrl`, `copy`, `paste`, `window` | 7 |
-| `tools-beyond-gui.md` | rank 8: files and commands, gated | 8 |
+| `expired-session.md` | items 6 and 11: a sign-in that appears mid-task is handed to the person as a whole, the bench stands in, and the trace is grepped for the secret. session x3, captcha x3 | 4 |
+| `replanning.md` | section 1's engine half built; its decomposer rule is replaced by `several-windows.md` section 3; section 2 (replanning) still waits on its three offline decomposer cases | 5 |
+| `unseen-tasks.md` | the number for rank 1: six pages built by a session that has not read the prompts, plus three open-goal decompose cases | 6 |
+| `hosted-roles.md` | measured against the open-goal cases and the unseen suite; a default changes only by its own rule | 7 |
+| `drag-and-clipboard.md` | ranks 4 and 6: `drag`, `scroll: left/right`, `holding ctrl`, `copy`, `paste`, `window` | 8 |
+| `tools-beyond-gui.md` | rank 8: files and commands, gated | 9 |
 | `native-suite.md` section 4, `working-notes.md` | done except the read-only Settings task (after several-windows) | as they come |
 
 Ranks 7 (email, calendar) and the CLI half of rank 8 have no design: email

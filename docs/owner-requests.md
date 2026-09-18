@@ -20,7 +20,7 @@ ranking below is Opus's reading of "hardest"; it is open to argument.
 | 6 | **Clipboard and cross-application transfer** (10) | nothing | copy and paste of text, images and files; formatted content kept (HTML/RTF formats); the owner's example is a table from a PDF into Excel with the columns intact |
 | 7 | **Email** (4) and **calendar** (5) | nothing specific | probably composed from the rest (web mail or a desktop client, a send gate, date fields already work) or reached through tools; sending is irreversible |
 | 8 | **File management and navigation** (2), **CLI operations** (3) | nothing built; `designs/tools-beyond-gui.md` is written | build it, or redesign it in the light of the above |
-| 9 | **CAPTCHA handed to the person** (1), **sign-in with 2FA** (6) | a CAPTCHA is detected (`loop.BLOCKED`) and the run **ends** (`graph.blocked`); private fields are gated | pause, tell the person, wait while they solve it or sign in, look again and carry on. The agent never solves a CAPTCHA and never types a password or a code |
+| 9 (CAPTCHA built 18 Sept; `designs/expired-session.md` for the rest) | **CAPTCHA handed to the person** (1), **sign-in with 2FA** (6) | a CAPTCHA is detected (`loop.BLOCKED`) and the run **ends** (`graph.blocked`); private fields are gated | pause, tell the person, wait while they solve it or sign in, look again and carry on. The agent never solves a CAPTCHA and never types a password or a code |
 
 His words on rank 1, which set the bar for the whole list: it should not need a
 benchmark written as "click X, click Y, type Z"; given "book me a flight to

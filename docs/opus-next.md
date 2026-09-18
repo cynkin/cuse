@@ -52,7 +52,10 @@ The 18 September runs said three things, and the order follows from them.
    if `check_models.py --only decompose` shows every other plan unchanged; the
    text is in the issue. Measured first, live (desktop-two x3) only if it holds.
 
-After these, the brief's order stands: `replanning.md` section 2 (its three
+After these, `expired-session.md` (the owner's items 6 and 11: a session that
+expires mid-task is signed into by the person and the task resumes; the bench
+stands in as for CAPTCHA, and the trace is grepped for the secret). Then the
+brief's order stands: `replanning.md` section 2 (its three
 offline cases decide whether it is built), `unseen-tasks.md`, `hosted-roles.md`,
 `drag-and-clipboard.md`, `tools-beyond-gui.md`.
 
