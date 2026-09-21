@@ -36,8 +36,9 @@ observe (one JS call over CDP: controls, values, covered?, above/below the fold)
    │     click_target     over clickable controls
    │     type_text_target over fields
    │     select_target    over (dropdown, option) pairs
-   │     value_<field>    per field: which of the goal's quoted values / profile
-   │                      values / dates belongs here, or NONE
+   │     value_<field>    per field: which of the goal's quoted values or dates
+   │                      belongs here, or NONE
+   │     layer_<n>        Noul per pop-up covering the page: does the goal ask about it?
    │     finished         Noul: does the page show every part of the goal done?
    │
    ├─ code: gates (bot check, private field, approval for risky clicks)
@@ -56,7 +57,7 @@ Each difference traces to a failure measured in `03-results.md`.
 | Refusals never reach history | Every refusal and every blocked click is in `recent_actions` with its reason | Same |
 | Only in-viewport controls; SCROLL is a model decision | Controls below the fold are listed with `where: below`; choosing one scrolls it into view in code | `search`, `longform`: Jev chose BLOCKED over SCROLL_DOWN |
 | No role for `<input type=date>` | Date fields are fields; the date is parsed from the goal in code and set as `YYYY-MM-DD` | `controls` |
-| A generative helper writes every value | Jev picks the value from a closed list (the goal's quoted values, the profile, dates the goal names). A local model writes one only when no listed value fits, and it must pass cuse's `value_source` check | `required`; Jev docs: it is a chooser, not a writer |
+| A generative helper writes every value | Jev picks the value from a closed list (the goal's quoted values and dates). Otherwise the person's profile is matched to the field locally, and last a local model writes one, which must pass cuse's `value_source` check. Personal details never go to TypeSafe | `required`; Jev docs: it is a chooser, not a writer |
 | DONE is the model's word | DONE is accepted only when the `finished` Noul in the same request agrees | cuse's standing rule: never trust the claim |
 | No consent, injection, bot-check, approval | cuse's gates, applied in code before the model sees the table | `form2` false claim |
 | BLOCKED ends the run | BLOCKED hands to the engine: dismiss what is covering the page, scroll, or wait, before giving up | instrumental steps belong to the engine (`03-results.md` round 3) |
