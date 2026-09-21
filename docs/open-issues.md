@@ -980,6 +980,26 @@ before the vision model is asked; ties go to the kind word, then to the model as
 today. Live: desktop-save x3, desktop-menu x3, and the batch tried-on-this-screen
 still owes.
 
+## 35. replanning: the decomposer does not find another route (replanning.md section 2 not built)
+
+21 September, `check_models.py --only replan` (new), qwen3:8b, 3 asks per case, through
+`loop.decompose(goal, problems)` with the problems in the design's shape:
+
+| case | problems given | another route | the plan it wrote, 3 of 3 alike or nearly |
+|---|---|---|---|
+| reference | step 3 (the Booking reference field) could not be reached: the reference is not shown on this page; the screen now shows the last page | **0/3** | name, Express, `The last page of the booking form is showing`, the reference field, saved |
+| review | step 2 (saved) could not be reached: nothing matches 'the Save button'; controls on the page now: Name, Email, Review order | **0/3** | `The name field contains exactly 'Ana'`, `The order has been saved` |
+| menu | step 1 (theme Dark) could not be reached: nothing matches 'the Theme dropdown'; controls on the page now: File, Edit, View | **0/3** | `The theme is set to Dark`, `The settings have been saved` |
+
+The decomposer writes the same plan again: it treats the problems as wording mistakes
+to avoid (which is how `decompose`'s retry frames them: "An earlier attempt at these
+steps was rejected ... Write the steps again without those mistakes"), not as a route
+that is closed. By the design's rule (any case under 2/3), section 2 and its `detour`
+fixture are not built. What is next, from the design: `hosted-roles.md`, a stronger
+decomposer measured against these same three cases (`--only replan --planner <model>`).
+A replan prompt of its own, framed as "this route is closed, find another", is the
+other lever; it is a new prompt, so it is measured here first, not built.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
