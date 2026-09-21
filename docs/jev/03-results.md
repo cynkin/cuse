@@ -3,6 +3,11 @@
 Run 20 September 2026. `python scripts/bench_jev.py --arm all --reps 1` over 14
 tasks. Raw rows in `runs/jev-bench/rows.csv`, transcripts in `runs/jev-bench/`.
 
+**Outcome (22 September).** The rework in `04-rework.md` passed all 24
+browser tasks at a 2.3 s median, and is what cuse builds on. The `indexed`,
+`jev` and `jev+` arms, `agent/indexed.py` and `scripts/jev_arms.py` were
+removed; this page is their record. The bench is now `scripts/bench_engines.py`.
+
 ## The arms
 
 | arm | decides | grounds | verifies | runs where |

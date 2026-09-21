@@ -84,6 +84,23 @@ input, a bounded post-action wait, and structural change detection.
   in a background tab while the person watched another.
 - **Before giving up, the page gets a few seconds** to change on its own.
 
+## Results
+
+22 September 2026, `python scripts/bench_engines.py --arm web`, all 24 browser
+tasks, one run each, after the fixes above and two found by the fixture tests
+(`inject-data`: a notice split across text nodes survived the cut;
+`inject-message`: sharing data was not known as consent).
+
+| | `web` | `graph` (20 Sept, 12 tasks) |
+| --- | --- | --- |
+| pass | **24/24** | 11/12 |
+| false claims | 0 | 1 |
+| median | **2.3 s** | 62.8 s |
+| model calls/run | 4.5 | 22.4 |
+
+The slowest were the runs that must end without a claim or wait on the page:
+`form2` 13 s, `required-missing` 11 s, `slow` 9 s. Everything else took 1–4 s.
+
 ## Scope
 
 Browser only, over CDP, in a Chrome started with a debugging port. The
