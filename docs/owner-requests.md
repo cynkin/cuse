@@ -73,3 +73,17 @@ or a reason it needs none yet.
 Left undesigned on purpose: drawing and canvas apps, right-click menus, WinUI
 apps whose walk returns nothing, and any public benchmark. Each is named in a
 design's "not in scope" with what it waits for.
+
+## Where each item stands, 21 September (Opus)
+
+| Rank | Built | Measured | Owed |
+|---|---|---|---|
+| 1 open-ended goals | three open-goal decompose cases; the hosted client | local decomposer 0/3 on each (the flight plan books with no stop before paying) | the six unseen pages (a fresh session); hosted numbers (an API key) |
+| 2 recovery and replanning | `replan` offline check | 0/3 on all three cases, so replanning is not built (issue 35) | a hosted decomposer against the same cases |
+| 3 interruptions | the act path re-checks the window; a sign-in in front is handed over whole | tests | session x3, captcha x3 live |
+| 4 drag and spatial | `drag`, `scroll: left/right`, `holding ctrl/shift`, `window` | the action list A/B within noise; teaching `holding ctrl` moved 24/198 decisions, so it is not taught | drag, hscroll, multiselect x3 live |
+| 5 multi-application | (18 Sept) | issue 31's example not kept | desktop-two once 31 is decided |
+| 6 clipboard | `copy` (reads, never writes), `paste` (gated as a fill) | tests | clipboard x3 live |
+| 7 email, calendar | nothing new, by design | | the hand-run real-site list |
+| 8 files, CLI | `read`, `write`, `run`, confined to a workspace; file steps read from the file | the planner never picks `read` by itself (0/5); an injected file line is cut before it reaches the planner | files-* x3 live |
+| 9 CAPTCHA, 2FA | CAPTCHA (18 Sept); the whole sign-in handed over, `hunter2` in no log (test) | tests | session x3 live |

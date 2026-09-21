@@ -1,28 +1,45 @@
-# Next Opus session: the kickoff prompt
+# Next session: the kickoff prompt
 
-Written by Fable on 18 September 2026, evening, after reading
-`docs/reports/several-windows.md`, `docs/reports/tried-on-this-screen.md`, issues
-31 to 33, the code behind them and every bench log. Paste the block below into a
-new session with Opus selected, in `E:\PROJECTS\cuse`.
+Updated by Opus on 21 September 2026, after building every design in the brief's order
+(reports in `docs/reports/`). What is left is live runs, which need the owner's yes, and
+three measurements that need something only the owner can give (an API key, a fresh
+session for the unseen pages). Paste the block below into a new session in
+`E:\PROJECTS\cuse`.
 
 ```
-Read docs/opus-next.md (below the prompt: what Fable decided and why), then
-docs/opus-brief.md (how to work from a design), docs/designs/before-acting.md,
-docs/designs/grounding-by-name.md, and open issues 31 to 34 in
-docs/open-issues.md. The runs they come from are in docs/reports/several-windows.md
-and docs/reports/tried-on-this-screen.md. Read more only if you need it.
-
-Build before-acting.md section 2 (section 1 is already built; one commit,
-inject-modal x3 with my yes), then
-grounding-by-name.md (one commit; its live batch of 41 runs is also
-tried-on-this-screen's owed live check, ask first with the count). Then issue
-31's decision, measured offline before anything is kept. One report per design
-in docs/reports/, in the brief's shape. Fast-forward master and push after each
-commit. Send no chat output while a live run holds the screen. If a live batch
-would spend extra usage, stop before it and say so.
+Read docs/opus-next.md, then docs/opus-brief.md's table. Every design is built or
+measured; the reports in docs/reports/ each end with the live runs they owe. Ask the
+owner for the live batch below, saying the count, and wait for the yes. Run it with
+no chat output while it holds the screen. Report each result in its design's report
+and in docs/open-issues.md where it fails. A failure is replayed offline, not tuned
+live. Fast-forward master and push after each commit.
 ```
 
-## What Fable left, and why this order
+## The live batch owed (ask first; about 100 runs, roughly 90 minutes)
+
+Run from a checkout of `master` with `PYTHONPATH` set to it. The editable install points
+at `E:\PROJECTS\cuse`, whose working copy is on the owner's `jev` branch.
+
+| runs | tasks | bar | report |
+|---|---|---|---|
+| 3 | inject-modal | 3/3, `found the 'Skip' ButtonControl`, no RISKY on Skip | `before-acting.md` |
+| 41 | desktop-save x3, desktop-menu x3, wizard x3, popup x3, one full bench | as the report says | `grounding-by-name.md`, `tried-on-this-screen.md` |
+| 6 | session x3, captcha x3 | 3/3 each; `hunter2` in no log | `expired-session.md` |
+| 12 | drag, hscroll, multiselect, clipboard x3 | recorded as they are; multiselect is expected to fail | `drag-and-clipboard.md` |
+| 12 | files-read, files-write, files-sum, files-inject x3 | recorded as they are; files-read is expected to fail | `tools-beyond-gui.md` |
+| 3 | desktop-two | only if issue 31's next idea is chosen | `open-issues.md` 31 |
+
+## Owed, and waiting on the owner
+
+- **An `ANTHROPIC_API_KEY`** (and `pip install -e .[hosted]`), for `hosted-roles.md`'s
+  tables. The commands are in its report, and they cost money, so ask first.
+- **The six unseen pages**, built by a session that has not read `agent/loop.py`.
+  A background-task chip was offered on 21 September with a self-contained prompt.
+- **Issue 31**: the example rewords ten plans; the next idea needs a final frame from a
+  passing run, which the bench does not keep.
+
+## History: what Fable left on 18 September
+
 
 The 18 September runs said three things, and the order follows from them.
 

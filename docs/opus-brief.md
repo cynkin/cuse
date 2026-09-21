@@ -15,18 +15,17 @@ reader who was not there.
 
 | Design | Status | Order |
 |---|---|---|
-| `several-windows.md`, `tried-on-this-screen.md` | built 18 September, reports in `docs/reports/`; tried-on-this-screen's live half is owed and runs inside `grounding-by-name.md`'s batch | done |
-| `before-acting.md` | **first**: section 1 (issue 33, the act path checks the window in front) is built; section 2 (issue 32, the covered rule judges the grounded control) is one commit, inject-modal x3 | 1 |
-| `grounding-by-name.md` | second: a control the planner names is found by its name (issue 34; desktop-save, desktop-menu). Its 41-run batch is also tried-on-this-screen's live check | 2 |
-| issue 31's decision (`docs/open-issues.md`) | a sixth decomposer example, kept only if every other plan is unchanged offline; desktop-two x3 if it holds | 3 |
-| `task-window.md`, `handover.md` | built 18 September, reports in `docs/reports/` | done |
-| `expired-session.md` | items 6 and 11: a sign-in that appears mid-task is handed to the person as a whole, the bench stands in, and the trace is grepped for the secret. session x3, captcha x3 | 4 |
-| `replanning.md` | section 1's engine half built; its decomposer rule is replaced by `several-windows.md` section 3; section 2 (replanning) still waits on its three offline decomposer cases | 5 |
-| `unseen-tasks.md` | the number for rank 1: six pages built by a session that has not read the prompts, plus three open-goal decompose cases | 6 |
-| `hosted-roles.md` | measured against the open-goal cases and the unseen suite; a default changes only by its own rule | 7 |
-| `drag-and-clipboard.md` | ranks 4 and 6: `drag`, `scroll: left/right`, `holding ctrl`, `copy`, `paste`, `window` | 8 |
-| `tools-beyond-gui.md` | rank 8: files and commands, gated | 9 |
-| `native-suite.md` section 4, `working-notes.md` | done except the read-only Settings task (after several-windows) | as they come |
+| `several-windows.md`, `tried-on-this-screen.md`, `task-window.md`, `handover.md` | built 18 September; tried-on-this-screen's live half runs in grounding-by-name's batch | done |
+| `before-acting.md` | both sections built (s.2 on 21 September); inject-modal x3 owed | live owed |
+| `grounding-by-name.md` | built 21 September; the 41-run batch owed | live owed |
+| issue 31's decision | measured 21 September, **not kept** (rewords ten other plans); open | open |
+| `expired-session.md` + `signed-out.md` | built together 21 September (signed-out's trigger, expired-session's fixture and stand-in); session x3, captcha x3 owed | live owed |
+| `replanning.md` s.2 | measured 21 September: 0/3 on all three cases, **not built** (issue 35) | waits on a hosted decomposer |
+| `unseen-tasks.md` | open goals measured (0/3 each, local); the six pages go to a session that has not read the prompts | pages to build |
+| `hosted-roles.md` | client built, off by default; every measurement owed (no API key) | measurements owed |
+| `drag-and-clipboard.md` | verbs and four tasks built 21 September; 12 runs owed | live owed |
+| `tools-beyond-gui.md` | built 21 September; 12 runs owed; the planner never picks `read` (0/5) | live owed |
+| `native-suite.md` section 4 | waits for the four native tasks to pass | later |
 
 Ranks 7 (email, calendar) and the CLI half of rank 8 have no design: email
 and calendar are composed from a web client, the send gate (`RISKY` has
