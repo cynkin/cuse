@@ -67,6 +67,22 @@ Indexed action space, operation-specific target heads in one request, stable
 per-node identity, a freshness check before input, hit-testing at the moment of
 input, a bounded post-action wait, and structural change detection.
 
+## Added after the first live run (11/12)
+
+- **A field is clickable as well as typeable.** Jev reads literally: "click the
+  search box", with only buttons offered to click, clicked the Search button
+  and submitted the old query. JEV offers an "Open <field>" click for the same
+  reason.
+- **New tabs are followed.** A `target="_blank"` link moves the work to the tab
+  it opened, as a person's browser would.
+- **What the run has read is kept.** A value shown on page 1 and needed on page
+  3 is found in the text of earlier pages, by the local model, and checked with
+  `value_source` like any other.
+- **A bot check is handed over,** and the run carries on once it has gone.
+- **The tab the agent works in is the one in front.** The first version worked
+  in a background tab while the person watched another.
+- **Before giving up, the page gets a few seconds** to change on its own.
+
 ## Scope
 
 Browser only, over CDP, in a Chrome started with a debugging port. The
