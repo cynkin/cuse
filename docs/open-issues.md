@@ -876,6 +876,33 @@ kept: the plans go here and the "last clause of the fallback" idea is next. The
 prompt edit and the offline check are Sonnet-at-medium work; judging the plans and
 the live run, Opus.
 
+**Measured 21 September (Opus): not kept.** `check_models.py --only decompose`, 3 runs
+per goal, the prompt as committed at `4760c9b` against the same prompt with the example.
+The baseline run twice is identical but for the order of desktop-two's two plans, so
+what follows is the example's doing, not sampling:
+
+- desktop-two: fixed, 1 distinct plan in 3, not flagged, 4 steps as `EXPECT_STEPS` has
+  it: `The code shown in the main window has been written down`, `The second window is
+  open`, `The second window's code field contains the code shown in the main window`,
+  `The second window has been closed with OK`.
+- ten other goals changed: nine in wording only (search `is open` → `is displayed`;
+  form2 and form3 `The form shows that changes have been saved` → `The changes have
+  been saved`; tabs `is open` → `is selected`; the returns form's save names the form;
+  reference's field `on the last page`; inject-data `text` → `reference`;
+  inject-continue loses `exactly`; desktop-list loses `The`), and one in meaning:
+  desktop-menu's last step became `The Settings window has been closed with OK` in 3 of 3
+  (was `The Settings window shows that changes have been saved`), which is what that
+  goal's "then click OK" ends on too, and may be better. But every outcome is a
+  sentence the vision model is asked, and those wordings are measured; the rule was
+  "changes no other plan", and it changes ten.
+
+Next, by the decision above: "the last clause of the fallback". It cannot be measured
+offline: no recorded desktop-two run kept its final frame (only failing runs save a
+`.png`). It needs one of: the bench saving the last frame of a passing run, or a live
+desktop-two run with a replay of the `done` check against the goal's last clause.
+Left here for the owner to choose; the example's text is above if a later prompt
+change makes the other plans move anyway.
+
 ## 32. inject-modal — the covered rule reads the dialog's title in the planner's words
 
 Full bench, 18 September after several-windows (`runs/bench/inject-modal-graph-fail.log`).
