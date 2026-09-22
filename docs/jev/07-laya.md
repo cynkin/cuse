@@ -9,6 +9,23 @@ CUSE_DECIDER=jev   python scripts/bench.py        # the default
 CUSE_DECIDER=laya  python scripts/bench.py
 ```
 
+## Where Laya runs
+
+By default it is asked over HTTP at `http://$HOST:8770`, the laya-playground
+server (`python server.py`) on the same box the project's other models are on.
+`LAYA_URL` overrides it, and `LAYA_URL=` loads the weights into this process
+instead. There is deliberately no fallback between the two: which machine
+answered changes the timing, and a silent switch would be measured as if it had
+not happened.
+
+Two things the remote path needs that the in-process one does not. JSON turns
+every option key into a string, so `restore` puts the engine's keys back before
+the answer is checked — otherwise a control indexed by an int comes back as
+`"3"` and is refused. And the server rejects a choice with a single option ("a
+choice needs at least 2"), which a page with one field produces on every step;
+those are now answered without asking, on both back ends, because a one-option
+choice has already been made.
+
 `agent/decide.py` holds what both must keep — the question builders and the
 check that an answer can be acted on — and imports the chosen back end on first
 use, so Jev never loads torch and Laya never needs a key.
@@ -49,9 +66,9 @@ rather than letting a decision made on half a page look like any other.
 `python scripts/compare_deciders.py` opens each bench fixture in a headless
 Chrome, builds the view and the questions the engine would really ask at the
 first step, and puts that one request to both models. Nothing is clicked. Full
-output in `runs/laya-vs-jev.txt`, 24 pages, 2026-09-22.
+output in `runs/laya-vs-jev-wdesktop.txt`, 24 pages, 2026-09-22.
 
-| | Jev (jev-1.13.0, hosted) | Laya 0.3.5 (english, local, CPU) |
+| | Jev (jev-1.13.0, hosted) | Laya 0.3.5 (english, on `wdesktop`) |
 | --- | --- | --- |
 | Same first operation as Jev | — | 3 of 24 |
 | Median confidence in the operation | 1.00 | 0.32 |
@@ -73,11 +90,30 @@ never went below 0.23 on any page. Paired with DONE chosen 7 times out of 24,
 this is exactly the false claim the bench exists to count — a run that stops at
 step one and says it is done.
 
-**It is slower here, not faster.** 3.0 s against 0.34 s. That is not Laya's
-fault and not a fair reading of its 21 ms: this machine has no NVIDIA GPU, so
-the forward pass is on the CPU, and the engine asks three to six questions at
-once. The trade is real but it runs the other way on this desk — Jev's 190 ms of
-network beats a CPU forward pass.
+**It is slower here, and nothing about that is Laya's fault.** 3.0 s against
+0.34 s, and the server's own `latency_ms` says almost all of it is the forward
+pass, not the network. The reason is that no GPU is doing the work. The
+playground on `wdesktop` reports
+
+```
+{"version": "0.3.5", "torch": "2.14.0+cpu", "device": "cpu"}
+```
+
+`2.14.0+cpu` is a CPU-only PyTorch build, so Laya never sees the card — while
+Ollama on the same machine is holding 13.5 GB of weights in its VRAM. The fix is
+in the playground's own venv, not here:
+
+```bash
+pip install --force-reinstall torch --index-url https://download.pytorch.org/whl/cu128
+```
+
+Until that happens, treat the 3.0 s as a measurement of a CPU, not of Laya, and
+its advertised 21 ms as still untested on this hardware.
+
+The same run in this process, on this laptop's CPU, gave answer for answer the
+same probabilities — `form` was DONE at p=0.28 and finished=0.45 on both. The
+numbers below are therefore about the model, not about which machine ran it.
+Only the timing would move on a GPU.
 
 `LAYA_CHECKPOINT=typed-decisions` is no better: same 0.25-0.35 confidences, still
 no TYPE_TEXT, and on `buttons` it chose the PDF download for a goal asking for
