@@ -84,3 +84,37 @@ bench answers either.
    on this machine, and Jev is told so. An app in `config.LOCAL_ONLY_APPS`
    (password managers by default) is never read into a request at all: the run
    stops instead.
+
+## From app to app (22 September)
+
+"Go to the chat, send this prompt, copy the answer into a new Notepad file and
+save it" needs three things the engine did not have. Jev picks; the engine
+remembers. That split is the idea: an agent's working memory is state the
+engine keeps across tools and apps, not something the model has to hold.
+
+1. **COPY and PASTE.** A page's text comes as blocks: each paragraph, and the
+   article, section or code block around it (a chat's whole reply is one
+   article). COPY takes the block Jev picks; the run keeps it (`Run.carried`)
+   and puts it on the clipboard, as Ctrl+C would. A page's own Copy button
+   works too: after any click, the clipboard's sequence number is compared,
+   and only a change made by that click is read, so what the person had
+   copied before the run never is. PASTE puts the carried text into the field
+   Jev picks, in whatever app the run is in by then. Jev is shown the start of
+   what it carries (`copied_text`). COPY is offered only when the goal speaks
+   of copying or pasting, so a form's run is asked nothing new.
+2. **An app the goal only mentions.** "into a new Notepad file", "in Paint":
+   `surface.apps_mentioned` finds it next to `apps_named`, "the notes field"
+   is not one, and it is opened only with the person's yes.
+3. **A reply still being written.** A page is busy while a "Stop streaming"
+   (generating, responding…) button shows, as well as while it loads; the
+   engine waits it out before asking Jev anything, up to
+   `config.BUSY_SECONDS` in a run. Copied half-way, a reply is half a reply.
+
+The bench task `chat-notes` does all of it: a chat fixture built like
+ChatGPT's page, then the Notes fixture and its Save As dialog, judged by the
+file saved. The reply repeats the prompt, so the file shows the prompt was
+typed right as well.
+
+Found on the way: LangGraph runs a node again from the top when an interrupt
+in it is answered. `open_app` took the app off its list before asking for the
+yes, and the second pass failed. Nothing may change before an `interrupt()`.
