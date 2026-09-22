@@ -51,17 +51,36 @@ attach ──> decide ──act──> gate ──> act ──> decide ...
 The engine's live objects (a CDP connection, UI Automation elements) sit in the
 run's config beside the thread id, not in the checkpointed state.
 
-## Not carried over yet from graph.py
+## Carried over from graph.py (23 September)
 
-In order of how much it matters:
+Jev cannot write a question, so the engine writes it, from what Jev decided:
+an `ask` node, an `interrupt()` like graph.py's, and the same words, so the
+bench answers either.
 
-1. **Asking the person for a value** it cannot source: the engine refuses the
-   field and stops "unsure"; graph.py asked (`USE_GUESS`, `LEAVE_EMPTY`).
-2. **A consent box the profile has an answer for**: graph.py put it to the person;
-   the engine refuses every consent the goal did not give.
-3. **Pausing when the person uses the machine** (the idle counter).
-4. **Memory of lessons per site**, and **trajectories** for learning from runs.
-5. **Reporting which parts of the goal were not done**: the engine says done or
-   not done, and why it stopped, but not which part.
-6. **Privacy for desktop apps**: window text goes to TypeSafe, as page text does.
-   A Save As dialog lists folder names. A rule for what stays local is owed.
+1. **A value it cannot source** is asked for: "Use my profile" (only when the
+   local model judges the person might answer differently here, as graph.py
+   did), "Type it myself", or "Leave it empty". Remembered per field. Nobody
+   there: left empty.
+2. **A consent box the profile has an answer for** is offered, and choosing it
+   asks the person (yes, no, the same for the rest). Nobody there: no.
+3. **Jev's calibration is used to ask.** When the probability of the control
+   Jev chose is under `config.ASK_BELOW` (0.5), a person who is there picks
+   from its three best guesses. Stuck, before giving up, the person is asked
+   what to do; the answer goes into the history Jev reads. graph.py's planner
+   could ask anything; here the questions are the ones code can ground.
+4. **A person using the machine** pauses the run: input since the agent's own
+   last input (graph._at_keyboard's test) is a handover. Posted clicks and CDP
+   input are not input to the OS, so they never look like the person.
+5. **Memory**: what the engine did on its own and saw work on a site — a pop-up
+   it answered, a list it closed, a page that needed waiting for — is kept per
+   site (a page's host, an app's executable) and shown to Jev on the next run
+   there. **Trajectories**: every decision (the state Jev saw, its answers)
+   and every action, in `runs/trajectories/<thread>.jsonl`.
+6. **What was not done**: a run that ends without its claim asks Jev one more
+   request, a yes/no for each part of the goal, and lists the parts nothing
+   shows done.
+7. **Privacy**: in an Open or Save As dialog only its fields and its buttons
+   (Save, Open, Cancel…) are sent; the folders, files and path it shows stay
+   on this machine, and Jev is told so. An app in `config.LOCAL_ONLY_APPS`
+   (password managers by default) is never read into a request at all: the run
+   stops instead.
