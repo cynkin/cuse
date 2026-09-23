@@ -953,6 +953,37 @@ before the vision model is asked; ties go to the kind word, then to the model as
 today. Live: desktop-save x3, desktop-menu x3, and the batch tried-on-this-screen
 still owes.
 
+## 35. hotel demo — booking.com's own AI search instead of searching by hand
+
+`python scripts/demos.py --only hotel` (UI-TARS-desktop's README task, booking
+left out): "Find the Ritz-Carlton hotel closest to the Los Angeles airport for
+October 1 to October 6, 2026, and open its page." Logs: `runs/demos-8.log` to
+`runs/demos-14.log`; 0 of 9 runs on 23 September.
+
+**What it keeps doing.** booking.com's results page has an AI search box, "What
+are you looking for?". Jev types the goal (or "Find properties") into it again
+and again and presses "Find properties", instead of searching the way a person
+would: the Brands filter (tick "The Ritz-Carlton"), sort by distance, read the
+listings. The site's AI answer changes little each time, so the run goes round.
+**Owner's note:** it should search manually, not rely on the site's AI.
+
+**Fixed on the way** (each live-checked): a list its own click keeps opening is
+left open; "Show fewer" is not offered; typesafe's stall rules and hand-offs
+(BLOCKED, p < 0.4, stalls → MAI-UI looks at the screen, then qwen3:8b);
+styled checkboxes offered by their labels (0 → 97 filters on this page).
+
+**Still open, in the order to try:**
+1. Treat a site's AI/assistant search box as a last resort: not offered while
+   the page has filters, sort or a plain search that could do the job (a label
+   such as "What are you looking for?" beside "Find properties" on a results
+   page; a chat-like box on a page that is not a chat).
+2. The 200-control cap: the results page has 316; the Ritz-Carlton box may be
+   cut off. Controls in the part of the page being worked could go first.
+3. booking.com's home search needs a suggestion picked before "Search" works;
+   one run of nine never left the home page.
+4. Failing those, the Agent-S / UI-TARS way: MAI-UI in charge for a few steps
+   after a stall.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
