@@ -1,4 +1,23 @@
-# Eight computer-use repos, and what cuse takes from each
+# Ten computer-use repos, and what cuse takes from each
+
+## Where each repo stands
+
+"Analysed" is a rough share of the repo read closely enough to judge, not
+of its lines: a README-level reading is about 20-30%, a reading of its code
+paths about 50-60%, and a repo measured in cuse's own bench about 80%.
+
+| Repo | Useful? | Included in cuse | Pending features to include | Analysed |
+|---|---|---|---|---|
+| browser-use | yes | numbered page elements, settle before acting, following new tabs, stars demo | CDP first with extension fallback; file upload, downloads, iframes, multi-tab, structured extraction, sensitive-data masking | 40% |
+| jev-ultrafast | yes, core | Jev decider, one request per step, freshness guard before clicks, capped settle; godel and flights demos | its capped combobox wait (200 ms) checked against cuse's | 80% |
+| typesafe-computer-use | yes, core | advisor hand-off (focus/question), writer model for text, generic stall detection | OCR merged with UIA for blank native apps (winocr is installed); its Windows adapter | 70% |
+| Agent-S | partly | planner plus grounder shape (already cuse's), verified "done" | reflection after each step (light), then a knowledge base and web search | 40% |
+| UI-TARS-desktop | partly | action list, real OS input, hand back to the person; weather and hotel demos | a 2B vision model trial beside MAI-UI | 30% |
+| cua | yes | cua-driver installed; checklist demo | cua-driver for menus and background input; CDP into the everyday Chrome via chrome://inspect; CUA-S1 local decider measured against Jev | 35% |
+| laya | small | switch `CUSE_DECIDER=laya` | nothing further until a GPU torch build | 80% |
+| agent-desktop | ideas only (macOS) | nothing yet | snapshot-stamped refs for desktop controls; outline-first reading of big windows; error codes with recovery hints | 25% |
+| Agent-Reach | yes, for search | nothing yet | web search/page reading for the stuck-desktop case; backup lists per capability; a `doctor` check | 20% |
+| moli | maybe | nothing yet | invisible headless reader for read-only goals, measured on the bench | 20% |
 
 Read on 23 September 2026 from shallow clones of each repo's default branch.
 The question: cuse passes its browser fixtures over CDP (24/24) but struggles in
@@ -147,6 +166,38 @@ bounded settle. Chrome over CDP only. **Already adopted** (the engine, 24/24).
     modal stall, so this one is taken only where measured safe.
 - **Not adopted as a component** (no Windows). The first two ideas go on
   the desktop list.
+
+### Panniantong/Agent-Reach — web reading and search, routed with backups
+
+- **What it is:** not an agent but a capability layer for one (MIT). It
+  installs, health-checks and routes existing free tools so an agent can read
+  the web: Jina Reader for any page, Exa for search, yt-dlp for YouTube
+  captions, feeds, GitHub through `gh`, and social sites (Reddit, X, Bilibili,
+  Xiaohongshu…). Each platform has a first choice and a list of backups tried
+  in order; `agent-reach doctor` diagnoses what is broken. Exposed over MCP.
+  Windows is not documented (Unix paths, file modes).
+- **For cuse:** the "web search" half of Agent-S's knowledge. When a desktop
+  run is stuck ("how do I export a PDF in this app?"), a page read through a
+  reader service or a search result is text, fed to the advisor as a focus.
+  Two ideas without its code: *first choice plus backups* per capability
+  (the same shape as cuse's CDP → extension → UIA order), and a *doctor*
+  command that checks every backend before a run. **Candidate for the light
+  web-search step;** the social-site integrations are out of scope.
+
+### lexmount/moli — a headless browser built for agents
+
+- **What it is:** a browser kernel in Rust, not a Chromium wrapper
+  (Apache-2.0/MIT), for Linux, macOS and Windows. V8, DOM, CSS, fetch and
+  storage, but layout and pixels only on request. Speaks CDP, WebDriver and
+  WebDriver BiDi from one binary; the CLI writes HTML, Markdown, JSON, a
+  semantic text tree or PDF. It reports 81.9% success on 1,308 tasks of its
+  own benchmark at about 13% of Chrome's peak memory and 15% of its CPU.
+- **For cuse:** a fast, invisible reader for goals that only need to *know*
+  something ("the number of stars of…"): it runs without taking over the
+  screen or the person's browser, and since it speaks CDP, cuse's `Page`
+  could drive it with little change. It has no logins and is not a real
+  Chrome, so sites with bot checks will differ. **Candidate, to be measured
+  on the bench's read-only tasks** before it gets a place in the order.
 
 ### NandhaKishorM/laya — an open-weights Jev
 
