@@ -195,10 +195,8 @@ attach-and-consent steps cua documents.
   stand-in could not tick the box: that Chrome had not been started with
   `--force-renderer-accessibility`, as the `uia` arm's is. Fixed in the bench;
   that one task has not been re-run. The advisor was asked once in the whole run.
-- **Your Chrome.** `chrome://extensions` → Developer mode → Load unpacked →
-  `extension/`. For local `file://` pages also switch on "Allow access to file
-  URLs" on the extension's details page.
-- **DeepSeek.** `DEEPSEEK_API_KEY=` in `.env`. Until then the advisor is the
-  local qwen3:8b: 0.5–0.7 s a call, and its moves on three fixture states were
-  right once the prompt asked for a verb and a quoted control.
+- **A real task in your own Chrome.** The extension is loaded there and the
+  advisor is DeepSeek (`deepseek-flash`, the name the API lists; `deepseek-chat`
+  missed the cookie banner that `deepseek-flash` named). No goal has been run
+  on a real website through it yet; the fixtures are local pages.
 - **Frames.** Like the CDP engine, the extension reads the top frame only.
