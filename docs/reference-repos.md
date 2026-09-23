@@ -1,4 +1,4 @@
-# Seven computer-use repos, and what cuse takes from each
+# Eight computer-use repos, and what cuse takes from each
 
 Read on 23 September 2026 from shallow clones of each repo's default branch.
 The question: cuse passes its browser fixtures over CDP (24/24) but struggles in
@@ -118,6 +118,35 @@ bounded settle. Chrome over CDP only. **Already adopted** (the engine, 24/24).
 - **For cuse:** a real alternative to the extension (compared below). Its
   sandboxes are the right answer for unattended runs; not needed for a person
   watching their own machine. **Not adopted, documented.**
+
+- **Missed in the first reading: CUA-S1** (`libs/cua-s1/`). cua's own
+  "System 1" models, the same idea as Jev: every (element, action) candidate
+  on a screen scored in one forward pass. Checkpoints: `cua-s1-nano-0.1`
+  (~855K parameters, text only) and `cua-s1-4b-0.1/0.2` (LoRA on Qwen3.5-4B,
+  fits 16 GB beside MAI-UI's smaller builds). MIT code, runs locally. A
+  candidate for a free, local decider beside Jev and laya; not yet measured.
+  cua's README names no link to Jev: CUA-S1 is its own model, not Jev.
+
+### lahfir/agent-desktop — refs that survive a changed screen
+
+- **What it is:** a Rust CLI (58 commands: snapshot, find, click, type,
+  set-value, expand, toggle, press, drag, launch, list-windows, clipboard,
+  wait, batch) over the OS accessibility tree, with C bindings for Python.
+  **macOS only**; Windows and Linux are on its roadmap.
+- **Ideas for cuse, none needing its code:**
+  - *Refs carry their snapshot* (`@s8f3k2p9:e1`): an action on a ref from an
+    old snapshot is refused rather than landing on whatever moved there.
+    cuse's page guard does this in the browser; `native/window.py` does not.
+  - *Skeleton traversal:* read the window's outline first and expand only
+    the region of interest; it reports 78-96% fewer tokens on dense apps.
+    cuse reads a whole UIA subtree each step.
+  - *Structured errors with a recovery hint* per error code, for the model
+    to act on instead of a free-text failure.
+  - *Headless-by-default:* accessibility patterns first, focus changes
+    blocked unless asked for. cuse avoids Invoke because of the WinForms
+    modal stall, so this one is taken only where measured safe.
+- **Not adopted as a component** (no Windows). The first two ideas go on
+  the desktop list.
 
 ### NandhaKishorM/laya — an open-weights Jev
 
