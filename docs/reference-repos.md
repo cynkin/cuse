@@ -8,15 +8,15 @@ paths about 50-60%, and a repo measured in cuse's own bench about 80%.
 
 | Repo | Useful? | Included in cuse | Pending features to include | Analysed |
 |---|---|---|---|---|
-| browser-use | yes | numbered page elements, settle before acting, following new tabs, CDP first (into the person's own Chrome) with extension then UIA fallback, file upload (UPLOAD_FILE, only files the goal names by path), download detection, shadow DOM and same-origin iframes, answer extraction (ANSWER), stars demo | cross-origin iframes, sensitive-data masking, several tabs worked at once | 55% |
+| browser-use | yes | numbered page elements, settle before acting, following new tabs, CDP first (into the person's own Chrome) with extension then UIA fallback, file upload (UPLOAD_FILE, only files the goal names by path), download detection, shadow DOM and same-origin iframes, answer extraction (ANSWER), stars demo profile values masked for hosted models (sensitive_data) | cross-origin iframes, several tabs worked at once | 60% |
 | jev-ultrafast | yes, core | Jev decider, one request per step, freshness guard before clicks, capped settle; godel and flights demos | its capped combobox wait (200 ms) checked against cuse's | 80% |
-| typesafe-computer-use | yes, core | advisor hand-off (focus/question), writer model for text, generic stall detection | OCR merged with UIA for blank native apps (winocr is installed); its Windows adapter | 70% |
-| Agent-S | partly | planner plus grounder shape (already cuse's), verified "done", reflection after each input by rule (three moves that changed nothing, the same move three times, the same screen three times → advisor; a typed field that ended empty) | knowledge base and web search, when runs show the need | 45% |
+| typesafe-computer-use | yes, core | advisor hand-off (focus/question) on BLOCKED, p < 0.4 and stalls; its stall rules and screen comparison; row context for repeated labels; the helper seeing the screen (MAI-UI); writer model for text | OCR merged with UIA for blank native apps (winocr is installed); its Windows adapter | 70% |
+| Agent-S | partly | planner plus grounder shape (already cuse's), verified "done", reflection after each input by rule (three moves that changed nothing, the same move three times, the same screen three times → advisor; a typed field that ended empty) ; web search when stuck in a desktop app | a knowledge base beyond memory.py's per-site lessons, when runs show the need | 50% |
 | UI-TARS-desktop | partly | action list, real OS input, hand back to the person; weather and hotel demos | a 2B vision model trial beside MAI-UI | 30% |
 | cua | yes | cua-driver installed; checklist demo; its route into the everyday Chrome (chrome://inspect), rebuilt in cuse with the person ticking the box and answering Chrome | cua-driver for menus and background input; CUA-S1 local decider measured against Jev | 40% |
 | laya | small | switch `CUSE_DECIDER=laya` | nothing further until a GPU torch build | 80% |
 | agent-desktop | ideas only (macOS) | nothing yet | snapshot-stamped refs for desktop controls; outline-first reading of big windows; error codes with recovery hints | 25% |
-| Agent-Reach | yes, for search | nothing yet | web search/page reading for the stuck-desktop case; backup lists per capability; a `doctor` check | 20% |
+| Agent-Reach | yes, for search | a free search (DuckDuckGo) for the stuck-desktop case, details masked | backup lists per capability; a `doctor` check; its page reader | 25% |
 | moli | maybe | nothing yet | invisible headless reader for read-only goals, measured on the bench | 20% |
 
 Read on 23 September 2026 from shallow clones of each repo's default branch.
