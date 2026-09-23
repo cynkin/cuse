@@ -984,6 +984,30 @@ styled checkboxes offered by their labels (0 → 97 filters on this page).
 4. Failing those, the Agent-S / UI-TARS way: MAI-UI in charge for a few steps
    after a stall.
 
+## 36. desktop apps: input without taking the person's mouse, and apps where real clicks fail
+
+**Owner's note (24 September):** opening and working other apps is a crucial part
+of cuse, and this needs fixing; deferred for now.
+
+cuse drives native apps with real OS input (pyautogui), because a UI Automation
+Invoke that opens a WinForms modal stalls every UIA call. That takes the
+person's mouse and keyboard for the run, and fails where real clicks do not
+land (a window behind another, minimized, or an app that drops synthetic input).
+
+Measured 23 September: cua-driver (`cua-driver` 0.28.2, installed in .venv) on
+`tests/fixtures/desktop/menu.ps1` opened File > Settings... through
+`invoke_menu` in 64 s and through its element click in 255 s: the same UIA
+stall, moved to its process. Its element click on a plain menu item took 0.01 s.
+
+To try, in order:
+1. cua-driver's `delivery_mode: "background"` click on controls that do not
+   open a modal (most of them), with cuse's real click kept for the rest: the
+   engine would need to know which open a dialog (a menu item ending in "...",
+   a button whose name is a command) or time the call out and fall back.
+2. Its `set_value` / `type_text` for fields, which do not open dialogs.
+3. Its window listing (`list_windows`, z-order, minimized) for finding the app
+   a goal opened, which is where `surface.open_app` guesses today.
+
 ## Ideas for later: training the models on these tasks
 
 Asked, and worth doing, but a project of its own:
