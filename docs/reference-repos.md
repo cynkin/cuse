@@ -179,7 +179,7 @@ your Chrome / Edge (everyday profile)
 | Person can use the mouse meanwhile | no (paused while they do) | yes | no | no |
 | Chrome's own pages (new tab, settings) | falls back to UIA | yes | yes | yes |
 | Cost per step | ~2 ms read + one Jev call | same | 20–100 ms read + one Jev call | 2–5 s VLM call |
-| Measured on the fixtures | reads: 25/25 identical; runs: not yet | not built | ~14/24, 3 false claims (22 Sept) | graph.py, 11/12 at 62.8 s median |
+| Measured on the fixtures | **23/24, 0 false claims, 4.4 s median** (23 Sept); reads 25/25 identical | not built | ~14/24, 3 false claims (22 Sept) | graph.py, 11/12 at 62.8 s median |
 
 The extension wins for the requirement as stated — the everyday browser,
 without CDP — and costs one "Load unpacked" per browser. The CDP-attach route
@@ -189,9 +189,12 @@ attach-and-consent steps cua documents.
 
 ## Not done yet
 
-- **A live bench of the `ext` arm.** It takes over the mouse, so it waits for a
-  yes: `python scripts/bench_engines.py --arm ext` runs all 24 browser tasks in
-  a visible throwaway Chrome, about 4 minutes.
+- **The `ext` arm's one miss.** First live run, 23 September, all 24 browser
+  tasks: 23 passed, no false claims, median 4.4 s, 4.4 model calls a run (log:
+  `runs/ext-bench-1.log`). `captcha` was handed over correctly, but the bench's
+  stand-in could not tick the box: that Chrome had not been started with
+  `--force-renderer-accessibility`, as the `uia` arm's is. Fixed in the bench;
+  that one task has not been re-run. The advisor was asked once in the whole run.
 - **Your Chrome.** `chrome://extensions` → Developer mode → Load unpacked →
   `extension/`. For local `file://` pages also switch on "Allow access to file
   URLs" on the extension's details page.
