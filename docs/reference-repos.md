@@ -187,6 +187,82 @@ is the one to reach for if a run must go on while the person uses the mouse;
 it needs no new perception code (the `Page` class works as it is), only the
 attach-and-consent steps cua documents.
 
+## Desktop apps on Windows
+
+The same seven repos, read again for native apps. browser-use and jev-ultrafast
+are browser-only, and Laya is a model, so four have something to say.
+
+| | typesafe-computer-use | Agent-S | UI-TARS-desktop | cua (cua-driver) | cuse |
+|---|---|---|---|---|---|
+| What it reads | UIA walk (4000 nodes / 0.6 s cap) merged with Windows.Media.Ocr into one list, each item tagged `ax`, `ocr` or `ax+ocr` | S1: pywinauto's UIA tree plus OCR. S2/S3: the screenshot only | the screenshot only | UIA, and window captures; an optional local perception model | UIA walk; the vision model reads only the regions UIA leaves blank |
+| Who chooses | Jev, over the numbered list | a big multimodal LLM writes the action as code; UI-TARS-1.5-7B turns the words into a point | UI-TARS answers with coordinates | the calling agent, over MCP | Jev, over the numbered list |
+| How it clicks | UIA Invoke or the legacy default action first; else a real click, cursor read back first | pyautogui at a point | nut.js at a point | UIA pattern first, works on a background window; a point hit-tested through UIA; exact refusals when neither can be proven | Toggle/Select/Expand patterns; otherwise a click posted to the window, or a real click for XAML |
+| How it types | SendInput, Unicode events; ValuePattern first when the element takes it, then checks the value | pyautogui | clipboard paste, clipboard restored | UIA value, or keys | ValuePattern where it holds, else keys; long text pasted |
+| Beyond the GUI | a writer model for free text and for the final answer | a code agent (Python/Bash) for work faster done as code | — | sandboxed VMs | — |
+| Tested on Windows | not tested there, its README says | WindowsAgentArena 50–57 % | yes, as a product | 122/122 rows on WPF, WinUI3, Electron, Tauri, WebView2 | 4/5 desktop fixture tasks (22 Sept) |
+
+### Taken
+
+- **Typing as Unicode `SendInput` events** (typesafe). cuse typed through
+  SendKeys' own syntax, and its escape for braces held a control character
+  where `\1` was meant, so `{` and `}` were typed wrong. Now the characters
+  themselves go, on the desktop and in the extension's tabs.
+- **Free text the goal describes** (typesafe's writer, bounded). "Write a
+  checklist with milk, eggs and bread, one per line" was left empty, because
+  the value was not spelled out as one string. A value may now be the goal's
+  own words laid out, in order, adding none; nothing with an `@` or a digit
+  counts, so an address or a number is never assembled from loose words.
+- **An answer at the end** (typesafe). A goal that asks to know something ends
+  with the answer read off the pages the run saw, every number in it checked
+  against them.
+- **The window in the way is named with its process**, and given one chance to
+  go before a click is refused.
+
+### Not taken, and why
+
+- **Invoke first** (typesafe, cua). cuse measured the cost on WinForms:
+  invoking a control that opens a modal dialog stalls *every* UI Automation
+  call to that app until the dialog closes (`native/window.py`'s header), and
+  a worker thread does not help, since the stall is in the app. The posted
+  click, with a real click for XAML, stays.
+- **OCR as a second source** (typesafe). Worth doing: Windows.Media.Ocr is
+  local and fast, and would answer the blank regions before the vision model
+  is asked. It needs the `winocr` package and Windows' English OCR pack, so it
+  waits for a yes to install them.
+- **A code path** (Agent-S3). "Save it in a Notepad file" could be one file
+  write. `docs/designs/tools-beyond-gui.md` already designs it; it skips what
+  the person watches, so it should be the goal's choice, not the agent's.
+- **cua-driver as a whole.** The most thoroughly tested Windows layer of the
+  seven, and a Windows wheel exists (`cua_driver-0.28.2-py3-none-win_amd64.whl`,
+  26.8 MB, PyPI). It would replace `native/window.py`'s hands wholesale, which
+  is a bench arm to measure first, not a swap. Needs a yes to download.
+- **Pure vision** (UI-TARS, Agent-S2/3). For apps with no tree at all (canvas,
+  remote desktop), where cuse's vision fallback already sits.
+
+## The READMEs' demo tasks, run in the person's own Chrome and Notepad
+
+`scripts/demos.py` runs the demos the READMEs show, adapted where they end in
+booking or paying (they stop one step short) or in a chart cuse cannot draw:
+browser-use's GitHub stars, jev-ultrafast's Gödel article and Zürich→London
+flights, typesafe's TechCrunch tickets, UI-TARS's LA hotel and Hangzhou
+weather, cuse's own "search for raft consensus", and cua's checklist, in
+Notepad instead of Apple Notes. Agent-S's "Close VS Code" is left out: it
+would close the person's editor. Nobody answers anything during a run.
+
+- **First batch, 0 of 8.** Chrome's window was minimized, and a minimized
+  tab's page has no viewport, so every page read as empty. Fixed: a tab's
+  window is restored before it is read. The Notepad run stopped on the
+  checklist text, left empty (fixed above), and on the advisor, whose reply
+  `deepseek-flash` had spent on reasoning (reasoning is now off).
+- **Second batch, 1 of 8.** The GitHub stars run reached the repo and was done
+  in 2 s. Every other run met the **lock screen**: the machine had locked, and
+  each click was refused as "covered by 'Backstop Window'", which is
+  explorer's lock-screen frame. The engine now stops at once with "the screen
+  is locked" instead of spending its decisions on clicks that cannot land.
+- **Not run yet with the screen unlocked.** The six browser demos and the
+  Notepad one have so far only told us about minimized windows and lock
+  screens, not about the sites themselves.
+
 ## Not done yet
 
 - **The `ext` arm's one miss.** First live run, 23 September, all 24 browser
