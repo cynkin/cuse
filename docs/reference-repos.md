@@ -8,12 +8,12 @@ paths about 50-60%, and a repo measured in cuse's own bench about 80%.
 
 | Repo | Useful? | Included in cuse | Pending features to include | Analysed |
 |---|---|---|---|---|
-| browser-use | yes | numbered page elements, settle before acting, following new tabs, stars demo | CDP first with extension fallback; file upload, downloads, iframes, multi-tab, structured extraction, sensitive-data masking | 40% |
+| browser-use | yes | numbered page elements, settle before acting, following new tabs, CDP first (into the person's own Chrome) with extension then UIA fallback, file upload (UPLOAD_FILE, only files the goal names by path), download detection, shadow DOM and same-origin iframes, answer extraction (ANSWER), stars demo | cross-origin iframes, sensitive-data masking, several tabs worked at once | 55% |
 | jev-ultrafast | yes, core | Jev decider, one request per step, freshness guard before clicks, capped settle; godel and flights demos | its capped combobox wait (200 ms) checked against cuse's | 80% |
 | typesafe-computer-use | yes, core | advisor hand-off (focus/question), writer model for text, generic stall detection | OCR merged with UIA for blank native apps (winocr is installed); its Windows adapter | 70% |
-| Agent-S | partly | planner plus grounder shape (already cuse's), verified "done" | reflection after each step (light), then a knowledge base and web search | 40% |
+| Agent-S | partly | planner plus grounder shape (already cuse's), verified "done", reflection after each input by rule (three moves that changed nothing, the same move three times, the same screen three times → advisor; a typed field that ended empty) | knowledge base and web search, when runs show the need | 45% |
 | UI-TARS-desktop | partly | action list, real OS input, hand back to the person; weather and hotel demos | a 2B vision model trial beside MAI-UI | 30% |
-| cua | yes | cua-driver installed; checklist demo | cua-driver for menus and background input; CDP into the everyday Chrome via chrome://inspect; CUA-S1 local decider measured against Jev | 35% |
+| cua | yes | cua-driver installed; checklist demo; its route into the everyday Chrome (chrome://inspect), rebuilt in cuse with the person ticking the box and answering Chrome | cua-driver for menus and background input; CUA-S1 local decider measured against Jev | 40% |
 | laya | small | switch `CUSE_DECIDER=laya` | nothing further until a GPU torch build | 80% |
 | agent-desktop | ideas only (macOS) | nothing yet | snapshot-stamped refs for desktop controls; outline-first reading of big windows; error codes with recovery hints | 25% |
 | Agent-Reach | yes, for search | nothing yet | web search/page reading for the stuck-desktop case; backup lists per capability; a `doctor` check | 20% |
@@ -355,8 +355,20 @@ would close the person's editor. Nobody answers anything during a run.
     twice with nothing it could see. Added: SAVE_FILE, Ctrl+S, for a goal that
     saves in an app. The File menu itself is not understood yet: the screen had
     locked again before it could be looked at.
-- **Fourth batch: waiting for an unlocked screen,** to check the hotel, flights
-  and checklist fixes live.
+- **Fourth batch, through the extension: 4 of 8.** Flights passed for the
+  first time; raft ended "unsure" on its results page; hotel and checklist ran
+  out of steps; tickets stopped at Buy Now as designed. Ollama reloaded its
+  models 22 times in the Notepad run: planner and vision model do not fit in
+  GPU memory together.
+- **Fifth batch, over CDP into the person's own Chrome: 5 of 8,** the best so
+  far. Every browser demo took the new first route (`agent/web/everyday.py`,
+  the port opened at chrome://inspect). Done and right: stars (2.8 s),
+  Gödel, flights (answer quotes British Airways and SWISS fares for 20 Oct),
+  weather, raft (3.7 s). Not done: tickets (Buy Now refused, by design);
+  hotel clicked "Find properties" six times in a row; checklist pressed
+  Ctrl+S seven times with nothing changing. Both loops are what reflection
+  now catches: the same move three times in a row goes to the advisor, and
+  a Ctrl+S that changes nothing is not offered again on that screen.
 
 ## Not done yet
 
@@ -370,4 +382,10 @@ would close the person's editor. Nobody answers anything during a run.
   advisor is DeepSeek (`deepseek-flash`, the name the API lists; `deepseek-chat`
   missed the cookie banner that `deepseek-flash` named). No goal has been run
   on a real website through it yet; the fixtures are local pages.
-- **Frames.** Like the CDP engine, the extension reads the top frame only.
+- **Frames.** Open shadow roots and same-origin iframes are read and acted on
+  (observe.js, `tests/fixtures/frames`), over CDP and the extension alike.
+  Cross-origin iframes are not: browser-use reaches them as separate CDP
+  targets, which cuse does not attach to yet.
+- **Sensitive-data masking** (browser-use's `sensitive_data`): the profile's
+  values still reach Jev and the advisor as page text. cuse never types a
+  password, so the risk is smaller, but the placeholders idea is not built.
