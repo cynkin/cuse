@@ -259,9 +259,24 @@ would close the person's editor. Nobody answers anything during a run.
   each click was refused as "covered by 'Backstop Window'", which is
   explorer's lock-screen frame. The engine now stops at once with "the screen
   is locked" instead of spending its decisions on clicks that cannot land.
-- **Not run yet with the screen unlocked.** The six browser demos and the
-  Notepad one have so far only told us about minimized windows and lock
-  screens, not about the sites themselves.
+- **Third batch, unlocked: 4 of 8.** Done and right: GitHub stars (answer
+  "116k stars", checked against the page), the Gödel article, Hangzhou's
+  14-day forecast, the DuckDuckGo search. Not done:
+  - *tickets* reached TechCrunch Disrupt's ticket options and chose Buy Now to
+    reach the checkout, which the gate refused: money needs a person's yes, and
+    nobody was there. That is the design, not a miss.
+  - *hotel* left the destination empty, then went round "Show all 20 filters" /
+    "Show fewer filters" until it ran out of steps. Fixed: a click is not offered
+    again on a page it already led away from, and field text is written by
+    DeepSeek ("Los Angeles airport", which passes the goal check).
+  - *flights* typed "Zurich" and Google's autocomplete left "Tiruchirappalli";
+    the date was left empty. Google Flights is JEV's own tuned demo; not fixed.
+  - *checklist* typed milk, eggs and bread on three lines, then clicked File
+    twice with nothing it could see. Added: SAVE_FILE, Ctrl+S, for a goal that
+    saves in an app. The File menu itself is not understood yet: the screen had
+    locked again before it could be looked at.
+- **Fourth batch: waiting for an unlocked screen,** to check the hotel, flights
+  and checklist fixes live.
 
 ## Not done yet
 
