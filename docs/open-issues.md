@@ -84,6 +84,24 @@ styled checkboxes offered by their labels (0 → 97 filters on this page).
 4. Failing those, the Agent-S / UI-TARS way: MAI-UI in charge for a few steps
    after a stall.
 
+**24 September, after NAVIGATE and "filters first" (`8a1d612`), one live run
+over CDP:** still not done (out of steps, 25, 72 s), but further than before:
+it reached a results page for LAX with the right dates (booking.com kept the
+earlier search). Three things kept it there:
+- It still typed into the "What are you looking for?" smart-filter box, twice.
+  Jev's rule and the text advisor now say filters first, but two of the three
+  hand-offs went to MAI-UI's look at the screen (`vision.next_move`), whose
+  plain prompt knows nothing of it, and it suggested that box.
+- NAVIGATE was offered on every page and never chosen: Jev prefers a control
+  it can see. The advisor could suggest it as a focus ("open the results for
+  Ritz-Carlton near LAX") when it is offered.
+- The first run of the day was lost to Chrome's "Allow remote debugging?"
+  going unanswered; fixed in `fb7b695` (see the connect message).
+
+The judge (`agent/judge.py`) passed this run from a page that never names the
+hotel; a pass must now quote words that are on the page, and it reads
+"unsure".
+
 ## 36. desktop apps: input without taking the person's mouse, and apps where real clicks fail
 
 **Owner's note (24 September):** opening and working other apps is a crucial part
