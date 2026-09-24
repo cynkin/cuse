@@ -10,10 +10,10 @@ paths about 50-60%, and a repo measured in cuse's own bench about 80%.
 |---|---|---|---|---|
 | browser-use | yes | numbered page elements, settle before acting, following new tabs, CDP first (into the person's own Chrome) with extension then UIA fallback, file upload (UPLOAD_FILE, only files the goal names by path), download detection, shadow DOM and same-origin iframes, answer extraction (ANSWER), stars demo, profile values masked for hosted models (sensitive_data) | cross-origin iframes, several tabs worked at once | 60% |
 | jev-ultrafast | yes, core | Jev decider, one request per step, freshness guard before clicks, capped settle; godel and flights demos | its capped combobox wait (200 ms) checked against cuse's | 80% |
-| typesafe-computer-use | yes, core | advisor hand-off (focus/question) on BLOCKED, p < 0.4 and stalls; its stall rules and screen comparison; row context for repeated labels; the helper seeing the screen (MAI-UI); writer model for text | OCR merged with UIA for blank native apps (winocr is installed); its Windows adapter | 70% |
+| typesafe-computer-use | yes, core | advisor hand-off (focus/question) on BLOCKED, p < 0.4 and stalls; its stall rules and screen comparison; row context for repeated labels; the helper seeing the screen (MAI-UI); writer model for text; OCR beside UIA (winocr) for blank regions and nameless buttons | OCR over the whole window, not only blank regions, if runs show text UIA misses there; its Windows adapter | 75% |
 | Agent-S | partly | planner plus grounder shape (already cuse's), verified "done", reflection after each input by rule (three moves that changed nothing, the same move three times, the same screen three times → advisor; a typed field that ended empty); web search when stuck in a desktop app | a knowledge base beyond memory.py's per-site lessons, when runs show the need | 50% |
 | UI-TARS-desktop | partly | action list, real OS input, hand back to the person; weather and hotel demos | nothing: 2B models measured 23 Sept and rejected (MAI-UI-2B and UI-TARS-2B-SFT, Q6: each failed verifier checks MAI-UI-8B passes; 0.6 s against 0.8 s a call; UI-TARS-2B answers in coordinates, not moves) | 35% |
-| cua | yes | cua-driver installed; checklist demo; its route into the everyday Chrome (chrome://inspect), rebuilt in cuse with the person ticking the box and answering Chrome | nothing more from cua-driver: measured 23 Sept on the WinForms menu fixture, `invoke_menu` took 64 s and its element click 255 s to open a modal dialog (the same UIA stall cuse avoids with real clicks, only moved to its process), and the Notepad save it was for is now WRITE_FILE; CUA-S1: form-filling only; the 4B needs PyTorch with CUDA on the GPU host (it reads option logits, which Ollama does not expose), the nano runs on CPU but only on forms | 45% |
+| cua | yes | cua-driver installed; checklist demo; its route into the everyday Chrome (chrome://inspect), rebuilt in cuse with the person ticking the box and answering Chrome; Computer.open (files and folders the goal names), typed outcomes, a run budget; visual regions as OCR rows; an opened app's window found by its process or app id (docs/cua-deep-dive.md) | nothing more from cua-driver: measured 23 Sept on the WinForms menu fixture, `invoke_menu` took 64 s and its element click 255 s to open a modal dialog (the same UIA stall cuse avoids with real clicks, only moved to its process), and the Notepad save it was for is now WRITE_FILE; CUA-S1: form-filling only; the 4B needs PyTorch with CUDA on the GPU host (it reads option logits, which Ollama does not expose), the nano runs on CPU but only on forms | 45% |
 | laya | small | switch `CUSE_DECIDER=laya` | nothing further until a GPU torch build | 80% |
 | agent-desktop | ideas only (macOS) | nothing yet | snapshot-stamped refs for desktop controls; outline-first reading of big windows; error codes with recovery hints | 25% |
 | Agent-Reach | yes, for search | a free search (DuckDuckGo) for the stuck-desktop case, details masked | backup lists per capability; a `doctor` check; its page reader | 25% |
@@ -274,7 +274,7 @@ are browser-only, and Laya is a model, so four have something to say.
 
 | | typesafe-computer-use | Agent-S | UI-TARS-desktop | cua (cua-driver) | cuse |
 |---|---|---|---|---|---|
-| What it reads | UIA walk (4000 nodes / 0.6 s cap) merged with Windows.Media.Ocr into one list, each item tagged `ax`, `ocr` or `ax+ocr` | S1: pywinauto's UIA tree plus OCR. S2/S3: the screenshot only | the screenshot only | UIA, and window captures; an optional local perception model | UIA walk; the vision model reads only the regions UIA leaves blank |
+| What it reads | UIA walk (4000 nodes / 0.6 s cap) merged with Windows.Media.Ocr into one list, each item tagged `ax`, `ocr` or `ax+ocr` | S1: pywinauto's UIA tree plus OCR. S2/S3: the screenshot only | the screenshot only | UIA, and window captures; an optional local perception model | UIA walk; OCR, then the vision model, for the regions UIA leaves blank |
 | Who chooses | Jev, over the numbered list | a big multimodal LLM writes the action as code; UI-TARS-1.5-7B turns the words into a point | UI-TARS answers with coordinates | the calling agent, over MCP | Jev, over the numbered list |
 | How it clicks | UIA Invoke or the legacy default action first; else a real click, cursor read back first | pyautogui at a point | nut.js at a point | UIA pattern first, works on a background window; a point hit-tested through UIA; exact refusals when neither can be proven | Toggle/Select/Expand patterns; otherwise a click posted to the window, or a real click for XAML |
 | How it types | SendInput, Unicode events; ValuePattern first when the element takes it, then checks the value | pyautogui | clipboard paste, clipboard restored | UIA value, or keys | ValuePattern where it holds, else keys; long text pasted |
@@ -297,6 +297,11 @@ are browser-only, and Laya is a model, so four have something to say.
   against them.
 - **The window in the way is named with its process**, and given one chance to
   go before a click is refused.
+- **OCR as a second source** (typesafe's OCR+AX merge, cua's visual regions).
+  A region UIA leaves blank is read by Windows.Media.Ocr first, each piece of
+  text a row clicked at its centre; a nameless button is labelled by the text
+  on it. The vision model reads only regions with no text. The list fixture's
+  tree now passes with no vision call (agent/native/ocr.py).
 
 ### Not taken, and why
 
@@ -305,10 +310,9 @@ are browser-only, and Laya is a model, so four have something to say.
   call to that app until the dialog closes (`native/window.py`'s header), and
   a worker thread does not help, since the stall is in the app. The posted
   click, with a real click for XAML, stays.
-- **OCR as a second source** (typesafe). Worth doing: Windows.Media.Ocr is
-  local and fast, and would answer the blank regions before the vision model
-  is asked. It needs the `winocr` package and Windows' English OCR pack, so it
-  waits for a yes to install them.
+- **OCR over the whole window** (typesafe). Taken for the blank regions and
+  nameless buttons only (agent/native/ocr.py, 24 Sept); merging it into every
+  row waits until a run shows text UIA misses outside them.
 - **A code path** (Agent-S3). "Save it in a Notepad file" could be one file
   write. `docs/designs/tools-beyond-gui.md` already designs it; it skips what
   the person watches, so it should be the goal's choice, not the agent's.

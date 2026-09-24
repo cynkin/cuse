@@ -33,7 +33,7 @@ hand-written candidates; cuse's engine is the general version of the same idea.
 | Background delivery by default, foreground as escalation | **no**: real OS input on the desktop (issue 36: the UIA stall) |
 | Verify an independent postcondition, not the model's word | DONE needs `finished` ≥ 0.5; demos judged by hand; bench by fixture title |
 | Outcomes: verified / refuted / unknown / abstained / budget_exhausted | (claimed, why): done / blocked / unsure / out of steps / going round |
-| Visual regions (OCR text + icons, `parse_visual_regions`) for what no tree has | MAI-UI grounding on the desktop; nothing for the engine's table |
+| Visual regions (OCR text + icons, `parse_visual_regions`) for what no tree has | OCR rows in the engine's table, MAI-UI for regions with no text (Batch B) |
 
 ## What cuse does not have yet, and is worth taking
 
@@ -74,10 +74,24 @@ Batch A (no live runs needed to build; one live check each):
 - Typed outcome on every run, with the postconditions cuse can check itself.
 - A run budget (seconds, model calls) as a config value.
 
-Batch B:
-- OCR text rows in the desktop table (winocr), with a bench task whose app
-  has no UIA names.
-- Window finding by process and z-order for opened apps.
+Batch A was built 24 Sept (commit f0ba2bb).
+
+Batch B, built 24 Sept:
+- OCR text rows in the desktop table (agent/native/ocr.py). A gap region is
+  read by winocr first; each piece of text (a line split where words are far
+  apart) is a row clicked at its centre, no model asked. A nameless button is
+  labelled by the OCR text inside it, from one read of the screen per
+  observation. The vision model reads only a region with no text. The list
+  fixture's nameless tree now passes on OCR alone. Two things found on the
+  way: winocr runs its own event loop, which cannot start inside the
+  engine's, so it runs on a thread of its own; and upscaling the image read a
+  tree's expand box as part of the label ("@Archive").
+- Window finding by process (surface._new_window): the new windows are taken
+  top of the z-order first, the expected app's before any other. Expected
+  means the exe of the browser started, of a file's default app (Windows'
+  association), explorer for a folder, or a Store app's id (AUMID), read from
+  each window's process. Another app's new window is taken only after 2 s,
+  since a Store app's frame belongs to ApplicationFrameHost.
 
 Batch C (issue 36): background input through cua-driver for controls that
 open no modal.
