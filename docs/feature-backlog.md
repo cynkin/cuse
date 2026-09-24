@@ -6,6 +6,27 @@ and where a README only points elsewhere, the docs it points to (browser-use's
 sections, Agent-S's `gui_agents/s3/`). What is already in cuse is left out; it
 is listed in `docs/reference-repos.md` and `docs/cua-deep-dive.md`.
 
+## Built (24 September), every H item
+
+| Item | Where | Commit |
+|---|---|---|
+| `doctor` | `python -m agent.doctor` | 4e64b2d |
+| Dry run | `engine_graph.run(dry=True)`, `demo.py --dry` | 4e64b2d |
+| `GO_BACK` | engine; `Dom.back`, `Window.back` | 4e64b2d |
+| Dates with their distance, today in the state | `agent/dates.py` | 4e64b2d |
+| (found on the way) fields and ticks in the screen signature: no false "changed nothing" | `engine.signature` | 4e64b2d |
+| `NAVIGATE` to an address the advisor writes, checked like a link | engine, `advisor.url_for` | 8a1d612 |
+| Filters first | Jev's rules, the advisor's prompt | 8a1d612 |
+| Allowed and blocked sites | `config.ALLOWED_SITES/BLOCKED_SITES`, `loop.off_limits` | 8a1d612 |
+| Effect of each input, and a real click when a lower rung did nothing | `engine.perform`, `Window.escalate` | 8887901, 94b2e50 |
+| Judge for the demos | `agent/judge.py`, `scripts/demos.py` | 8887901 |
+| A form filled from a file the goal names, kept local | `agent/files.py` | ddeac55 |
+| Chromium-based apps read as a page, with a yes each time | `surface.chromium_exe`, `open_over_cdp` | 83d385f |
+
+Tested by unit tests and the headless bench (24/24 web tasks, 0 false claims
+after each). Not yet run live: NAVIGATE on the hotel demo, an app over its
+debugging port (Obsidian), and the real-click rung in a desktop app.
+
 Value is for cuse's goal, anything a person does on their own Windows PC:
 **H** worth doing next, **M** worth doing when a run shows the need, **L** only
 if a use comes up, **—** not for cuse (the reason is given).
