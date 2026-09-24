@@ -88,10 +88,34 @@ styled checkboxes offered by their labels (0 → 97 filters on this page).
 over CDP:** still not done (out of steps, 25, 72 s), but further than before:
 it reached a results page for LAX with the right dates (booking.com kept the
 earlier search). Three things kept it there:
-- It still typed into the "What are you looking for?" smart-filter box, twice.
-  Jev's rule and the text advisor now say filters first, but two of the three
-  hand-offs went to MAI-UI's look at the screen (`vision.next_move`), whose
-  plain prompt knows nothing of it, and it suggested that box.
+- It still typed into the "What are you looking for?" smart-filter box, five
+  times (`runs/demos-14.log`). Each time it was Jev's own choice (TYPE_TEXT at
+  p=0.63–0.71), never a hand-off: MAI-UI's three hand-offs said "Brands filter,
+  tick Ritz-Carlton", then Kimpton, then untick Kimpton.
+
+**Why it relies on the smart filter so much** (read from that log and
+`engine.View.questions`):
+- Jev picks the operation and the control in separate questions. On a
+  results page the smart-filter box is the only field left to type into (the
+  destination is already filled), so once Jev says TYPE_TEXT, that box is the
+  whole choice.
+- TYPE_TEXT scores high because the goal is a sentence that starts "Find…"
+  and the box's label is a question, "What are you looking for?": to a model
+  that matches goal words against labels, it looks exactly like a search box.
+  The filters are checkboxes with brand names, which match only the one word
+  "Ritz-Carlton".
+- The value it types is the goal itself (or a part of it): `value_candidates`
+  offers the goal's own phrases, and the box takes any text.
+- "Filters first" is only a sentence in `rules`. Jev weighs rules as context,
+  and nothing in the code enforces them. The box stays offered.
+- The filters it tried didn't help: after "Show all 20 filters for Brands" it
+  clicked Autograph Collection and Kimpton, not The Ritz-Carlton. It may not
+  have been among the brands for this search, or it was cut by the 200-control
+  cap. Each failed filter sent it back to the box.
+
+So the fix belongs in code, not in more prompt words: item 1 below (don't
+offer an assistant box while the page has filters) is now the first thing to
+try. Suggesting NAVIGATE as a focus is the second.
 - NAVIGATE was offered on every page and never chosen: Jev prefers a control
   it can see. The advisor could suggest it as a focus ("open the results for
   Ritz-Carlton near LAX") when it is offered.
