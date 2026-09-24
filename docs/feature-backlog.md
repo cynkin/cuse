@@ -103,7 +103,7 @@ engine replaced. Where the Jev engine has made one moot by design, that is said.
 | 12 | Actions no gate covered | closed (launch gate) | — | — |
 | 19 | A fact on page 1 is lost by page 3 | graph.py; the Jev engine keeps every page's text (`run.read`) for values and the answer | typesafe: the answer reads the distinct earlier screens, newest first; browser-use: `long_term_memory` and the file system | moot in the Jev engine; the reference fixture confirms |
 | 22 | A bench run errors when the agent asks a question | graph.py `input()`; the Jev engine refuses questions when unattended | typesafe: tells the writer whether anybody is at the terminal | moot in the Jev engine |
-| 23 | WinForms tree nodes not in the walk | the vision model read them; since Batch B, OCR does | typesafe: OCR+AX merge | **close it** (list fixture passes on OCR alone) |
+| 23 | WinForms tree nodes not in the walk | the vision model read them; since Batch B, OCR does | typesafe: OCR+AX merge | closed 24 Sept (list fixture passes on OCR alone) |
 | 26 | An action that did nothing refused later after the screen changed | graph.py `recent` | typesafe: "already tried" is keyed by the screen's signature; the Jev engine adopted this (`same_screen`) | moot in the Jev engine |
 | 27, 30, 31 | Decomposed steps that cannot be seen; passes by title but reports failure | graph.py subgoals | jev-ultrafast and cua: DONE needs an independent check of the outcome; typesafe: the writer checks `done` against the screen | moot; the Jev engine has typed outcomes and checks |
 | 33 | Grounding acts in whatever window is in front | graph.py; the Jev engine hit-tests each click and brings its window back | cua: input delivered to a named window in the background; typesafe: cursor read back before a click; agent-desktop: focuses the exact window before dispatch | cursor read-back (above) |
@@ -111,6 +111,6 @@ engine replaced. Where the Jev engine has made one moot by design, that is said.
 | 35 | Hotel: booking.com's AI search box instead of searching by hand | open | browser-use: "look for filter/sort options first"; typesafe: the writer composes the address to open; UI-TARS: the same demo with a vision model and no rule | `NAVIGATE` to a results address, and "filters first" |
 | 36 | Desktop input without taking the mouse; apps where real clicks fail | open, deferred | cua-driver: background delivery by default with a signalled escalation ladder (AX → pixel → foreground); agent-desktop: accessibility actions first, focus changes blocked unless asked; typesafe: accessibility press, cursor read back; UI-TARS: real input like cuse | effect signals first (cheap), then background delivery where measured safe |
 
-**Housekeeping:** issue 23 can be closed, and the graph.py-only issues can be
-moved under a "graph engine (retired)" heading so the open list shows what
-the Jev engine still faces: 2, 35 and 36.
+**Housekeeping (done 24 September):** issue 23 is closed, and
+`docs/open-issues.md` now groups the issues as open on the Jev engine (2, 35,
+36), closed, and retired with the graph engine.
