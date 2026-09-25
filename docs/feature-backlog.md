@@ -88,7 +88,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Feature | From | What it gives cuse | Value |
 |---|---|---|---|
 | "Filters first": when the goal names a price, a date or a place, prefer the page's filters and sort before browsing | browser-use system prompt | the hotel demo: typed filters instead of the site's AI search box (issue 35) | H |
-| Every action reports its effect: confirmed, unverifiable, or suspected no-op, with the next thing to try | cua action-selection policy (`effect`, `escalation`) | the engine escalates from data (pattern → posted click → real click) instead of rules per app; the base for issue 36 | H |
+| Every action reports its effect: confirmed, unverifiable, or suspected no-op, with the next thing to try | cua action-selection policy (`effect`, `escalation`) | the engine escalates from data (pattern → posted click → real click) instead of rules per app; the base for issue 36 |H, built |
 | A judge grades a finished run against what the goal asked | browser-use `judge.py`, Agent-S bBoN comparative judge | demos are judged by hand today; a judge gives each demo a verdict | H |
 | Stale or ambiguous target refused with an error code and a recovery hint | agent-desktop `STALE_REF`, `AMBIGUOUS_TARGET` | on the desktop, an old control id never lands on whatever moved there | M |
 | Cursor read back before a real click; refuse if it did not get there | typesafe Windows adapter | a UAC prompt or the lock screen never takes a click meant for the app; issue 33 | M |
