@@ -35,7 +35,8 @@ is listed in `docs/reference-repos.md` and `docs/cua-deep-dive.md`.
 | `DOUBLE_CLICK`, `HOVER`, `DRAG`: hover and drag when the goal asks, double-click also in an app's lists; never a double-click on a program the goal does not name. A drop target must be an offered control (a plain `<div>` column is not yet) | `Page/Tab/Window.gesture`, engine `GESTURES` | f3dffdc |
 | `SWITCH_WINDOW` among the windows the run worked in; `CLOSE_WINDOW` only for one it opened (WM_CLOSE to that window, never the process; a save question is then the run's); an app opened again is gone back to, not started twice. No minimise: no goal needs it | `Run.windows`, `Window/Page/Tab.is_open/show/close_window` | a7df076 |
 | New controls marked `new: true` for Jev: those not there at the last decision, on the same page, when at most half the page is new | `Run.appeared`, `View._row`, a rule | a35db2b |
-| Paint order by sampling: a control is covered only when none of five points on it can be hit, and is clicked where it can be; covered controls never take the 200-control cap's places (one per cover kept for its name) | `observe.js` `reachable`, `capped`; ACT and GESTURE | (this commit) |
+| Paint order by sampling: a control is covered only when none of five points on it can be hit, and is clicked where it can be; covered controls never take the 200-control cap's places (one per cover kept for its name) | `observe.js` `reachable`, `capped`; ACT and GESTURE | 2950c86 |
+| OCR over an app's whole window: lines UIA did not name added as `[ocr] ...`, counted as ax / ocr / ax+ocr; read in bands, an unchanged band not read again (0.11 s first, 0.006 s again); only what shows of the window being read, never a file dialog or a browser; out of the fingerprint. `CUSE_WINDOW_OCR=0` turns it off | `ocr.bands`, `Window._ocr_lines` | (this commit) |
 
 Tested by unit tests and the headless bench (24/24 web tasks, 0 false claims
 after each). Not yet run live: NAVIGATE on the hotel demo, an app over its
@@ -70,7 +71,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Dates annotated with "(in 27 days)" and "near a line dated …" | typesafe `dates.py` | "the next upcoming event", "closest date": Jev compares numbers it is given instead of guessing | H |
 | New elements since the last step marked | browser-use's serializer (`*` on new nodes) | a pop-up or a dropdown that just appeared stands out; helps issue 1's kind of failure |M, built |
 | Hidden elements dropped by paint order | browser-use `paint_order.py` | fewer controls that look offered but are covered; issue 2 |M, built |
-| OCR over the whole window, each row tagged `ax`, `ocr` or `ax+ocr`, with a changed-tile cache | typesafe perception | text UIA misses outside blank regions; the cache keeps it near 0.1 s | M |
+| OCR over the whole window, each row tagged `ax`, `ocr` or `ax+ocr`, with a changed-tile cache | typesafe perception | text UIA misses outside blank regions; the cache keeps it near 0.1 s |M, built |
 | Outline first, then only the region of interest | agent-desktop skeleton traversal (78–96% fewer tokens) | dense apps (VS Code, Outlook) under the 200-control cap | M |
 | Cross-origin iframes | browser-use `cross_origin_iframes` | embedded payment and login forms | M |
 | Read a local PDF, CSV or document the goal names, as data for a form | cua recipe "fill a form from a local file", browser-use `read_file` | "fill this form from my resume.pdf" without uploading the file anywhere | H |
