@@ -53,6 +53,22 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 37. two apps, one goal — the second text for Notepad is the first one again
+
+`demos.py --only windows`, 25 Sept: "type 'first' here, then open Calculator
+and compute 2+3, then switch back to Notepad and type ' done'". Notepad got
+'first', Calculator 2 + 3 =, and SWITCH_WINDOW went back to Notepad (all
+fixed that day: Store apps' buttons were "covered by Calculator"). Then
+TYPE_TEXT's value was 'first' again, refused as "it already holds 'first'",
+and the run went round SWITCH_WINDOW and OPEN_APP until out of steps.
+
+Two parts:
+- The value for a field comes from the goal's quoted words, and the one
+  already typed was picked again. ' done' is to be added after what the field
+  holds, not put in its place: TYPE_TEXT sets a field whole.
+- Going round two windows is not caught as going round: each switch changes
+  the screen, so "its last moves left the screen as it was" never fires.
+
 ## 35. hotel demo — booking.com's own AI search instead of searching by hand
 
 `python scripts/demos.py --only hotel` (UI-TARS-desktop's README task, booking
