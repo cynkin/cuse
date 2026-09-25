@@ -53,6 +53,21 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 40. MAI-UI as the text advisor names a control instead of a move
+
+26 Sept, 3 of 3: with DeepSeek's key refused on purpose, `advisor.advise` fell
+back to MAI-UI Q8 as it should, and for "fill the name as 'Ana', then click
+Save" on a page with a newsletter pop-up it answered `focus: "Name"` each time
+(temperature 0). DeepSeek, asked the same, answers "Type 'Ana' into 'Name'".
+The fallback works, and a bare control name in Jev's `focus` still points it
+somewhere; but it is not the one move the prompt asks for.
+
+MAI-UI is a UI model trained to name what to act on, and the same model given
+the screenshot writes full moves ("Scroll down within the 'Terms and
+conditions' box to reach the bottom", 3 of 3): the text-only prompt may need
+an example of the move's form, or MAI-UI may only be used with the screen
+(`look_for_move`) and never for text advice.
+
 ## 39. a list whose items are plain `<li>` with a click handler is not offered
 
 `demos.py --only ctrl`, 25 Sept, failed 3 of 3: "click 'Cras justo odio', then
