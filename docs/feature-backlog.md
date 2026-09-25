@@ -37,7 +37,9 @@ is listed in `docs/reference-repos.md` and `docs/cua-deep-dive.md`.
 | New controls marked `new: true` for Jev: those not there at the last decision, on the same page, when at most half the page is new | `Run.appeared`, `View._row`, a rule | a35db2b |
 | Paint order by sampling: a control is covered only when none of five points on it can be hit, and is clicked where it can be; covered controls never take the 200-control cap's places (one per cover kept for its name) | `observe.js` `reachable`, `capped`; ACT and GESTURE | 2950c86 |
 | OCR over an app's whole window: lines UIA did not name added as `[ocr] ...`, counted as ax / ocr / ax+ocr; read in bands, an unchanged band not read again (0.11 s first, 0.006 s again); only what shows of the window being read, never a file dialog or a browser; out of the fingerprint. `CUSE_WINDOW_OCR=0` turns it off | `ocr.bands`, `Window._ocr_lines` | 6dfc891 |
-| An app over 200 controls read as an outline: small regions whole, a large one as one `region` row that lists it when clicked; room left goes to regions that fit. Desktop only; a web page is still cut at 200 | `window.outline`, `Window.act` | (this commit) |
+| An app over 200 controls read as an outline: small regions whole, a large one as one `region` row that lists it when clicked; room left goes to regions that fit. Desktop only; a web page is still cut at 200 | `window.outline`, `Window.act` | 13431d4 |
+| Cross-origin frames read and worked over CDP (each a target of its own, found by its `parentId`), controls placed where the frame is; not through the extension yet | `Page._cross_origin_frames`, `_act_in_frame` | (this commit) |
+| Fields whose `autocomplete` asks for a card, a password or a one-time code are never offered | `observe.js` `secret`, `View` | (this commit) |
 
 Tested by unit tests and the headless bench (24/24 web tasks, 0 false claims
 after each). Not yet run live: NAVIGATE on the hotel demo, an app over its
@@ -74,7 +76,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Hidden elements dropped by paint order | browser-use `paint_order.py` | fewer controls that look offered but are covered; issue 2 |M, built |
 | OCR over the whole window, each row tagged `ax`, `ocr` or `ax+ocr`, with a changed-tile cache | typesafe perception | text UIA misses outside blank regions; the cache keeps it near 0.1 s |M, built |
 | Outline first, then only the region of interest | agent-desktop skeleton traversal (78–96% fewer tokens) | dense apps (VS Code, Outlook) under the 200-control cap |M, built (desktop) |
-| Cross-origin iframes | browser-use `cross_origin_iframes` | embedded payment and login forms | M |
+| Cross-origin iframes | browser-use `cross_origin_iframes` | embedded payment and login forms |M, built |
 | Read a local PDF, CSV or document the goal names, as data for a form | cua recipe "fill a form from a local file", browser-use `read_file` | "fill this form from my resume.pdf" without uploading the file anywhere | H |
 | Extraction into a given shape (a list of rows, a JSON object) | browser-use `extract` and `output_model_schema` | answers that go on into a file or a table, not one sentence | M |
 | Invisible reader for read-only goals | moli, Agent-Reach's Jina Reader | "how many stars…" without taking over the screen | M |
@@ -104,7 +106,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Allowed and prohibited domains per run | browser-use `allowed_domains`, cua manifest `browser.origins` | a run for one site cannot wander to another (injected links) | H |
 | Dry run: print what it would do, act on nothing | typesafe dry run, Agent-Reach `--dry-run` | try a goal safely; graph.py had one, the Jev engine has none | H |
 | Permission policy file: allow and deny per operation, with argument rules | cua permission policies (YAML/Rego), bounded manifests | one file instead of `ASK_BEFORE_OPENING` and scattered gates | M |
-| Refuse fields whose `autocomplete` asks for a card or a password | typesafe browser backend | card numbers are never typed, not only passwords | M |
+| Refuse fields whose `autocomplete` asks for a card or a password | typesafe browser backend | card numbers are never typed, not only passwords |M, built |
 | An emergency stop that also covers posted clicks | typesafe corner check before every input | pyautogui's corner stop covers only its own calls; posted messages ignore it | M |
 | Time-based one-time codes from a stored secret | browser-use TOTP | sign-ins with 2FA; secrets in cuse are a line not to cross | — |
 
