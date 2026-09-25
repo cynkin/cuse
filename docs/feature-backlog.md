@@ -32,7 +32,8 @@ is listed in `docs/reference-repos.md` and `docs/cua-deep-dive.md`.
 | `FIND_TEXT`: scroll straight to words the goal names (quoted, or a name such as "Ritz-Carlton") that the page holds out of view; never a control's own words | `engine.goal_phrases`, `Dom.holds/find_text` | bc95116 |
 | `WAIT` for words the goal names: ends when they appear anywhere (text, a control, the title, out of view), whatever else changes; up to `WAIT_FOR_SECONDS`; words that never came are not waited for again that run | `engine.wait_for_words`, `on_page` | 640a3c0 |
 | Several fields from one decision: the other fields whose goal value Jev is sure of (`SURE_OF_VALUE`), each value once, up to `INPUTS_PER_STEP`; stops when a control appears or goes | `engine.more_fills`, `fill_more` | 46943a6 |
-| `DOUBLE_CLICK`, `HOVER`, `DRAG`: hover and drag when the goal asks, double-click also in an app's lists; never a double-click on a program the goal does not name. A drop target must be an offered control (a plain `<div>` column is not yet) | `Page/Tab/Window.gesture`, engine `GESTURES` | (this commit) |
+| `DOUBLE_CLICK`, `HOVER`, `DRAG`: hover and drag when the goal asks, double-click also in an app's lists; never a double-click on a program the goal does not name. A drop target must be an offered control (a plain `<div>` column is not yet) | `Page/Tab/Window.gesture`, engine `GESTURES` | f3dffdc |
+| `SWITCH_WINDOW` among the windows the run worked in; `CLOSE_WINDOW` only for one it opened (WM_CLOSE to that window, never the process; a save question is then the run's); an app opened again is gone back to, not started twice. No minimise: no goal needs it | `Run.windows`, `Window/Page/Tab.is_open/show/close_window` | (this commit) |
 
 Tested by unit tests and the headless bench (24/24 web tasks, 0 false claims
 after each). Not yet run live: NAVIGATE on the hotel demo, an app over its
@@ -56,7 +57,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Wait for a text, a window or an element to appear | agent-desktop `wait --text/--window/--element`, cua `wait` | a WAIT that ends when the thing appears, not after a fixed time |M, built |
 | Several inputs in one step (fill five fields at once) | browser-use `max_actions_per_step` | fewer Jev calls on long forms; each input still re-checked |M, built |
 | Drag, double-click, hover | agent-desktop, cua, UI-TARS | file drags, opening items in lists, menus that open on hover |M, built |
-| Manage windows the run opened: bring back, minimise, close | agent-desktop `list-windows/focus-window/close-app`, cua `windows` | tidy up after a run; close only what the run started | M |
+| Manage windows the run opened: bring back, minimise, close | agent-desktop `list-windows/focus-window/close-app`, cua `windows` | tidy up after a run; close only what the run started |M, built |
 | Open a Chromium-based app (Slack, VS Code, Discord, Notion, Obsidian) with its DevTools port, then read it as a web page | agent-desktop `launch --cdp` | those apps read through the DOM instead of UIA, the same table as the browser; needs a fresh start of the app, so the person's yes | H |
 | Press a control that is off the screen through UIA | typesafe `press_offscreen` | reaches rows parked below the fold; cuse avoids Invoke because of the WinForms stall | L |
 
