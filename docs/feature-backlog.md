@@ -27,7 +27,8 @@ is listed in `docs/reference-repos.md` and `docs/cua-deep-dive.md`.
 
 | Item | Where | Commit |
 |---|---|---|
-| `PRESS_KEY`: a key or shortcut the goal names; Down, Up and Tab after a fill; Tab, the arrows and Ctrl+F in an app. Never the Windows key or Ctrl+Alt+Delete | `agent/keys.py`; `Page.shortcut` (CDP), `Tab.shortcut`, `Window.shortcut` | (this commit) |
+| `PRESS_KEY`: a key or shortcut the goal names; Down, Up and Tab after a fill; Tab, the arrows and Ctrl+F in an app. Never the Windows key or Ctrl+Alt+Delete | `agent/keys.py`; `Page.shortcut` (CDP), `Tab.shortcut`, `Window.shortcut` | c01e1b1 |
+| `SWITCH_TAB` among the tabs this run worked in (never the person's other tabs); `CLOSE_TAB` only for a tab the run opened, then back to the one before | `Page`/`Tab` `open_tabs`, `switch_tab`, `close_tab`; engine | (this commit) |
 
 Tested by unit tests and the headless bench (24/24 web tasks, 0 false claims
 after each). Not yet run live: NAVIGATE on the hotel demo, an app over its
@@ -46,7 +47,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | `GO_BACK` | browser-use `go_back`, typesafe `go_back` | a click that led somewhere useless can be undone; today a run can only click forward | H |
 | `NAVIGATE` to an address the advisor writes, checked to be a clean https URL | typesafe `compose_url`, browser-use `navigate` and `directly_open_url` | open a results page directly (`booking.com/searchresults…?ss=…`) instead of working a site's search box; the answer to issue 35 | H |
 | Keyboard shortcuts as an operation (Ctrl+F, Alt+Left, Tab, arrow keys) | browser-use `send_keys`, agent-desktop `press`, cua `hotkey` | cuse has only Enter and Escape; desktop apps are shortcut-driven |M, built |
-| Switch and close tabs | browser-use `switch`, `close` | cuse follows a tab the page opens, but cannot go back to an earlier one | M |
+| Switch and close tabs | browser-use `switch`, `close` | cuse follows a tab the page opens, but cannot go back to an earlier one |M, built |
 | Scroll to a piece of text | browser-use `find_text` | long pages without scrolling step by step | M |
 | Wait for a text, a window or an element to appear | agent-desktop `wait --text/--window/--element`, cua `wait` | a WAIT that ends when the thing appears, not after a fixed time | M |
 | Several inputs in one step (fill five fields at once) | browser-use `max_actions_per_step` | fewer Jev calls on long forms; each input still re-checked | M |
