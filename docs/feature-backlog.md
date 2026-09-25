@@ -80,7 +80,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Cross-origin iframes | browser-use `cross_origin_iframes` | embedded payment and login forms |M, built |
 | Read a local PDF, CSV or document the goal names, as data for a form | cua recipe "fill a form from a local file", browser-use `read_file` | "fill this form from my resume.pdf" without uploading the file anywhere | H |
 | Extraction into a given shape (a list of rows, a JSON object) | browser-use `extract` and `output_model_schema` | answers that go on into a file or a table, not one sentence |M, built |
-| Invisible reader for read-only goals | moli, Agent-Reach's Jina Reader | "how many stars…" without taking over the screen | M |
+| Invisible reader for read-only goals | moli, Agent-Reach's Jina Reader | "how many stars…" without taking over the screen |M, built |
 | Readers for YouTube captions, RSS, GitHub | Agent-Reach channels | goals that are about content, not about clicking | L |
 
 ### Deciding and recovering
