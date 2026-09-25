@@ -53,6 +53,27 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 38. Services — a list only OCR can read cannot be scrolled
+
+`demos.py --only crowded`, 25 Sept, failed 3 of 3: "find the Print Spooler
+service and tell me its status" in Services (services.msc). MMC's list of
+about 300 services is not in UI Automation: its rows reach Jev as OCR's
+words ("ActiveX Instal ler (Axl nstSV)", "Manual", "Loc"), 106 controls from
+the screen. The run clicked the column headers Name and Status (nothing
+changed), pressed Down with nothing focused (nothing changed), and stopped
+BLOCKED; the answer was "not provided in the given text". Print Spooler is
+below the fold, and nothing offered scrolls the list: the gap's rows carry no
+"more below", so SCROLL_DOWN is not offered there.
+
+Worth trying: a scroll offered over a gap region whose OCR rows reach its
+bottom edge, then read again; or a click on one row, then typing the name's
+first letters (a list view jumps to it).
+
+Also: this was meant to be the live test of the outline (over 200 controls,
+a region at a time). Services has 106, so the outline is still tested only on
+tests/fixtures/desktop/crowded.ps1. An app with over 200 controls in UI
+Automation is still to be found.
+
 ## 37. two apps, one goal — the second text for Notepad is the first one again
 
 `demos.py --only windows`, 25 Sept: "type 'first' here, then open Calculator
