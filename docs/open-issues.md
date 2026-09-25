@@ -53,7 +53,30 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 39. a list whose items are plain `<li>` with a click handler is not offered
+
+`demos.py --only ctrl`, 25 Sept, failed 3 of 3: "click 'Cras justo odio', then
+ctrl-click 'Morbi leo risus'" on demoqa.com/selectable. Its items are
+`<li class="list-group-item">` with a React click handler: no role, no href,
+not a button, so observe.js never lists them. The run clicked the List and
+Grid tabs, waited for the words (they were there all along, only not
+offered), and stopped BLOCKED. CTRL_CLICK itself works where the items are
+controls (tests/fixtures/moreclicks, and right-click passed live on demoqa).
+
+What the repos do: browser-use counts an element clickable by its cursor
+(`cursor: pointer`) and by the listeners on it (CDP's
+DOMDebugger.getEventListeners). A pointer cursor inside a list or a grid,
+where nothing else there is a control, is the narrow version worth trying;
+every page's control count and the bench need checking after.
+
 ## 38. Services — a list only OCR can read cannot be scrolled
+
+Update, 25 Sept (after SCROLL_IN): 3 more runs, 3 failed. SCROLL_IN is now
+offered, and each time Jev chose the panel named "Services" (a container
+with a ScrollPattern) and it "would not scroll down". The wheel over the
+list's gap region, the one that should work, was not the one chosen, or was
+not listed: check which panels `_scrollables()` gives for Services, and
+whether the MMC list is a gap at all (its rows come from OCR of the window).
 
 `demos.py --only crowded`, 25 Sept, failed 3 of 3: "find the Print Spooler
 service and tell me its status" in Services (services.msc). MMC's list of
