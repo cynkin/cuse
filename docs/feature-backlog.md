@@ -30,7 +30,8 @@ is listed in `docs/reference-repos.md` and `docs/cua-deep-dive.md`.
 | `PRESS_KEY`: a key or shortcut the goal names; Down, Up and Tab after a fill; Tab, the arrows and Ctrl+F in an app. Never the Windows key or Ctrl+Alt+Delete | `agent/keys.py`; `Page.shortcut` (CDP), `Tab.shortcut`, `Window.shortcut` | c01e1b1 |
 | `SWITCH_TAB` among the tabs this run worked in (never the person's other tabs); `CLOSE_TAB` only for a tab the run opened, then back to the one before | `Page`/`Tab` `open_tabs`, `switch_tab`, `close_tab`; engine | b9e2e1b |
 | `FIND_TEXT`: scroll straight to words the goal names (quoted, or a name such as "Ritz-Carlton") that the page holds out of view; never a control's own words | `engine.goal_phrases`, `Dom.holds/find_text` | bc95116 |
-| `WAIT` for words the goal names: ends when they appear anywhere (text, a control, the title, out of view), whatever else changes; up to `WAIT_FOR_SECONDS`; words that never came are not waited for again that run | `engine.wait_for_words`, `on_page` | (this commit) |
+| `WAIT` for words the goal names: ends when they appear anywhere (text, a control, the title, out of view), whatever else changes; up to `WAIT_FOR_SECONDS`; words that never came are not waited for again that run | `engine.wait_for_words`, `on_page` | 640a3c0 |
+| Several fields from one decision: the other fields whose goal value Jev is sure of (`SURE_OF_VALUE`), each value once, up to `INPUTS_PER_STEP`; stops when a control appears or goes | `engine.more_fills`, `fill_more` | (this commit) |
 
 Tested by unit tests and the headless bench (24/24 web tasks, 0 false claims
 after each). Not yet run live: NAVIGATE on the hotel demo, an app over its
@@ -52,7 +53,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Switch and close tabs | browser-use `switch`, `close` | cuse follows a tab the page opens, but cannot go back to an earlier one |M, built |
 | Scroll to a piece of text | browser-use `find_text` | long pages without scrolling step by step |M, built |
 | Wait for a text, a window or an element to appear | agent-desktop `wait --text/--window/--element`, cua `wait` | a WAIT that ends when the thing appears, not after a fixed time |M, built |
-| Several inputs in one step (fill five fields at once) | browser-use `max_actions_per_step` | fewer Jev calls on long forms; each input still re-checked | M |
+| Several inputs in one step (fill five fields at once) | browser-use `max_actions_per_step` | fewer Jev calls on long forms; each input still re-checked |M, built |
 | Drag, double-click, hover | agent-desktop, cua, UI-TARS | file drags, opening items in lists, menus that open on hover | M |
 | Manage windows the run opened: bring back, minimise, close | agent-desktop `list-windows/focus-window/close-app`, cua `windows` | tidy up after a run; close only what the run started | M |
 | Open a Chromium-based app (Slack, VS Code, Discord, Notion, Obsidian) with its DevTools port, then read it as a web page | agent-desktop `launch --cdp` | those apps read through the DOM instead of UIA, the same table as the browser; needs a fresh start of the app, so the person's yes | H |
