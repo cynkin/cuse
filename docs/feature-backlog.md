@@ -38,8 +38,9 @@ is listed in `docs/reference-repos.md` and `docs/cua-deep-dive.md`.
 | Paint order by sampling: a control is covered only when none of five points on it can be hit, and is clicked where it can be; covered controls never take the 200-control cap's places (one per cover kept for its name) | `observe.js` `reachable`, `capped`; ACT and GESTURE | 2950c86 |
 | OCR over an app's whole window: lines UIA did not name added as `[ocr] ...`, counted as ax / ocr / ax+ocr; read in bands, an unchanged band not read again (0.11 s first, 0.006 s again); only what shows of the window being read, never a file dialog or a browser; out of the fingerprint. `CUSE_WINDOW_OCR=0` turns it off | `ocr.bands`, `Window._ocr_lines` | 6dfc891 |
 | An app over 200 controls read as an outline: small regions whole, a large one as one `region` row that lists it when clicked; room left goes to regions that fit. Desktop only; a web page is still cut at 200 | `window.outline`, `Window.act` | 13431d4 |
-| Cross-origin frames read and worked over CDP (each a target of its own, found by its `parentId`), controls placed where the frame is; not through the extension yet | `Page._cross_origin_frames`, `_act_in_frame` | (this commit) |
-| Fields whose `autocomplete` asks for a card, a password or a one-time code are never offered | `observe.js` `secret`, `View` | (this commit) |
+| Cross-origin frames read and worked over CDP (each a target of its own, found by its `parentId`), controls placed where the frame is; not through the extension yet | `Page._cross_origin_frames`, `_act_in_frame` | 077462e |
+| Fields whose `autocomplete` asks for a card, a password or a one-time code are never offered | `observe.js` `secret`, `View` | 077462e |
+| Rows for a goal that asks for a list (or the caller's `shape`), every cell checked on the pages; in `Run.data`, and a `.csv` or `.json` the goal names is written from them | `advisor.extract`, `engine.as_file`, `engine_graph.run(shape=)` | (this commit) |
 
 Tested by unit tests and the headless bench (24/24 web tasks, 0 false claims
 after each). Not yet run live: NAVIGATE on the hotel demo, an app over its
@@ -78,7 +79,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Outline first, then only the region of interest | agent-desktop skeleton traversal (78–96% fewer tokens) | dense apps (VS Code, Outlook) under the 200-control cap |M, built (desktop) |
 | Cross-origin iframes | browser-use `cross_origin_iframes` | embedded payment and login forms |M, built |
 | Read a local PDF, CSV or document the goal names, as data for a form | cua recipe "fill a form from a local file", browser-use `read_file` | "fill this form from my resume.pdf" without uploading the file anywhere | H |
-| Extraction into a given shape (a list of rows, a JSON object) | browser-use `extract` and `output_model_schema` | answers that go on into a file or a table, not one sentence | M |
+| Extraction into a given shape (a list of rows, a JSON object) | browser-use `extract` and `output_model_schema` | answers that go on into a file or a table, not one sentence |M, built |
 | Invisible reader for read-only goals | moli, Agent-Reach's Jina Reader | "how many stars…" without taking over the screen | M |
 | Readers for YouTube captions, RSS, GitHub | Agent-Reach channels | goals that are about content, not about clicking | L |
 
