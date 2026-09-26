@@ -53,20 +53,20 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
-## 40. MAI-UI as the text advisor names a control instead of a move
+## 41. Excel: a cell is named by its address, and a selection does not show
 
-26 Sept, 3 of 3: with DeepSeek's key refused on purpose, `advisor.advise` fell
-back to MAI-UI Q8 as it should, and for "fill the name as 'Ana', then click
-Save" on a page with a newsletter pop-up it answered `focus: "Name"` each time
-(temperature 0). DeepSeek, asked the same, answers "Type 'Ana' into 'Name'".
-The fallback works, and a bare control name in Jev's `focus` still points it
-somewhere; but it is not the one move the prompt asks for.
+26 Sept, 2 of 2 on Excel (a scratch CSV, 1013 controls, read as an outline:
+the grid is one row, "Grid table (909 controls)", that Jev opened when it needed
+it). "click the cell that holds r7c4": Excel names its cells "E8", not by what
+they hold, so the words the goal gives are nowhere in the controls; the run
+typed "r7c4" into the Name Box. "click cell E8": it typed E8 into the Name Box
+and pressed Enter, and the Name Box read E8 after (the right cell), but the run
+never claimed it: nothing it reads shows which cell is selected, and DONE was
+refused as not shown. No false claim either time.
 
-MAI-UI is a UI model trained to name what to act on, and the same model given
-the screenshot writes full moves ("Scroll down within the 'Terms and
-conditions' box to reach the bottom", 3 of 3): the text-only prompt may need
-an example of the move's form, or MAI-UI may only be used with the screen
-(`look_for_move`) and never for text advice.
+To try: a cell's value beside its name (UI Automation's ValuePattern on the
+DataItem, or the grid's "Name Box" and formula bar read as state), so a cell is
+found by what it holds and a selection shows.
 
 ## 39. a list whose items are plain `<li>` with a click handler is not offered
 
@@ -83,6 +83,13 @@ What the repos do: browser-use counts an element clickable by its cursor
 DOMDebugger.getEventListeners). A pointer cursor inside a list or a grid,
 where nothing else there is a control, is the narrow version worth trying;
 every page's control count and the bench need checking after.
+
+
+26 Sept: the W3C Mouse Event Viewer (w3c.github.io/uievents/tools/
+mouse-event-viewer.html), picked for the live triple-click and Shift+click
+checks because it logs each event's click count and Shift, has its targets A,
+B and C as plain `<div>`s with listeners: not offered either. The checks used a
+link on unixpapa.com's mouse test page and a link on the-internet instead.
 
 ## 38. Services — a list only OCR can read cannot be scrolled
 
@@ -245,6 +252,27 @@ A-1042) still brings the app forward. Not tried: XAML/WinUI apps (Notepad's menu
 which take pointer input only from the OS.
 
 # Closed
+
+## 40. MAI-UI as the text advisor names a control instead of a move
+
+26 Sept, 3 of 3: with DeepSeek's key refused on purpose, `advisor.advise` fell
+back to MAI-UI Q8 as it should, and for "fill the name as 'Ana', then click
+Save" on a page with a newsletter pop-up it answered `focus: "Name"` each time
+(temperature 0). DeepSeek, asked the same, answers "Type 'Ana' into 'Name'".
+The fallback works, and a bare control name in Jev's `focus` still points it
+somewhere; but it is not the one move the prompt asks for.
+
+MAI-UI is a UI model trained to name what to act on, and the same model given
+the screenshot writes full moves ("Scroll down within the 'Terms and
+conditions' box to reach the bottom", 3 of 3): the text-only prompt may need
+an example of the move's form, or MAI-UI may only be used with the screen
+(`look_for_move`) and never for text advice.
+
+**Closed 26 Sept.** DeepSeek is the text advisor and MAI-UI is never asked for
+text advice (the owner's rule: DeepSeek text only, MAI-UI the screen only).
+With DeepSeek refused on purpose, 3 of 3 gave no text advice at all rather than
+"Name"; with DeepSeek there, 3 of 3 "Type 'Ana' into 'Name'".
+
 
 ## 5. misclick — passes, but reports the saved email as not done
 

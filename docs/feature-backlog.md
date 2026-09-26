@@ -94,9 +94,9 @@ if a use comes up, **—** not for cuse (the reason is given).
 | Cursor read back before a real click; refuse if it did not get there | typesafe Windows adapter | a UAC prompt or the lock screen never takes a click meant for the app; issue 33 |M, built |
 | After typing, check the field holds a sensible value, else put back what it had | typesafe `type_text` check | a value an app reformatted or refused is noticed at once |M, built |
 | A prompt-injection classifier over page text before the advisor reads it | laya `guard_questions()` | a second defence beside cuse's rule-based cuts; issues 9–11 |M, built |
-| A fallback when Jev is down or rate-limited (429, 5xx): laya or the local planner | browser-use `fallback_llm` | a run does not die with the Jev service | M |
-| A checklist (`todo.md`) the agent ticks as it goes | browser-use | long multi-part goals; cuse's graph engine had subgoals, the Jev engine has none | L |
-| Knowledge base of how-to notes per app | Agent-S S1 `Knowledge.py`, procedural memory | grows `memory.py`'s per-site lessons to apps; only when runs show repeated needs | L |
+| A fallback when Jev is down or rate-limited (429, 5xx): laya or the local planner | browser-use `fallback_llm` | a run does not die with the Jev service |M, built |
+| A checklist (`todo.md`) the agent ticks as it goes | browser-use | long multi-part goals; cuse's graph engine had subgoals, the Jev engine has none |L, built |
+| Knowledge base of how-to notes per app | Agent-S S1 `Knowledge.py`, procedural memory | grows `memory.py`'s per-site lessons to apps; only when runs show repeated needs |L, built |
 | Best of N runs, a judge picking the best | Agent-S bBoN | higher success, but N times the screen time on a person's own PC | — |
 | A code agent for data and file work | Agent-S local coding environment | designed already (`docs/designs/tools-beyond-gui.md`); runs arbitrary code, so the goal's choice | L |
 
@@ -106,9 +106,9 @@ if a use comes up, **—** not for cuse (the reason is given).
 |---|---|---|---|
 | Allowed and prohibited domains per run | browser-use `allowed_domains`, cua manifest `browser.origins` | a run for one site cannot wander to another (injected links) | H |
 | Dry run: print what it would do, act on nothing | typesafe dry run, Agent-Reach `--dry-run` | try a goal safely; graph.py had one, the Jev engine has none | H |
-| Permission policy file: allow and deny per operation, with argument rules | cua permission policies (YAML/Rego), bounded manifests | one file instead of `ASK_BEFORE_OPENING` and scattered gates | M |
+| Permission policy file: allow and deny per operation, with argument rules | cua permission policies (YAML/Rego), bounded manifests | one file instead of `ASK_BEFORE_OPENING` and scattered gates |M, built |
 | Refuse fields whose `autocomplete` asks for a card or a password | typesafe browser backend | card numbers are never typed, not only passwords |M, built |
-| An emergency stop that also covers posted clicks | typesafe corner check before every input | pyautogui's corner stop covers only its own calls; posted messages ignore it | M |
+| An emergency stop that also covers posted clicks | typesafe corner check before every input | pyautogui's corner stop covers only its own calls; posted messages ignore it |M, built |
 | Time-based one-time codes from a stored secret | browser-use TOTP | sign-ins with 2FA; secrets in cuse are a line not to cross | — |
 
 ### Records, replay and watching
