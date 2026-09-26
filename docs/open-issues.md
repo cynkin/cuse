@@ -53,6 +53,19 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 42. a window with over 255 controls to choose from is refused by Jev
+
+26 Sept, Character Map (the start window of a live check that opened Chrome):
+TypeSafe answered HTTP 400 `{"detail":"Too many choices. Must have at most
+255 choices."}`, and DeepSeek stood in for 60 s. The character grid is
+hundreds of cells, each offered. The hotel run (issue 35) hit the other limit
+on booking.com, `max_tokens_exceeded`. Either way Jev never decides on such a
+page, and every decision there costs DeepSeek credits.
+
+To try: cap a question's choices below 255 (the 200-control cap covers the
+table, but a question also lists values and targets); read a grid of like
+cells as one outline row (window.outline) as Excel's grid is.
+
 ## 41. Excel: a cell is named by its address, and a selection does not show
 
 26 Sept, 2 of 2 on Excel (a scratch CSV, 1013 controls, read as an outline:
