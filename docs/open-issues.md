@@ -16,7 +16,7 @@ The Jev engine (`agent/engine.py`, `agent/engine_graph.py`) replaced the
 planner-plus-grounding engine (`agent/graph.py`) these notes began on. Issues
 are grouped by what they apply to now; each keeps its number.
 
-- **Open on the Jev engine:** 2, 35, 36.
+- **Open on the Jev engine:** 2, 35, 36, 44.
 - **Closed:** 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 20, 21, 23, 24, 25, 28, 29.
 - **Retired with the graph engine:** 1, 3, 4, 9, 10, 11, 19, 22, 26, 27, 30, 31, 32, 33, 34. Found on
   graph.py's planner, reflection, decomposer or grounding by description,
@@ -52,6 +52,21 @@ next action listed only Standard and Overnight radios, so the list was likely st
 open over Express. The Express click "changed the screen" (closing the list), chose
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
+
+## 44. Jev skips a step that changes nothing it can see ("sort, then click")
+
+26 Sept, bench `sort-table-action` (jev arm), twice: the goal is "Sort the table
+by Amount descending, find order ORD-19, and click its View button". The Amount
+header is now offered (a `<th>` with a pointer, role "sort button"), but Jev
+clicks ORD-19's View first (p=0.83): the row is already on screen, so sorting
+changes nothing Jev needs to find it. The fixture answers FAIL (not sorted).
+The checklist then ticks "Sort the table" as done, because Jev's answer to the
+part question read the right order into a table that was never sorted.
+
+To try: when an open checklist part comes before the part a CLICK would do, and
+the part names an offered control ("Amount"), put that part to Jev as `focus`
+before the click; or don't tick a part on Jev's answer when no action in
+`recent_actions` touched a control that the part names.
 
 ## 43. DONE accepted while the page's status line still says "Waiting"
 
