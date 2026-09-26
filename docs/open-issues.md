@@ -142,6 +142,17 @@ left out): "Find the Ritz-Carlton hotel closest to the Los Angeles airport for
 October 1 to October 6, 2026, and open its page." Logs: `runs/demos-8.log` to
 `runs/demos-14.log`; 0 of 9 runs on 23 September.
 
+**Owner's note (26 Sept):** deferred to the end of the project, after more
+features are built.
+
+**26 Sept, in Edge over CDP (1 run, failed):** NAVIGATE worked: it opened
+booking.com's search results for Los Angeles International Airport directly.
+Then Jev answered HTTP 400 `max_tokens_exceeded` (the results page is too big
+for one request) and DeepSeek stood in; the run went round "Find properties"
+five times and ended "going round" after 23 steps, 79.8 s. The judge: no
+Ritz-Carlton in the results for those dates. Two parts to fix: a page too big
+for Jev (cut the state before sending), and the brand filter never ticked.
+
 **What it keeps doing.** booking.com's results page has an AI search box, "What
 are you looking for?". Jev types the goal (or "Find properties") into it again
 and again and presses "Find properties", instead of searching the way a person
