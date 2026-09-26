@@ -225,6 +225,25 @@ To try, in order:
 3. Its window listing (`list_windows`, z-order, minimized) for finding the app
    a goal opened, which is where `surface.open_app` guesses today.
 
+**Built 26 September (background input, `config.BACKGROUND_INPUT`, `CUSE_BACKGROUND=0`
+to turn it off).** Without cua-driver: the app's own window messages and UI Automation.
+A button with a window of its own gets `BM_CLICK`; a Win32/WinForms edit box
+`WM_SETTEXT`; a dropdown `CB_FINDSTRINGEXACT` + `CB_SETCURSEL` + `CBN_SELCHANGE` to its
+owner; a posted click goes to the app's own child window under the point
+(`_own_window_at`), whatever covers it; ticks, tree nodes and list items keep their
+UI Automation patterns. Typing at the keyboard, a real click and a gesture still bring
+the app forward, and every real click reads the pointer back first
+(`primitives.reach`, issue 33).
+
+Measured with the five desktop tasks and a window of cuse's raised over the app before
+every input (`bg_measure`, a scratch script): before, 0/5 passed (a posted click on a
+covered WinForms button does nothing: it reads where the real pointer is when it goes
+up; the app could not be brought forward from a background process). After, 5/5,
+0 false claims; 15 of 16 inputs left the covering window in front, the pointer never
+moved. Left: selecting a list row (`SelectionItemPattern.Select`, desktop-list's
+A-1042) still brings the app forward. Not tried: XAML/WinUI apps (Notepad's menus),
+which take pointer input only from the OS.
+
 # Closed
 
 ## 5. misclick — passes, but reports the saved email as not done

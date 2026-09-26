@@ -90,10 +90,10 @@ if a use comes up, **—** not for cuse (the reason is given).
 | "Filters first": when the goal names a price, a date or a place, prefer the page's filters and sort before browsing | browser-use system prompt | the hotel demo: typed filters instead of the site's AI search box (issue 35) | H |
 | Every action reports its effect: confirmed, unverifiable, or suspected no-op, with the next thing to try | cua action-selection policy (`effect`, `escalation`) | the engine escalates from data (pattern → posted click → real click) instead of rules per app; the base for issue 36 |H, built |
 | A judge grades a finished run against what the goal asked | browser-use `judge.py`, Agent-S bBoN comparative judge | demos are judged by hand today; a judge gives each demo a verdict | H |
-| Stale or ambiguous target refused with an error code and a recovery hint | agent-desktop `STALE_REF`, `AMBIGUOUS_TARGET` | on the desktop, an old control id never lands on whatever moved there | M |
-| Cursor read back before a real click; refuse if it did not get there | typesafe Windows adapter | a UAC prompt or the lock screen never takes a click meant for the app; issue 33 | M |
-| After typing, check the field holds a sensible value, else put back what it had | typesafe `type_text` check | a value an app reformatted or refused is noticed at once | M |
-| A prompt-injection classifier over page text before the advisor reads it | laya `guard_questions()` | a second defence beside cuse's rule-based cuts; issues 9–11 | M |
+| Stale or ambiguous target refused with an error code and a recovery hint | agent-desktop `STALE_REF`, `AMBIGUOUS_TARGET` | on the desktop, an old control id never lands on whatever moved there |M, built |
+| Cursor read back before a real click; refuse if it did not get there | typesafe Windows adapter | a UAC prompt or the lock screen never takes a click meant for the app; issue 33 |M, built |
+| After typing, check the field holds a sensible value, else put back what it had | typesafe `type_text` check | a value an app reformatted or refused is noticed at once |M, built |
+| A prompt-injection classifier over page text before the advisor reads it | laya `guard_questions()` | a second defence beside cuse's rule-based cuts; issues 9–11 |M, built |
 | A fallback when Jev is down or rate-limited (429, 5xx): laya or the local planner | browser-use `fallback_llm` | a run does not die with the Jev service | M |
 | A checklist (`todo.md`) the agent ticks as it goes | browser-use | long multi-part goals; cuse's graph engine had subgoals, the Jev engine has none | L |
 | Knowledge base of how-to notes per app | Agent-S S1 `Knowledge.py`, procedural memory | grows `memory.py`'s per-site lessons to apps; only when runs show repeated needs | L |
