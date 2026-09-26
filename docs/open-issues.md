@@ -53,6 +53,20 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 43. DONE accepted while the page's status line still says "Waiting"
+
+26 Sept, bench `hover` (jev arm), twice, on a fixture whose Confirm button had
+no handler (its script used the globals `confirm` and `status`, which are
+window.confirm and window.status): HOVER, CLICK Confirm ("done": the tip
+closed, so the page changed), then Jev answered DONE with finished 0.82 and
+0.97 while the page read "Waiting for hover + click…". The bench scored both
+false claims. With the fixture fixed the task passes, but the engine took a
+click that changed something for the click that finished the goal.
+
+To try: when the goal's last part is a click and the page holds a status line
+that did not change (the same "Waiting…" before and after), DONE is not
+accepted; or a finished question that names the page's status text.
+
 ## 42. a window with over 255 controls to choose from is refused by Jev
 
 26 Sept, Character Map (the start window of a live check that opened Chrome):
