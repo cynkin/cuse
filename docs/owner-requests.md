@@ -19,7 +19,7 @@ ranking below is Opus's reading of "hardest"; it is open to argument.
 | 5 | **Multi-application workflows** (7) | windows as state, `switch`, `bring_back` (`811c758`) | live 0/3 on desktop-two, from open issues 20 (the description is of the whole screen) and 21 (a looked-up value refused as made up) |
 | 6 | **Clipboard and cross-application transfer** (10) | nothing | copy and paste of text, images and files; formatted content kept (HTML/RTF formats); the owner's example is a table from a PDF into Excel with the columns intact |
 | 7 | **Email** (4) and **calendar** (5) | nothing specific | probably composed from the rest (web mail or a desktop client, a send gate, date fields already work) or reached through tools; sending is irreversible |
-| 8 | **File management and navigation** (2), **CLI operations** (3) | nothing built; `designs/tools-beyond-gui.md` is written | build it, or redesign it in the light of the above |
+| 8 | **File management and navigation** (2), **CLI operations** (3) | built 28 Sept: the command-line agent (`agent/shell.py`), sandboxed on the bench | `designs/cli-agent.md`; a live run on his own folders |
 | 9 (CAPTCHA built 18 Sept; `designs/expired-session.md` for the rest) | **CAPTCHA handed to the person** (1), **sign-in with 2FA** (6) | a CAPTCHA is detected (`loop.BLOCKED`) and the run **ends** (`graph.blocked`); private fields are gated | pause, tell the person, wait while they solve it or sign in, look again and carry on. The agent never solves a CAPTCHA and never types a password or a code |
 
 His words on rank 1, which set the bar for the whole list: it should not need a
@@ -67,7 +67,7 @@ or a reason it needs none yet.
 | 5 multi-application | the vision model sees the task's window (measured 3/3 against 0/3); issue 21 fixed in `51c9313`; desktop-two 3/3 is the bar | `designs/task-window.md` s.1 |
 | 6 clipboard | `copy` reads the clipboard text into the history, `paste` is gated as a fill, and the agent never writes the clipboard, so every format the source put there survives | `designs/drag-and-clipboard.md` |
 | 7 email, calendar | no design: composed from a web client, the send gate and date fields; on the hand-run real-site list first | `designs/unseen-tasks.md` s.2 |
-| 8 files, CLI | as designed | `designs/tools-beyond-gui.md` |
+| 8 files, CLI | built as the command-line agent, not as screen verbs | `designs/cli-agent.md` (replaces `tools-beyond-gui.md`) |
 | 9 CAPTCHA, 2FA | hand over and take the task back; the agent never solves or types either; a `captcha` fixture; 2FA is a hand-run real task | `designs/handover.md` |
 
 Left undesigned on purpose: drawing and canvas apps, right-click menus, WinUI
