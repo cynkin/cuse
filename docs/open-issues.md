@@ -53,6 +53,28 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 45. a page that takes keystrokes with no text box (monkeytype's typing test)
+
+Live, 28 Sept: "open monkeytype.com and complete the typing test". The run
+clicked "Monkeytype Home", then "Restart Test", nine times, and never typed.
+
+Why: the test is a `<div>` of words that listens for key presses on the page;
+there is no `<input>` or `<textarea>`, so observe.js offers no field and the
+engine offers no TYPE_TEXT. PRESS_KEY is offered only for keys the goal names.
+And even with a way to type, nothing says *what* to type: the words are on the
+page, one `<letter>` element at a time.
+
+What it needs:
+- An operation to type onto the page itself (keys to the focused document,
+  over CDP `Input.insertText` / key events), offered when the goal says to type
+  and the page has no field.
+- The text to type read off the page (the word list, in order, as it advances),
+  which is a value the advisor or code reads, not the decider.
+- A stop: the test runs on a timer, so the typing is one long action, with the
+  emergency stop checked between words.
+
+Deferred to Fable (the owner's rule: hard issues go here, one at a time).
+
 ## 44. Jev skips a step that changes nothing it can see ("sort, then click")
 
 26 Sept, bench `sort-table-action` (jev arm), twice: the goal is "Sort the table
