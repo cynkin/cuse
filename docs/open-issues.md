@@ -75,6 +75,16 @@ What it needs:
 
 Deferred to Fable (the owner's rule: hard issues go here, one at a time).
 
+**Built, 29 Sept, on the owner's ask; not yet run on monkeytype.com.** TYPE_ON_PAGE is
+offered on a web page with no field when the goal says to type. The text model (qwen,
+DeepSeek if it fails) reads the next words off the page, given the last ones typed;
+they go to the page as key presses (CDP key events, or real keys in the extension's
+tab), and the page is read again, until it shows nothing more to type or 150 s pass.
+The stop and a take over are checked between batches. observe.js now joins text that
+touches the text before it, so a word drawn a letter per element reads as the word.
+The typing fixture (`tests/fixtures/typing`, built as monkeytype's test is): 36/36
+words right. Still to see live: monkeytype's timer mode, and whether it takes CDP keys.
+
 ## 44. Jev skips a step that changes nothing it can see ("sort, then click")
 
 26 Sept, bench `sort-table-action` (jev arm), twice: the goal is "Sort the table
