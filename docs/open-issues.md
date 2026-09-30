@@ -16,7 +16,7 @@ The Jev engine (`agent/engine.py`, `agent/engine_graph.py`) replaced the
 planner-plus-grounding engine (`agent/graph.py`) these notes began on. Issues
 are grouped by what they apply to now; each keeps its number.
 
-- **Open on the Jev engine:** 2, 35, 36, 44.
+- **Open on the Jev engine:** 2, 35, 36, 44, 46, 47, 48.
 - **Closed:** 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 20, 21, 23, 24, 25, 28, 29.
 - **Retired with the graph engine:** 1, 3, 4, 9, 10, 11, 19, 22, 26, 27, 30, 31, 32, 33, 34. Found on
   graph.py's planner, reflection, decomposer or grounding by description,
@@ -52,6 +52,71 @@ next action listed only Standard and Overnight radios, so the list was likely st
 open over Express. The Express click "changed the screen" (closing the list), chose
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
+
+## 48. the cost of a step: what is still sent twice, and a live check of the numbers
+
+Found 30 Sept, measuring (docs/designs/no-hardcoding.md). `scripts/measure_requests.py`
+shows the first request of every bench browser task and of a made-up live-sized
+page; the change of 30 Sept cut a gesture goal's request on that page from
+~30.5k to ~14.4k tokens (characters / 4). Still open:
+
+- **Jev's own count.** The numbers are characters, not Jev's `input_tokens`. A
+  live run before and after (the ledger's `tokens.in` per decision) is the
+  check, and says whether Jev counts the state once a request (assumed: the
+  jev-ultrafast measurement, ~3,500 a request) or once a question.
+- **`click_target` still repeats the control list** (21k characters of the
+  live-sized page's 56k), one dict a row. typesafe-computer-use sends each item
+  as one line of text (`button 'Buy' (top right; in the row of 'Coldplay')`);
+  that would save ~20 characters a row. Needs the test stand-ins to read lines.
+- **Page text and labels overlap**: a results page's 4,000 characters of text
+  hold the link labels the control list holds again.
+- **A diff since the last step** (browser-use): controls already carry
+  `new: true`; the unchanged part of the page could be left out on a page that
+  did not change.
+- **"Everything else" in the timing table** was not measured: this session had
+  no ledger (`runs/` is the owner's) and no live run.
+
+## 47. every gesture offered, and the goal judged by Jev: not yet run with Jev
+
+Built 30 Sept (docs/designs/no-hardcoding.md). The fixtures pass with stand-in
+deciders (tests/test_web.py 79/80, the one failure the cross-origin frame this
+Linux test machine cannot read, failing before the change too), but no Jev
+request was made: the session had no TypeSafe key. To check:
+
+- `scripts/bench_engines.py` (43/43 before): Jev now sees DOUBLE_CLICK,
+  RIGHT_CLICK, TRIPLE_CLICK, CTRL_CLICK, SHIFT_CLICK, HOVER and DRAG on every
+  page that can take them. Watch for a gesture chosen where a CLICK was meant
+  (the descriptions say when each is for), and for UNSURE_BELOW hand-offs from a
+  split operation.
+- The goal questions (`engine.GOAL_QUESTIONS`) on the bench's goals: the
+  keyboard task must come back `keyboard_only`, the save tasks `saves_file`,
+  "complete the typing test" `types_shown_text`; "without clicking the
+  unrelated sticky controls" must not be keys only.
+- `dismiss_<n>` on the cookies and popup fixtures.
+- The live runs the change was for: "find any image of Iron Man from Avengers
+  and download it" (RIGHT_CLICK is now offered without the planner or the
+  advisor saying the word).
+
+## 46. hard-coded judgement still left
+
+Listed in docs/designs/no-hardcoding.md, section 1, with what each decides.
+The engine's gates on the goal's words are gone (30 Sept); these remain:
+
+- `engine.goal_parts` / `PARTS`: the checklist split at commas and "then". The
+  planner already splits goals with a model; the checklist should take its steps.
+- `engine.ANY_VALUE` / `EXAMPLES`: "a valid email" given as `cuse.test@example.com`.
+- `planner.problems()`: its word lists (`FILE_JOB`, `ON_THE_WEB`, `ALREADY_OPEN`,
+  `CHANGES`, `TYPES`, `WANTS_ANSWERS`, `POINTED`, `COPIED`, `COPIES`, `SAVES`, and
+  `advisor.ASKS` for a goal never sorted) decide whether qwen's plan is sent back.
+  They check a model's work rather than decide moves; moving them to the goal
+  sorter needs `scripts/bench_planner.py` (qwen and DeepSeek) to hold at 22/22.
+- `planner.open_first`: `OPEN_STEP`, `SEARCH_STEP`, `CALCULATE` and `SEARCH_URL`
+  carry the planner's own step text out in code (a fast path: Bing search took 60
+  decisions without it). They parse the model's words, not the goal's.
+- `reader.reads_only`: `ASKS`, `DOES`, `THEIRS` decide whether a goal is one page
+  read without a browser.
+- `keys.AFTER_FILL`, `keys.IN_APP`: fixed lists of extra keys by place.
+- `loop.might_differ`: `PLAIN_FACTS`, `WRITTEN_FOR_A_SITE` skip a model call.
 
 ## 45. a page that takes keystrokes with no text box (monkeytype's typing test)
 
