@@ -53,6 +53,17 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 52. the planner bench's driver cases get no plan
+
+8 Oct, `scripts/bench_planner.py --case gpu-driver --case cpu-driver --reps 3`:
+0/6 with the several-tabs change set aside, so not from it (it passed these on
+7 Oct). DeepSeek flash writes `shell: download the file at {driverlink} into the
+Downloads folder`, or three browser steps; the check "the request says to save,
+and no step does" refuses the first, because the step says "download" and not
+"save". Wanted: a download into a folder counts as the save the goal asks for
+(`SAVES`/`MAKES_FILE` in `planner.problems`), and a plain download by a shell step
+is preferred when the goal names a folder. valorant fails the same way.
+
 ## 49. the shell installs Python packages unasked
 
 Live, 7 Oct (`runs/replan_live/run5.log`, "save it in a PDF on my desktop"): the
