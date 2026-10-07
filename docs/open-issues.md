@@ -53,6 +53,14 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 54. the first read of a WinForms dropdown's options takes 11.6 s
+
+8 Oct, desktop-menu: the read after Settings opens spends 10.9 s in
+`Window._read_options` -> `_list_items`, 26 `GetNextSiblingControl` calls at
+0.4 s each; the next read takes 0.2 s. The same on the code before 8 Oct. Wanted:
+the options read lazily (only when SELECT is chosen for that dropdown), or with a
+time limit and a cached tree walker.
+
 ## 53. "open the cheapest one" clicked Add to cart, twice, on the owner's Amazon
 
 **Fixed 8 Oct (engine, `Run.unasked_change`), awaiting the live rerun.** Before a
