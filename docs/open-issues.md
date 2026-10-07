@@ -55,6 +55,16 @@ Evidence is the description only.
 
 ## 53. "open the cheapest one" clicked Add to cart, twice, on the owner's Amazon
 
+**Fixed 8 Oct (engine, `Run.unasked_change`), awaiting the live rerun.** Before a
+click on a button, Jev is asked, once a button a run, whether it makes a change
+the person keeps (cart, list, order, subscription, follow, send, booking, sign-up)
+that the goal does not ask for; yes is refused like any other refused control.
+No word list: Jev reads the button against the goal. Probe: 18/18 (Add to cart,
+Buy Now, Wish List, Star, Subscribe and an unasked Send refused; Go, Next page,
+Close, Save changes, Play, the goal's own Send and Add to cart allowed). Jev
+bench 50/55, none refused; the five reran 5/5 apart from desktop-list (fixed
+separately).
+
 Live, 8 Oct (`runs/tabs_live/run1.log`, "search amazon.in for a usb c hub and a
 hdmi cable, then go back to the hub results and open the cheapest one"): the go
 back worked (the hub's tab, by its words), but Jev then clicked prices that
