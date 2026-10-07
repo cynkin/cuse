@@ -53,6 +53,22 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 53. "open the cheapest one" clicked Add to cart, twice, on the owner's Amazon
+
+Live, 8 Oct (`runs/tabs_live/run1.log`, "search amazon.in for a usb c hub and a
+hdmi cable, then go back to the hub results and open the cheapest one"): the go
+back worked (the hub's tab, by its words), but Jev then clicked prices that
+opened offer tabs, a "Minimum order quantity: 2" item, and "Add to cart" twice
+(19.9 s and 49.1 s), on the owner's signed-in account. Nothing in the goal asks
+to add anything. The gate (`policy.py` purchase words: buy, pay, checkout, place
+order) does not cover a cart, and adding words is the hard-coding the owner
+asked to avoid. Wanted: a click whose effect the goal does not ask for (a cart,
+a list, a subscription, a follow) is judged against the goal before it is made,
+by the decider's own reading of the control and not by a word list, and refused
+or asked when the goal does not ask for it. Part of the same run: a tab a later
+step opened was followed as if the click opened it (fixed 8 Oct, Page/Tab
+`switch_tab` learn the tabs open then).
+
 ## 52. the planner bench's driver cases get no plan
 
 8 Oct, `scripts/bench_planner.py --case gpu-driver --case cpu-driver --reps 3`:
