@@ -370,6 +370,8 @@ hotel; a pass must now quote words that are on the page, and it reads
 
 ## 36. desktop apps: input without taking the person's mouse, and apps where real clicks fail
 
+**8 Oct: built for every input kind, `docs/designs/background-input.md`. Left open only for a live goal run through the engine.**
+
 **Owner's note (24 September):** opening and working other apps is a crucial part
 of cuse, and this needs fixing; deferred for now.
 
