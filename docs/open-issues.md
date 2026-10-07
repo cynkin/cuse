@@ -53,6 +53,16 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 49. the shell installs Python packages unasked
+
+Live, 7 Oct (`runs/replan_live/run5.log`, "save it in a PDF on my desktop"): the
+shell agent ran `python -m pip install fpdf2` and later `pip install pypdf` into the
+owner's own Python 3.14, with no question, because the gate has no kind for
+installing software. It worked, but it changes the PC beyond the request. Wanted:
+a package install is its own kind in `commands.py` (asked, unless the goal says to
+install), or packages go to a venv under `runs/`. It also leaves its helper script
+in the home folder (`C:\Users\Lohith\make_airpods_pdf.py`).
+
 ## 48. the cost of a step: what is still sent twice, and a live check of the numbers
 
 Found 30 Sept, measuring (docs/designs/no-hardcoding.md). `scripts/measure_requests.py`
