@@ -15,7 +15,7 @@ paths about 50-60%, and a repo measured in cuse's own bench about 80%.
 | UI-TARS-desktop | partly | action list, real OS input, hand back to the person; weather and hotel demos | nothing: 2B models measured 23 Sept and rejected (MAI-UI-2B and UI-TARS-2B-SFT, Q6: each failed verifier checks MAI-UI-8B passes; 0.6 s against 0.8 s a call; UI-TARS-2B answers in coordinates, not moves) | 35% |
 | cua | yes | cua-driver installed; checklist demo; its route into the everyday Chrome (chrome://inspect), rebuilt in cuse with the person ticking the box and answering Chrome; Computer.open (files and folders the goal names), typed outcomes, a run budget; visual regions as OCR rows; an opened app's window found by its process or app id (docs/cua-deep-dive.md) | nothing more from cua-driver: measured 23 Sept on the WinForms menu fixture, `invoke_menu` took 64 s and its element click 255 s to open a modal dialog (the same UIA stall cuse avoids with real clicks, only moved to its process), and the Notepad save it was for is now WRITE_FILE; CUA-S1: form-filling only; the 4B needs PyTorch with CUDA on the GPU host (it reads option logits, which Ollama does not expose), the nano runs on CPU but only on forms | 45% |
 | laya | small | switch `CUSE_DECIDER=laya` | nothing further until a GPU torch build | 80% |
-| agent-desktop | ideas only (macOS) | nothing yet | snapshot-stamped refs for desktop controls; outline-first reading of big windows; error codes with recovery hints | 25% |
+| agent-desktop | ideas only (macOS) | snapshot-stamped refs for desktop controls; outline-first reading of big windows (8 Oct) | error codes with recovery hints | 45% |
 | Agent-Reach | yes, for search | a free search (DuckDuckGo) for the stuck-desktop case, details masked | backup lists per capability; a `doctor` check; its page reader | 25% |
 | moli | maybe | nothing yet | invisible headless reader for read-only goals, measured on the bench | 20% |
 
@@ -155,10 +155,12 @@ bounded settle. Chrome over CDP only. **Already adopted** (the engine, 24/24).
 - **Ideas for cuse, none needing its code:**
   - *Refs carry their snapshot* (`@s8f3k2p9:e1`): an action on a ref from an
     old snapshot is refused rather than landing on whatever moved there.
-    cuse's page guard does this in the browser; `native/window.py` does not.
+    cuse's page guard does this in the browser; `native/window.py` does too
+    since 8 Oct (`snap` on each control, the last 3 reads kept).
   - *Skeleton traversal:* read the window's outline first and expand only
     the region of interest; it reports 78-96% fewer tokens on dense apps.
-    cuse reads a whole UIA subtree each step.
+    Built 8 Oct: a region outlined once is not walked again until opened,
+    and its row names its first and last controls.
   - *Structured errors with a recovery hint* per error code, for the model
     to act on instead of a free-text failure.
   - *Headless-by-default:* accessibility patterns first, focus changes
