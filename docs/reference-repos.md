@@ -17,7 +17,7 @@ paths about 50-60%, and a repo measured in cuse's own bench about 80%.
 | laya | small | switch `CUSE_DECIDER=laya` | nothing further until a GPU torch build | 80% |
 | agent-desktop | ideas only (macOS) | snapshot-stamped refs for desktop controls; outline-first reading of big windows (8 Oct) | error codes with recovery hints | 45% |
 | Agent-Reach | yes, for search | a free search (DuckDuckGo) for the stuck-desktop case, details masked | backup lists per capability; a `doctor` check; its page reader | 25% |
-| moli | maybe | nothing yet | invisible headless reader for read-only goals, measured on the bench | 20% |
+| moli | yes | the hidden reader's shape (9 Oct): a page read in a browser no one sees, measured on `scripts/bench_reader.py`; moli itself is used when installed ([reader] browsers) | moli measured against headless Chrome once installed | 30% |
 
 Read on 23 September 2026 from shallow clones of each repo's default branch.
 The question: cuse passes its browser fixtures over CDP (24/24) but struggles in

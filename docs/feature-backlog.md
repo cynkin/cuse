@@ -122,7 +122,7 @@ if a use comes up, **—** not for cuse (the reason is given).
 | A cursor overlay showing what the agent is about to do | agent-desktop cursor overlay | the person watching sees intent before input | L |
 | Offline replay of a step from its saved state | typesafe `replay`, `clicker-bench replay` | partly there (`scripts/replay*.py`); extend to the Jev engine's steps | L |
 | Scenario tests on a simulated computer | typesafe `world.py`, `test_scenarios.py` | architecture limits shown as failing tests before any live run | L |
-| Cost per run for Jev and DeepSeek | browser-use `calculate_cost`, typesafe call counts | numbers for the course; timing lines already count calls | L |
+| Cost per run for Jev and DeepSeek | browser-use `calculate_cost`, typesafe call counts | numbers for the course; timing lines already count calls | L, built 9 Oct (`agent/prices.py`, LiteLLM's table) |
 | Expose cuse over MCP | browser-use, cua-driver, Agent TARS | other agents drive cuse; waits with plugin connectors (deferred) | — |
 | Sandboxes, cloud fleets, VMs, remote operators | cua, UI-TARS-desktop | cuse works on the person's own PC | — |
 
