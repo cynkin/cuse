@@ -65,6 +65,12 @@ or Claude Code running the hook more than once for one call. Next: log each
 `hello()` call and its result to runs/hands/hello.log, reproduce with
 `scripts/hands_ask.py "Remove-Item -Recurse build"`, then pass the panel's HWND.
 
+**Fixed (19 Oct), pending one real Claude Code session.** Hello is now asked through
+`IUserConsentVerifierInterop` owned by the cuse panel's window (`consent.for_window`); the plain
+call only when there is no panel window. Live: one Hello, verified in 9 s. Every
+`hello()` and every hook call is logged to runs/hands/hello.log, so a hook run twice for one
+call would show there.
+
 ## 54. the first read of a WinForms dropdown's options takes 11.6 s
 
 8 Oct, desktop-menu: the read after Settings opens spends 10.9 s in
