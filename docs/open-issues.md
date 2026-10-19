@@ -53,6 +53,18 @@ open over Express. The Express click "changed the screen" (closing the list), ch
 nothing, and every retry was refused as already tried. Page saved `speed=standard`.
 Evidence is the description only.
 
+## 57. Windows Hello asks again and again for one high action (19 Oct)
+
+The owner approved Hello three times for one blocked command (a Python edit Jev
+put at 64%) and it kept coming back; he cancelled it. Not reproduced yet.
+Suspects: `UserConsentVerifier.RequestVerificationAsync` called from a console
+process with no window (desktop apps are meant to use
+`IUserConsentVerifierInterop::RequestVerificationForWindowAsync` with an HWND, the
+panel's), so a verified result may not come back and the dialog is shown again;
+or Claude Code running the hook more than once for one call. Next: log each
+`hello()` call and its result to runs/hands/hello.log, reproduce with
+`scripts/hands_ask.py "Remove-Item -Recurse build"`, then pass the panel's HWND.
+
 ## 54. the first read of a WinForms dropdown's options takes 11.6 s
 
 8 Oct, desktop-menu: the read after Settings opens spends 10.9 s in
