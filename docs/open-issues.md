@@ -71,6 +71,11 @@ call only when there is no panel window. Live: one Hello, verified in 9 s. Every
 `hello()` and every hook call is logged to runs/hands/hello.log, so a hook run twice for one
 call would show there.
 
+**Still open (19 Oct).** In that live check the owner approved Hello twice, while the log
+shows one `hello()` call and one answer (verified, 9 s). So the second prompt is Windows'
+own, inside one RequestVerificationForWindowAsync: perhaps a face or fingerprint try first,
+then the PIN, or the owner window (another process's) losing focus. Left open by the owner.
+
 ## 54. the first read of a WinForms dropdown's options takes 11.6 s
 
 8 Oct, desktop-menu: the read after Settings opens spends 10.9 s in
