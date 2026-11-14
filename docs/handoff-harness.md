@@ -46,31 +46,33 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 - Fable is available to the owner only until 15 Nov 2026. After that this file and the design
   are what the next model works from, so keep both current.
 
-## The desktop app: where it stands (14 Nov, evening)
+## The desktop app: where it stands (15 Nov)
 
-Design: `docs/designs/app.md`. Backend `cuse/app/*.py` and interface `cuse/app/ui/` are built and
-committed. Run it for development with `python -m cuse.app` (a pywebview window) or
-`python -m cuse.app --no-window --dev` and open the printed address. Screenshots of every state:
-`runs/app-shots/` (made with `cuse/app/ui/dev/mock_server.py`).
+Design: `docs/designs/app.md`. Build: `docs/app-build.md`. Backend `cuse/app/*.py`, interface
+`cuse/app/ui/`, Tauri shell `desktop/`, frozen server `packaging/`.
 
-Not done, in order:
+- Built on the owner's PC (Rust and Visual Studio Build Tools 2022 are installed):
+  `desktop/src-tauri/target/release/bundle/nsis/cuse_0.1.0_x64-setup.exe` (36 MB) and
+  `.../msi/cuse_0.1.0_x64_en-US.msi` (47 MB). Rebuild: `desktopuild.ps1`.
+- Checked: the built `cuse.exe` opens its window, starts the server as a child on 127.0.0.1,
+  refuses a request without the token, and leaves no process behind when closed. Its home is
+  `%APPDATA%\cuse`.
+- Checked on the real server with deepseek-flash: a task, an approval answered once, undo, an
+  outright refusal, a note mid-run, stop and resume.
+- Development window: `python -m cuse.app`.
 
-1. Server gaps the interface found: session rows need `folder`, `mode`, `workdir`, `toolsets`,
-   `model`; `/api/state` needs `first_run`; `/api/policy` returns empty lists although
-   `policy.toml` has rules.
-2. Interface rough edges: under 1100 px the inspector covers the end card; New task and the
-   question card's "Don't answer" were not tried against the real server; remove the leftover
-   `window.cuseDebug`; an approval row shows the gate's raw reason (reword in the gate: say what
-   and why in a dozen words).
-3. A real run started from the app, end to end, with an approval answered in the window.
-4. The Tauri shell (`desktop/`): needs Rust (`winget install Rustlang.Rustup`), which the owner
-   has not yet agreed to; Node and Visual Studio are installed. The shell starts the server with
-   `--no-window --parent-pid`, reads its one JSON line, opens the window. Decide who draws the
-   window buttons if the frame is hidden (keep the system frame at first).
-5. The sidecar: freeze the server with PyInstaller (`packaging/cuse-server.spec`); Tauri bundles
-   the NSIS `.exe` and the `.msi`, per-machine. Unsigned: SmartScreen will warn.
-6. `pip install -e .` must be re-run for the `cuse` command to exist.
-7. `tests/test_tab.py`: 50 errors at setup ("the extension never gave itself an instance id")
-   after the engine move; not yet checked against the commit before it.
+Not done:
+
+1. Nobody has run the INSTALLER, or done a first run on a PC with no keys: the first-run sheet
+   (add a key, test it) has only been seen against mock data.
+2. No licence file. The owner must choose one before publishing.
+3. Unsigned: SmartScreen warns on download. Publish the SHA-256 beside the files.
+4. The server should itself copy bundled skills into the home folder on first start (today
+   `packaging/server_entry.py` does it); the bundled default `cuse.toml`/`policy.toml` are unused;
+   numpy is pulled in by a dependency and adds size.
+5. Links that open a new window are not sent to the default browser yet.
+6. The gate asks about `Get-ChildItem | Select-Object` as if it were an overwrite.
+7. `tests/test_tab.py`: 50 errors at setup after the engine move; not yet traced.
+8. No updater. A user on 0.1.0 must download the next version by hand.
 
 Then `docs/improvements.md`, in its order.
