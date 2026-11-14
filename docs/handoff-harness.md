@@ -5,10 +5,10 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 
 ## State
 
-- Branch `harness`, not pushed. New package `cuse/`; the old engine in `agent/` still runs.
-- Works live: files-and-shell goals and browser goals, headless. Bench 48/48 on `deepseek-flash`.
-- Two fix jobs were running when this was written (gate safety; verifier and wasted steps).
-  Check `git status` and `git log`: if they are not committed, their work is in the tree untested.
+- Branch `harness`, pushed. New package `cuse/`; the old engine in `agent/` still runs.
+- Phase 1 and phase 2 of the design are built: loop, gate, browser, native apps, shell, files,
+  web, sub-agents, memory, skills. 570 tests. Bench: 36 tasks, hard set 12/12.
+- Nothing is in flight.
 
 ## Rules that cost a day to learn
 
@@ -22,13 +22,18 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 
 ## Next, in order
 
-1. Commit the two fix jobs once `pytest tests/harness -q` is green.
-2. Harder bench tasks: long multi-page reads, forms with validation, a sign-in wall that must
-   end in `ask_user`, a shopping flow on a practice shop that must stop before paying.
-   The current bench is too easy to compare with the old engine's 54%.
-3. Phase 2 (design section "Phase 2"): `app_*` tools over `agent/native`, `delegate`,
-   memory and skills, the panel as approver.
-4. Move the old engine to `legacy/` only after 2 shows the harness is better.
+1. Re-run the files, web and mixed sets after the fixes, and run the same goals through the old
+   engine (`scripts/demo.py`) for the comparison the redesign was for.
+2. Use the native-app tools in whole runs: add bench tasks that need Notepad, Calculator, a
+   file dialog, and one mixed browser-plus-app goal.
+3. An OS-level sandbox for `shell_run` (the gate cannot see inside scripts).
+4. The panel (`agent/panel`) as the approver and live view; fix `everyday` browser mode.
+5. Visible-browser runs on real sites with the owner watching.
+6. Move the old engine to `legacy/` once 1 shows the harness is better.
+
+- The owner wants initiative: the agent may install a library a task needs without asking.
+  Block harmful targets (saved logins, his folders, money, deletes), not initiative.
+- The bench approver refuses everything a task does not list; never go back to "yes to all".
 
 ## Spending tokens well
 
