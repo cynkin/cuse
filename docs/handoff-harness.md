@@ -11,6 +11,29 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
   web, sub-agents, memory, skills. 570 tests. Bench: 36 tasks, hard set 12/12.
 - Nothing is in flight.
 
+## In flight (15 Nov, afternoon)
+
+Designs for everything left are written: `docs/designs/` `hooks.md`, `mcp.md`,
+`session-search.md`, `terminal.md`, `gaps.md`, `local-models.md`, `distribution.md`,
+`next-features.md` (features 4 to 10). `CLAUDE.md` at the root points at them.
+
+Five Opus builders were started, each owning its own files. Each writes a status file when done;
+none commits. Whoever picks this up: read the status file, check the work (tests, then a live
+run), commit, then start the next job.
+
+| Job | Design | Status file | Files |
+|---|---|---|---|
+| Hooks, follow-ups (`loop.run(follow_up=)`), lone `update_plan`, compaction limit | `hooks.md`, `terminal.md`, `gaps.md` 2, `local-models.md` 1 and 3 | `docs/status/loop-features.md` | `cuse/loop.py`, `config.py`, `hooks.py`, `prompts.py`, `verify.py`, `cuse.toml` |
+| Gaps 9, 1, 6, 7, 3, 4, 5, 8, 10 | `gaps.md` | `docs/status/gaps.md` | `cuse/gate.py`, `tools/browser.py`, `bench/` |
+| Terminal interface | `terminal.md` | `docs/status/terminal.md` | `cuse/tui/`, `cuse/cli.py`, `cuse/summary.py` |
+| Session search; Ollama settings and measurement | `session-search.md`, `local-models.md` | `docs/status/session-search.md`, `local-models.md` | `cuse/search.py`, `cuse/llm.py`, `tools/memory.py`, `app/server.py` |
+| Review of Codex's uncommitted UI changes | `app.md` | `docs/reviews/codex-ui-15-nov.md` | `cuse/app/ui/`, `agent/panel/` |
+
+Then, in order: the MCP client (`mcp.md`, after the loop job, same files), Ubuntu fixes the
+terminal job lists, the compiled release build (`distribution.md`), then `next-features.md` 4 to 10.
+
+Open decision for the owner: ship under MIT or a proprietary licence (`distribution.md`, 6).
+
 ## Rules that cost a day to learn
 
 - **Never start Chrome or Edge with a new profile folder without `agent.web.hidden.seed_profile`.**
