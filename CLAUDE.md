@@ -10,7 +10,12 @@ Branch `harness`. The repository is private.
 2. `docs/designs/harness.md`: the contract of the harness.
 3. The design of whatever you are about to build, in `docs/designs/`:
    `app.md`, `terminal.md`, `hooks.md`, `mcp.md`, `session-search.md`, `gaps.md`,
-   `local-models.md`, `distribution.md`, `next-features.md`.
+   `local-models.md`, `local-harness.md`, `distribution.md`, `next-features.md`,
+   `app-controls.md`, `parity.md`, `mobile.md`.
+
+The idea to hold on to: more freedom for the agent than any other harness, with stronger
+safety. Block harmful targets, not initiative; ask the person only where a wrong guess cannot
+be undone.
 4. `docs/improvements.md`: the ordered list of work. `docs/status/harness.md`: what is built,
    tested and untested.
 
@@ -18,7 +23,7 @@ Branch `harness`. The repository is private.
 
 - **Design first.** Every feature has a design file in `docs/designs/` before code, with a
   "Done when" section. If you change the behaviour, change the design in the same commit.
-- **A stronger model designs and reviews; Opus subagents build.** At most five at once, each
+- **A stronger model designs and reviews; Opus subagents build.** Run them at low effort with a detailed brief. At most five at once, each
   with one whole job, files that do not overlap, and the exact files to read.
 - **Finish means run.** Tests, then a live run or the bench, then update `docs/status/` and the
   handoff, then commit and push. `git add -A -- . ':(exclude)@AutomationLog.txt'`.

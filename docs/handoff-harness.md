@@ -29,6 +29,23 @@ run), commit, then start the next job.
 | Session search; Ollama settings and measurement | `session-search.md`, `local-models.md` | `docs/status/session-search.md`, `local-models.md` | `cuse/search.py`, `cuse/llm.py`, `tools/memory.py`, `app/server.py` |
 | Review of Codex's uncommitted UI changes | `app.md` | `docs/reviews/codex-ui-15-nov.md` | `cuse/app/ui/`, `agent/panel/` |
 
+State when the usage limit cut in (15 Nov): the Codex review is committed (2681d9c). The loop
+job is finished and reported (`docs/status/loop-features.md`, 850 tests pass) but NOT committed.
+The MCP client was started as a sixth job (`docs/status/mcp.md`, same loop files). The gate,
+terminal and search jobs had not reported. Check `git status` and each status file before
+trusting any of it. Still to apply by hand: `scripts/bench_harness.py` must read `[[task.hooks]]`
+(and `[task.mcp.*]`) into the config and know the `hooks` set; `test_task_file_has_the_sets`
+has stale counts; the terminal must call `loop.run(follow_up=)`.
+
+16 Nov: the four interrupted jobs were resumed and a sixth started: real app controls, Harness
+views on real data, and motion (`app-controls.md`, status `docs/status/app-controls.md`).
+New designs, not started: `parity.md` (features and optimisations from Claude Code and dsh;
+its Job 0 audit comes first), `local-harness.md` (profiles, constrained tool calls, planner and
+executor), `mobile.md` (the phone app, built last).
+Order after the jobs in flight: commit them; parity Job 0; parity O1, O8, O4, F1, F7, F8;
+`local-harness.md` 1 to 3; the compiled build; `next-features.md` 4 to 10; the rest of parity;
+`mobile.md`.
+
 Then, in order: the MCP client (`mcp.md`, after the loop job, same files), Ubuntu fixes the
 terminal job lists, the compiled release build (`distribution.md`), then `next-features.md` 4 to 10.
 
