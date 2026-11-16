@@ -23,6 +23,30 @@ If a builder is cut off by a usage limit, resume it with a message; do not start
 > write the status file named, and report: what was built per step with test names, live
 > results, changes needed in files you do not own, departures from the order and why.
 
+## State (16 Nov, morning)
+
+Done and committed: hooks, follow-ups, MCP client, terminal interface, session search, app
+controls and Harness views, parity audit, project instructions and context commands, security
+check (W10), streaming (W1), profiles and constrained calls (W2, not yet measured on a local
+model: needs the Ollama host), the gate and bench gaps.
+In flight: W3 Ubuntu, W4 savings, W8 compiled build.
+Next when their files are free: W5, then W6 with the two loop items below, then W7 (needs the
+Ollama host to measure), W9, W11, W12, W13. W14 needs the owner's domain. W15 last.
+
+Small items to fold into the next job that touches the file:
+- `loop.py`/`prompts.py`: after an `unasked_change` refusal the message must say "ask the
+  person or stop", not "take another way" (a refused app click was redone through the shell).
+- `loop.py`: mask the `text` argument of a `goal_secret` call in the `assistant` and `tool`
+  log events.
+- `doctor.py`: rate "home writable by Authenticated Users" low, not high, when the PC has one
+  real user account.
+- `app`: show `mcp.status()` and hooks read-only in Settings; `/context` and `/compact` in the
+  app; search snippets in the session list; the run header's clock should not count paused time.
+- `tools/agents.py`: add "mcp" to `TOOLSETS`.
+- Native-app bench tasks: three of four passed once, not twice running; re-run the `app` set.
+- Finish check: Jev passed two wrong answers on local-model runs (p 0.83, 0.90); look at what
+  facts it was shown before changing any threshold.
+
 ## Order of work
 
 | # | Order | Needs first | Files it holds |
