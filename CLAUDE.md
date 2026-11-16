@@ -8,7 +8,8 @@ Branch `harness`. The repository is private.
 
 1. `docs/handoff-harness.md`: where things stand and what is next. Keep it current.
 2. `docs/designs/harness.md`: the contract of the harness.
-3. The design of whatever you are about to build, in `docs/designs/`:
+3. `docs/work-orders.md`: every remaining job as a ready brief, in order.
+4. The design of whatever you are about to build, in `docs/designs/`:
    `app.md`, `terminal.md`, `hooks.md`, `mcp.md`, `session-search.md`, `gaps.md`,
    `local-models.md`, `local-harness.md`, `distribution.md`, `next-features.md`,
    `app-controls.md`, `parity.md`, `mobile.md`.
