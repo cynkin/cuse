@@ -102,6 +102,13 @@ non-stream run within noise. **Status file:** `docs/status/streaming.md`.
    and the step after a refused finish; off otherwise. `parallel_calls = false`: if a reply has
    several calls, run the first and tell the model to send the rest one at a time.
 
+5. Three loop faults the local runs showed (`docs/status/local-models.md`, "Code versus model"):
+   (a) stall detection must also count the same failed call with the same arguments repeated
+   three times, for tools that report no signature (shell, files); (b) a reply that is empty
+   but used completion tokens is answered "your tool call could not be read; only these tools
+   exist: ..." and not "you called no tool"; (c) when native Ollama calling returns an empty
+   reply twice running, switch that run to constrained calls.
+
 **Tests:** profile matching and precedence; the body sent in constrained mode; the two-call
 argument path with a fake Ollama; the repair message; the thinking switch per step; hosted
 behaviour byte-for-byte unchanged (compare bodies before and after).
@@ -133,7 +140,10 @@ already installed there. **Status file:** `docs/status/ubuntu.md`.
 1. O8: `read_file` keeps `{path: (mtime, size, hash, step)}` in `ctx.state`; a second read of
    the same range of an unchanged file returns "Unchanged since you read it at step N" unless
    the first result has been stubbed by compaction (then send it again).
-2. F15: `edit_file` accepts `edits: [{old, new}]` applied in order, all or nothing.
+2. `move_file(source, destination)` (rename or move inside the working folder; same gate
+   facts as a write plus a delete of the source); `edit_file`'s description says it edits text
+   contents only. Local models invented `rename_file` for want of it.
+2b. F15: `edit_file` accepts `edits: [{old, new}]` applied in order, all or nothing.
 3. O14: `web_fetch(url, question)`: when `question` is not empty, the helper model answers it
    from the page (page text wrapped as data), the full text is saved to the session folder and
    the result gives the answer plus the file path. Empty question: as today.

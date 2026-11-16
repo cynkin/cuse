@@ -17,7 +17,7 @@ Branch `harness`. The repository is private.
 The idea to hold on to: more freedom for the agent than any other harness, with stronger
 safety. Block harmful targets, not initiative; ask the person only where a wrong guess cannot
 be undone.
-4. `docs/improvements.md`: the ordered list of work. `docs/status/harness.md`: what is built,
+5. `docs/improvements.md`: the ordered list of work. `docs/status/harness.md`: what is built,
    tested and untested.
 
 ## How work is done here
@@ -26,6 +26,9 @@ be undone.
   "Done when" section. If you change the behaviour, change the design in the same commit.
 - **A stronger model designs and reviews; Opus subagents build.** Run them at low effort with a detailed brief. At most five at once, each
   with one whole job, files that do not overlap, and the exact files to read.
+- **Quality and features before speed.** The owner has time but few tokens. Do a job once and
+  properly; resume a builder that was cut off rather than starting a new one; wait for a
+  limit to reset rather than commit something half-checked.
 - **Finish means run.** Tests, then a live run or the bench, then update `docs/status/` and the
   handoff, then commit and push. `git add -A -- . ':(exclude)@AutomationLog.txt'`.
 - **No rule may name a bench task, a site or an app** (`docs/designs/no-hardcoding.md`).
