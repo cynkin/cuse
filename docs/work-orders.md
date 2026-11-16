@@ -274,3 +274,39 @@ Each is fully specified in its design; the order adds only files and checks.
 - After W2, W6 and W7: compare bench numbers on `deepseek-flash` with the last ones. A fall of
   more than one task is a stop.
 - Keep `docs/handoff-harness.md` true after every commit.
+
+## State, 17 Nov
+
+Built and committed since the 16th: W9 (skill proposals), W11 (scheduled runs),
+`conversation.md` (turns, context panel, effort), `live-view.md` A (live shell) and B (browser
+pointer). Agents now work in four tiers (`CLAUDE.md`).
+
+Open from those jobs:
+- No new app screen has been looked at in the app (turn dividers, meter, Context tab, effort
+  pickers, Proposed list, schedule icon, terminal block, Terminal tab, Stop command).
+- W9's pair run proved nothing: the trap was too easy. Make it harder and run the pair again.
+- The installed app cannot schedule (no command-line launcher).
+- Pointer: the app's Reduce motion is not passed on; native-layer captures do not hide it.
+- The Details tab still has the old context block beside the new Context tab.
+
+Local model, measured 16 Nov night (`qwen3:14b`, files set, profiles + constrained + lazy): **0/8**,
+every run out of budget; before these changes it was 3/8. Seen in
+`runs/sessions/20261116-231343-450745-2238`: (1) `use_tools {"set": "shell"}` was refused and the
+model never opened `files`, so it had no file tool at all; (2) it then sent the same `note`
+call fifteen times and stall detection did not stop it. Both are harness faults to fix before
+anything else local: check which sets the Ollama profile offers and what the first message
+lists; make an identical repeated call count as a stall whatever the tool; consider opening
+the sets the goal plainly needs before the first call. Needs `wdesktop` on to re-measure.
+
+## Orders from `docs/designs/platform.md` (in this order, one at a time)
+
+- **W16 Policy layers, locks, schema, provenance, the trust store** (sections 0 and 2). The
+  lead writes the merge function and the `Decision` change in `gate.py` / `approve.py` and the
+  property test; an Opus lead does the schema module, the commands and the UI.
+- **W17 Typed hooks** (section 3). After W16. The lead reads the diff of `hooks.py`.
+- **Sandbox steps 4 and 5**, then the host-list proxy (section 1).
+- **W18 Run profiles** (section 7); the bench moves to the `benchmark` profile.
+- **W19 Agent definitions** (section 4), replacing W13's agent-types part.
+- **W20 MCP finished** (section 8). The lead reads the pinning code.
+- **W21 Tasks, board, teams** (section 5). After W19.
+- **W22 Plugins** (section 6). Last: it packages everything above.
