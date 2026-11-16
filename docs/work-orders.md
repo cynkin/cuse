@@ -23,15 +23,25 @@ If a builder is cut off by a usage limit, resume it with a message; do not start
 > write the status file named, and report: what was built per step with test names, live
 > results, changes needed in files you do not own, departures from the order and why.
 
-## State (16 Nov, morning)
+## State (16 Nov, evening)
+
+Full harness suite: 1182 passed, 6 skipped (run by the lead after the sandbox attack pass).
 
 Done and committed: hooks, follow-ups, MCP client, terminal interface, session search, app
-controls and Harness views, parity audit, project instructions and context commands, security
-check (W10), streaming (W1), profiles and constrained calls (W2, not yet measured on a local
-model: needs the Ollama host), the gate and bench gaps.
-In flight: W3 Ubuntu, W4 savings, W8 compiled build.
-Next when their files are free: W5, then W6 with the two loop items below, then W7 (needs the
-Ollama host to measure), W9, W11, W12, W13. W14 needs the owner's domain. W15 last.
+controls and Harness views, app catch-up, parity audit and the cheap parity items, security
+check (W10), streaming (W1), profiles and constrained calls (W2), Ubuntu (W3), savings (W4),
+sessions and modes (W5), lazy tool loading (W6, off for hosted models), the trimmed compiled
+release build (W8; installers built by the owner: NSIS 31.4 MB, MSI 47.0 MB), and the shell
+sandbox on Windows: runner, gate rule, packages, 32 attacks with no escape (W12 steps 1, 2, 3, 6).
+The sandbox is OFF by default (`[sandbox] shell`); see `docs/status/sandbox.md` for why.
+
+In flight: W9 skills the agent writes, W11 scheduled runs.
+
+Waiting for the owner: W7 and the local-model measurements need the Ollama host (`wdesktop`);
+W14 needs his domain and signing key; the licence decision; running the installer once.
+
+Next: sandbox step 4 (Linux, bubblewrap) and step 5 (first-run check, then decide the default);
+W13; the rest of `parity.md`; W15 (phone) last.
 
 Small items to fold into the next job that touches the file:
 - `loop.py`/`prompts.py`: after an `unasked_change` refusal the message must say "ask the
