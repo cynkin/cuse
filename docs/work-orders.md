@@ -245,8 +245,10 @@ Each is fully specified in its design; the order adds only files and checks.
   in a temp home as the test.
 - **W11 Scheduled runs:** `next-features.md` 5. Test with a schedule one minute ahead; remove
   the scheduled task afterwards, by its own name.
-- **W12 Shell sandbox:** `next-features.md` 9. Build Windows first. Fail closed. A second
-  builder reviews it before it is switched on by default.
+- **W12 Shell sandbox:** `docs/designs/sandbox.md` (it replaces `next-features.md` 9), in its
+  own order of building, one step per builder run: the spike first, and stop for the lead if
+  S5 or S7 fails. The lead reads all of `cuse/sandbox/` and the gate change. A second builder
+  runs the attack list before it is on by default.
 - **W13 Custom commands, agent types, worktrees:** `parity.md` F2, F3, F16. A sub-agent can
   never have more tools or a looser mode than its parent; test that.
 - **W14 Updater:** `next-features.md` 10. Needs the owner's domain and his signing key made on
