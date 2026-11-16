@@ -24,8 +24,20 @@ be undone.
 
 - **Design first.** Every feature has a design file in `docs/designs/` before code, with a
   "Done when" section. If you change the behaviour, change the design in the same commit.
-- **A stronger model designs and reviews; Opus subagents build.** Run them at low effort with a detailed brief. At most five at once, each
-  with one whole job, files that do not overlap, and the exact files to read.
+- **Four tiers (from 16 Nov).** Each tier does only what the tier below cannot.
+  1. **Fable (lead):** designs, and builds or reviews the crucial parts itself: anything in
+     `gate.py`, `approve.py`, `hooks.py`, `mcp.py`, `sandbox/`, `app/remote.py`, and any design
+     a weaker model would get wrong. Reads every diff that touches those before a commit.
+  2. **Opus (second planner):** takes one design, reads the code it touches, splits it into
+     jobs with files that do not overlap, writes a brief per job, hands them to Sonnet,
+     then reviews, runs the tests and reports. Effort medium; high only for a hard split.
+     Opus writes code itself only where a job is too tangled to brief.
+  3. **Sonnet (coder):** one job from one brief. Effort low for a mechanical job, medium when
+     the job needs judgement. Never high.
+  4. **Haiku:** searching, listing, simple replacements, running a command and reporting its
+     output. Effort low. Never design or review.
+  If a lead cannot start agents itself, it returns its briefs and the session lead starts them.
+  At most five agents at once. Resume a cut-off agent; do not start a new one.
 - **Quality and features before speed.** The owner has time but few tokens. Do a job once and
   properly; resume a builder that was cut off rather than starting a new one; wait for a
   limit to reset rather than commit something half-checked.
