@@ -187,3 +187,12 @@ Seeing the screen and interactive speed are the top priorities.
   about 7 minutes), the relevant bench set, the status file, this handoff, commit, push.
 - Not yet looked at in the app by anyone: every screen built since 16 Nov. Opening the app and
   using it for a day would find more than another feature would.
+
+### Added 17 Nov, 13:00: three more designs (`docs/designs/core-next.md`)
+- **A `run_plan`**: a plan as a small JSON program the harness runs, rows read from a file, every
+  call through the gate. Replaces replay; the real answer to model time. After verification and W24.
+- **B provenance of text**: where each value in an outgoing action came from; private text
+  leaving, a destination a page supplied, a page's text in a secret field. **Before W26 is
+  switched on.** The gate change is safety-critical: property tests, and ask more, never less.
+- **C sharing the PC**: C1 pause when the person uses the mouse or keyboard (build with the
+  screen second pass); C2 the agent's own Windows desktop, a spike first.
