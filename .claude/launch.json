@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ui-mock",
+      "runtimeExecutable": ".venv\\Scripts\\python.exe",
+      "runtimeArgs": ["cuse/app/ui/dev/mock_server.py", "--port", "8770"],
+      "port": 8770
+    }
+  ]
+}

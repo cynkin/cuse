@@ -230,3 +230,10 @@ provenance switched on (watch the ask counts) -> presence -> sign-in tool -> the
 - Tests 1497 pass. Bench: hard all run pass (form-retry done), mixed 8/8.
 - Not done: compaction at closed_record(), resume from resume_point(), per-milestone checks.
 
+
+## 17 Nov (Opus): run_plan wired; UI pass
+
+- `run_plan` is a core tool (cuse/tools/core.py -> Steps.plan in cuse/steps.py -> plan.run). Every call goes through Run.prepare/call_tool (gate, person, hooks, journal) and is logged as a substep; core tools other than wait are not offered inside a plan. check=true previews.
+- speed-register-40: pass, 18 steps, 150 s (do_steps alone was 128 s); model time 42 s, tool 63 s. The driver called run_plan 6 times (plans stopped and were resent). Next: find why plans stop (expect text, surprises) so one plan covers the 40 rows.
+- UI pass (Opus subagent): approval digit keys guarded (no repeat, not in fields, 0.8 s after the card shows), buttons lock after one answer; under 760 px the runs panel floats. Checked on the mock server only.
+
