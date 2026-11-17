@@ -116,3 +116,74 @@ Not done:
 8. No updater. A user on 0.1.0 must download the next version by hand.
 
 Then `docs/improvements.md`, in its order.
+
+## Handoff, 17 Nov 2026, 12:30 (the designing model's quota ends 13:29; Opus continues)
+
+Read `CLAUDE.md`, then this section, then `docs/work-orders.md`. Designs for everything below
+exist; do not redesign, build. The owner's standing wishes: tokens before time (one builder at a
+time where files overlap, resume a cut-off builder, never restart); design file before code; no
+rule, prompt or code may name a bench task, site or app; his `custom` bench set is held out:
+run it for scores only, never read its tasks or traces without his word.
+
+The core goal, in his words: given a laptop, the agent can do anything a person can do, faster.
+Seeing the screen and interactive speed are the top priorities.
+
+### Done and pushed today
+- Policy layers and locks in the gate (`cuse/policy.py`), provenance on every decision.
+- Trust store (`cuse/trust.py`); project hooks and MCP wait in `cfg.untrusted`.
+- Vault and sign-in checks (`cuse/vault.py`). Journal of unrepeatable actions (`cuse/journal.py`).
+- Seeing the screen (`agent/native/sight.py`, `cuse/tools/screen.py`), gate kinds `by_sight` and
+  `synthetic_input`. Vision role is `deepseek:deepseek-flash` only, by his choice; the local MAI-UI
+  model is downloaded on the laptop `legion` (reach it by an SSH tunnel to port 11434; do not open
+  its firewall) and is used only when he says.
+- Interactive speed (`cuse/steps.py` do_steps and replay, `cuse/stats.py`, event waits).
+- Live shell, browser pointer, conversations/context/effort, scheduled runs, skill proposals.
+- A gate hole closed: a secret posted by a fetcher that is not the first word of a shell line.
+
+### Numbers that matter (all on DeepSeek flash)
+- His held-out `custom` set: **5 of 10**. All five failures ended "done" in 5 to 10 steps with a
+  wrong file or answer: the agent stops early and the checker agrees. Verification is the
+  weakest part of the harness. The designer's own sets (files, mixed) pass 8 of 8, so they
+  flatter it.
+- Screen: text tasks 7 of 8; the vision task 2 of 2 (one run wandered 21 steps).
+- Speed: web median per browser action 5.99 s before, 7.06 s after (noise; reading tasks did not
+  batch). Time is 57% model, 35% tool, 3% waiting. 40 records: 128 s with do_steps; replay 146 s
+  and failed (the model retyped a row twice). Neither target of `bridge.md` 3 is met.
+- Local `qwen3:14b`: 0 of 8, from two harness faults (see `work-orders.md`, "State, 17 Nov").
+
+### What to build next, in this order
+1. **Verification (new, the largest gap).** `bridge.md` 2, last bullet: the final check by a
+   `reviewer` agent with read-only tools and none of the transcript, given the request and the
+   artefacts, who must reach the answer itself. Build this first and re-run `custom` for the
+   score only. Do not tune anything to that set.
+2. **W24 long work** (`bridge.md` 2): milestones with checks, budget per milestone, compaction at
+   milestone edges, the recovery ladder, identical-call stall, drift check, resume. Wire
+   `cuse/journal.py` into `Run.permit` / `Run.call_tool`: `journal.needs(kinds, effect)` decides;
+   `begin` before the call (fsynced), `done(confirmed=...)` after, `failed` when it did not
+   happen; `guard` before: "done" and "maybe" refuse with the journal's own sentence; `unsettled()`
+   is told to the person on resume; `clear` only on the person's yes. `do_steps` and `replay`
+   must pass through the same wiring.
+3. **Speed, second pass** (`docs/status/speed.md`): `browser_fill_form` makes about 8 round
+   trips per field: do the whole form in one page call; `replay` rows from a file or a tool
+   result, never retyped by the model; show the time split in the Traces view.
+4. **Screen, second pass** (`bridge.md` 1 and 5): confidence on targets, `app_survey`, file-dialog
+   and new-window routines, a constrained reply for the mark choice (see `agent/vision.py`
+   `MARK_SCHEMA`), the visual claim check (`agent/vision.py` `is_true`), the native pointer, the
+   canvas page in a visible browser. The 0-1000 grid in `_ground` is applied only for pictures
+   over 1000 pixels: make it a property of the model profile before the local model is used.
+5. **W26** (`bridge.md` 4): the `sign_in` browser tool over `vault.secret_for` (the page address,
+   frame address and field type must come from the browser, never from the model; set
+   `security_auto`, `visible`, `scheduled`, `remote` in the run's state), Settings page, header
+   badge, codes from a mail tab. The administrator helper last, and **not run until the owner
+   has read its code**: it never clicks or avoids the Windows prompt.
+6. **W16 remainder, W17 to W22** (`platform.md`, each section's "Left for the Opus lead").
+7. Local model faults, when the owner says the local host is on.
+
+### Rules for whoever continues
+- Any diff in `gate.py`, `approve.py`, `policy.py`, `trust.py`, `vault.py`, `journal.py`,
+  `hooks.py`, `mcp.py`, `sandbox/` is read line by line before a commit, and gets a test that
+  fails without it. When unsure, make the gate ask more, never less.
+- After every job: the full suite once (`.venv\Scripts\python.exe -m pytest tests/harness -q`,
+  about 7 minutes), the relevant bench set, the status file, this handoff, commit, push.
+- Not yet looked at in the app by anyone: every screen built since 16 Nov. Opening the app and
+  using it for a day would find more than another feature would.
