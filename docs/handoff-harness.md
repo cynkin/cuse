@@ -196,3 +196,23 @@ Seeing the screen and interactive speed are the top priorities.
   switched on.** The gate change is safety-critical: property tests, and ask more, never less.
 - **C sharing the PC**: C1 pause when the person uses the mouse or keyboard (build with the
   screen second pass); C2 the agent's own Windows desktop, a spike first.
+
+### Added 17 Nov, afternoon: cores the designer built before leaving (none wired, all lightly checked)
+
+Each file's header says what is left. The owner asked for building over testing in this last
+stretch, so treat every one of these as unreviewed code: read it, test it, then wire it.
+
+| File | What it is | To switch on |
+|---|---|---|
+| `cuse/journal.py` | actions that must not repeat | call from `Run.permit` / `call_tool`, `do_steps`, plans (7 tests exist) |
+| `cuse/milestones.py` | long work: checks, budget shares, ladder, resume | create from the plan; `step`, `try_close`, `stuck`; compact at close |
+| `cuse/plan.py` | `run_plan`: a JSON program run by the harness | core tool with the same `call` closure as `do_steps`; journal; approver rule for rows |
+| `cuse/provenance.py` + gate kind `from_content` | where outgoing text came from | the loop must keep `ctx.state["provenance"]` and label each result's source |
+| `agent/presence.py` + `_turn` in `cuse/tools/screen.py` | pause for the person, one key hands back | load `[desktop] handover = "on"`, `handover_key` in `config.py`; the pill; Settings; also the browser and app tools' real input |
+| `cuse/vault.py` | sign-in checks and the vault | the `sign_in` browser tool, Settings, badge (tests exist) |
+| `cuse/elevated.py` | administrator helper | `ENABLED = False`. **Never run. The owner reads it first.** |
+| `cuse/tools/screen.py` | confidence on a mark, `[screen] grid` | set `grid = 1000` when MAI-UI returns to the vision chain |
+| `agent/native/desktop_spike.py` | the agent's own desktop | see `docs/status/agent-desktop.md`: seeing and typing work, clicking did not on tkinter |
+
+Order suggested: verification (in flight) -> journal + milestones together -> `run_plan` ->
+provenance switched on (watch the ask counts) -> presence -> sign-in tool -> the rest.
