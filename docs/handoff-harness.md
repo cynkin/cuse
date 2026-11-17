@@ -222,3 +222,11 @@ stretch, so treat every one of these as unreviewed code: read it, test it, then 
 
 Order suggested: verification (in flight) -> journal + milestones together -> `run_plan` ->
 provenance switched on (watch the ask counts) -> presence -> sign-in tool -> the rest.
+
+## 17 Nov (Opus): journal and milestones wired (W24)
+
+- `Run.journalled`: a non-core, non-read call whose gate kind is outside this PC (journal.needs) is written to journal.jsonl before it runs; done/cleared after. A repeat with the same arguments is refused; on resume the driver is told of unsettled entries.
+- Plan steps are milestones (progress.json): budget share per step, ladder line added to stall reminders; a step marked done in the plan closes its milestone (no per-step check; the finish review is the check). milestones.step now extends the budget after a rung, so it does not fire every step.
+- Tests 1497 pass. Bench: hard all run pass (form-retry done), mixed 8/8.
+- Not done: compaction at closed_record(), resume from resume_point(), per-milestone checks.
+
