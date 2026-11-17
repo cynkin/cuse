@@ -145,6 +145,11 @@ Seeing the screen and interactive speed are the top priorities.
   wrong file or answer: the agent stops early and the checker agrees. Verification is the
   weakest part of the harness. The designer's own sets (files, mixed) pass 8 of 8, so they
   flatter it.
+- After verification was built (17 Nov, not committed; `docs/status/verification.md`): `custom`
+  **6 of 10** (the four failures still ended `done`); files 8/8, median 33 s (18 s on 14 Nov);
+  mixed 8/8, 66 s (30 s); hard 11/12, 91 s (30 s), with `hard-form-retry` turned from a pass into
+  `doubted` (the reviewer cannot see what a submitted form held). The review itself costs 6 to
+  57 s a run; the acceptance call about 2 s.
 - Screen: text tasks 7 of 8; the vision task 2 of 2 (one run wandered 21 steps).
 - Speed: web median per browser action 5.99 s before, 7.06 s after (noise; reading tasks did not
   batch). Time is 57% model, 35% tool, 3% waiting. 40 records: 128 s with do_steps; replay 146 s
@@ -152,10 +157,11 @@ Seeing the screen and interactive speed are the top priorities.
 - Local `qwen3:14b`: 0 of 8, from two harness faults (see `work-orders.md`, "State, 17 Nov").
 
 ### What to build next, in this order
-1. **Verification (new, the largest gap).** `bridge.md` 2, last bullet: the final check by a
-   `reviewer` agent with read-only tools and none of the transcript, given the request and the
-   artefacts, who must reach the answer itself. Build this first and re-run `custom` for the
-   score only. Do not tune anything to that set.
+1. **Verification: built, waiting for the designer's review** (`docs/designs/verification.md`,
+   "As built"; `docs/status/verification.md`, "Findings"). Decide: what the reviewer does with
+   "cannot tell" on what only an action's moment showed (a submitted form), and whether its time
+   (a third model on every run that writes) is acceptable or it should run without thinking or
+   on another model. Then commit. Turning the shell sandbox on gives it `run_check`.
 2. **W24 long work** (`bridge.md` 2): milestones with checks, budget per milestone, compaction at
    milestone edges, the recovery ladder, identical-call stall, drift check, resume. Wire
    `cuse/journal.py` into `Run.permit` / `Run.call_tool`: `journal.needs(kinds, effect)` decides;
