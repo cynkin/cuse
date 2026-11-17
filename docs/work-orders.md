@@ -310,3 +310,12 @@ the sets the goal plainly needs before the first call. Needs `wdesktop` on to re
 - **W20 MCP finished** (section 8). The lead reads the pinning code.
 - **W21 Tasks, board, teams** (section 5). After W19.
 - **W22 Plugins** (section 6). Last: it packages everything above.
+
+## Orders from `docs/designs/bridge.md` (17 Nov; these come before W16's remainder)
+
+- **W23 Seeing the screen** (section 1). An Opus lead.
+- **W24 Long work** (section 2). The lead writes the journal of things that cannot be repeated.
+- **W25 Interactive speed** (section 3). After W24.
+- **W26 Sign-ins, codes, administrator helper** (section 4). The lead writes the vault and
+  `sign_in`'s checks and reviews the helper before it is ever run.
+Done by the lead on 17 Nov: the policy-layer core and the trust store (`platform.md`, "As built").

@@ -13,7 +13,7 @@ Branch `harness`. The repository is private.
    `app.md`, `terminal.md`, `hooks.md`, `mcp.md`, `session-search.md`, `gaps.md`,
    `local-models.md`, `local-harness.md`, `distribution.md`, `next-features.md`,
    `app-controls.md`, `parity.md`, `mobile.md`, `sandbox.md`, `conversation.md`,
-   `live-view.md`, `platform.md`.
+   `live-view.md`, `platform.md`, `bridge.md`.
 
 The idea to hold on to: more freedom for the agent than any other harness, with stronger
 safety. Block harmful targets, not initiative; ask the person only where a wrong guess cannot
@@ -69,7 +69,10 @@ be undone.
   the owner out. One browser at a time. Check the counter around browser runs:
   `([ADSI]"WinNT://$env:COMPUTERNAME/$env:USERNAME,user").BadPasswordAttempts.Value`
 - Never stop a program by name; only processes a script started, by id.
-- The harness never elevates. Admin windows and UAC prompts go to the owner.
+- The harness never elevates on its own and never clicks or avoids a Windows administrator prompt.
+  From 17 Nov the owner may tick "Allow administrator commands in this session": cuse then starts
+  its own helper, the owner clicks the one Windows prompt, and commands still pass the gate
+  (`docs/designs/bridge.md`, section 4). Without the tick, admin windows go to the owner.
 - The agent stays in its working folder and never touches saved logins, credential stores or
   the owner's personal folders. `--yes` is for sandboxes only.
 - The bench approver refuses whatever a task does not list. Never loosen it to pass a task.
