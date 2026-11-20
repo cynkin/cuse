@@ -4,8 +4,24 @@
     {
       "name": "ui-mock",
       "runtimeExecutable": ".venv\\Scripts\\python.exe",
-      "runtimeArgs": ["cuse/app/ui/dev/mock_server.py", "--port", "8770"],
+      "runtimeArgs": [
+        "cuse/app/ui/dev/mock_server.py",
+        "--port",
+        "8770"
+      ],
       "port": 8770
+    },
+    {
+      "name": "app-real",
+      "runtimeExecutable": ".venv\\Scripts\\python.exe",
+      "runtimeArgs": [
+        "-m",
+        "cuse.app",
+        "--no-window",
+        "--port",
+        "8782"
+      ],
+      "port": 8782
     }
   ]
 }
