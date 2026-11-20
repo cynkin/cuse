@@ -237,3 +237,34 @@ provenance switched on (watch the ask counts) -> presence -> sign-in tool -> the
 - speed-register-40: pass, 18 steps, 150 s (do_steps alone was 128 s); model time 42 s, tool 63 s. The driver called run_plan 6 times (plans stopped and were resent). Next: find why plans stop (expect text, surprises) so one plan covers the 40 rows.
 - UI pass (Opus subagent): approval digit keys guarded (no repeat, not in fields, 0.8 s after the card shows), buttons lock after one answer; under 760 px the runs panel floats. Checked on the mock server only.
 
+
+## 20 Nov (Opus): provenance and the pause switched on; what of the designer's work is in
+
+- Provenance: `Run.label` gives every ok result to `ctx.state["provenance"]` (outside: web, browser,
+  MCP, app, screen; private: reads outside the working folder, memory; own: the rest), substeps
+  too. The gate's `from_content` was already built. Bench: no `from_content` ask on speed, files,
+  mixed or hard.
+- The pause: `agent.primitives.TURN` / `check_turn()`, called at the start of every borrowed real
+  input in `agent/native/window.py`; armed by `Run` when `[desktop] handover = "on"`, cleared at
+  `end`. Browser input goes over CDP, not the OS, so it needs none. Pill and Settings: not done
+  (the UI is another session's for now).
+- run_plan: a preview (check=true) is never refused for max_rows. The 40-record task still does
+  row 1 by hand and copies the rest to a new file before one plan runs all 39 rows; 150-180 s.
+- Acceptance: a path with * ? [ is a pattern, met by any match (files-photo-dates had failed on a
+  literal "photos/*.json").
+- Bench 20 Nov: speed 1/1 (180 s), files 7/8 before the pattern fix, mixed 8/8, hard 12/12
+  (local driver skipped). Tests 1502 passed.
+
+| From the designer | State |
+|---|---|
+| verification (acceptance, reviewer, doubted) | in |
+| journal | in (single calls, do_steps, run_plan) |
+| milestones | partly: budget shares and ladder in; per-milestone checks, compaction at close, resume_point not |
+| run_plan | in; replay does not yet offer a plan |
+| provenance | in |
+| presence (C1) | screen and app input in; pill and Settings not |
+| vault + sign_in (W26) | vault built, tool not |
+| administrator helper | off by the owner's rule, unreviewed |
+| own desktop (C2) | spike only; clicking fails |
+| screen second pass, speed second pass, W16-W22 | not started |
+| local model faults | waiting for the local host |
