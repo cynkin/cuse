@@ -53,7 +53,6 @@ be undone.
 - `agent/`: the device layer (browser over CDP, UI Automation, input).
 - `desktop/`, `packaging/`: the Tauri shell and the frozen server.
 - `bench/`, `scripts/bench_harness.py`: the bench. `tests/`: `pytest`.
-- `legacy/`: the retired engine. Nothing imports it.
 
 ## Commands
 
