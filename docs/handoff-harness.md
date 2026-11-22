@@ -287,4 +287,4 @@ pass: clicking done, keys by sight on the own desktop not. Sight bench on the pe
 Everyday Chrome falls CDP → extension → UIA/sight. Next: the owner ticks chrome://inspect and runs
 `python -m cuse --browser everyday "open example.com and read its heading"`; a grounding fixture
 (a spot with no edge region); posted keys on the own desktop. Designs: `vision-click.md`,
-`everyday-chrome.md`.
+`everyday-chrome.md`. Live goal by the driver clicked both targets (2 clicks, 0 misses) once cuse.toml had the screen toolset.
