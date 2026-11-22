@@ -5,6 +5,13 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 
 ## State
 
+- **Head-to-head bench (22 Nov).** `scripts/bench_h2h.py` (design `docs/designs/h2h-bench.md`): ten tasks standing
+  for OSWorld, WindowsAgentArena, WebVoyager/WebArena, Terminal-Bench and tau-bench, run on cuse and, by hand, on
+  other harnesses (`docs/h2h-run-deepseek.md`). First cuse run (Flash): 8/10, cache 94% (driver 96%, reviewer 77%,
+  under the 85% target), median 39 s, $0.077 for all ten, 6 gate questions. Fails: app-editor-save (wrote the file
+  with write_file instead of the app), app-calculator (answered with no app tool). Rerun app/screen after
+  vision-chrome merges. Fixed on the way: `sync_milestones` crashed with NameError (local import).
+
 - Branch `harness`, pushed. New package `cuse/`. The old engine moved to `legacy/agent_engine/`
   (14 Nov, `legacy/README.md`); `agent/` is the device layer the harness imports.
 - Phase 1 and phase 2 of the design are built: loop, gate, browser, native apps, shell, files,
