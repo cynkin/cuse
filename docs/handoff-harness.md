@@ -311,4 +311,3 @@ Delegated children are real sessions now (`docs/designs/child-sessions.md`). For
 stream has `{"type": "child", "session", "n", "goal", "kind"}` the moment a child starts. Nest a
 child under its parent in the sidebar and link both ways. Old `sub/` children of older sessions
 are not migrated.
->>>>>>> origin/harness
