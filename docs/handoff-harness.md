@@ -288,3 +288,11 @@ Everyday Chrome falls CDP → extension → UIA/sight. Next: the owner ticks chr
 `python -m cuse --browser everyday "open example.com and read its heading"`; a grounding fixture
 (a spot with no edge region); posted keys on the own desktop. Designs: `vision-click.md`,
 `everyday-chrome.md`. Live goal by the driver clicked both targets (2 clicks, 0 misses) once cuse.toml had the screen toolset.
+
+## 23 Nov (Opus, side session): everyday Chrome live; sight goals
+
+CDP into the owner's running Chrome works (prompt-watcher fix). Sight: tool bench 30/30 person,
+29/30 + 12/12 own (works while locked); driver goals 4/5 runnable. Is vision clicking complete?
+On the person's desktop, yes for clicks (no misses through screen_click); not for whole goals on
+the own desktop (app_open of a script there does nothing) or for keys by sight there. Next: those
+two, then a larger goal set while the PC stays unlocked.
