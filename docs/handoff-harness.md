@@ -5,6 +5,13 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 
 ## State
 
+- **Head-to-head bench (22 Nov).** `scripts/bench_h2h.py` (design `docs/designs/h2h-bench.md`): ten tasks standing
+  for OSWorld, WindowsAgentArena, WebVoyager/WebArena, Terminal-Bench and tau-bench, run on cuse and, by hand, on
+  other harnesses (`docs/h2h-run-deepseek.md`). First cuse run (Flash), computer use rerun after vision-chrome merged: see bench/results/h2h.md (reviewer cache
+  under the 85% target). Open fail: app-editor-save (still writes the file
+  with a file tool instead of the app). Rerun app/screen after
+  vision-chrome merges. Fixed on the way: `sync_milestones` crashed with NameError (local import).
+
 - Branch `harness`, pushed. New package `cuse/`. The old engine moved to `legacy/agent_engine/`
   (14 Nov, `legacy/README.md`); `agent/` is the device layer the harness imports.
 - Phase 1 and phase 2 of the design are built: loop, gate, browser, native apps, shell, files,
@@ -296,3 +303,12 @@ CDP into the owner's running Chrome works (prompt-watcher fix). Sight: tool benc
 On the person's desktop, yes for clicks (no misses through screen_click); not for whole goals on
 the own desktop (app_open of a script there does nothing) or for keys by sight there. Next: those
 two, then a larger goal set while the PC stays unlocked.
+/^>>>>>>> origin/harness$/d
+## 23 Nov (Opus, side session): child sessions
+
+Delegated children are real sessions now (`docs/designs/child-sessions.md`). For the UI:
+`GET /api/sessions` rows have `parent` (id or null) and `children` (ids). The parent's event
+stream has `{"type": "child", "session", "n", "goal", "kind"}` the moment a child starts. Nest a
+child under its parent in the sidebar and link both ways. Old `sub/` children of older sessions
+are not migrated.
+>>>>>>> origin/harness
