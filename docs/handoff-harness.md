@@ -266,7 +266,7 @@ provenance switched on (watch the ask counts) -> presence -> sign-in tool -> the
 | vault + sign_in (W26) | vault built, tool not |
 | administrator helper | off by the owner's rule, unreviewed |
 | own desktop (C2) | spike only; clicking fails |
-| screen second pass, speed second pass, W16-W22 | not started |
+| screen second pass, speed second pass | not started (W16-W22 done 20-21 Nov, platform.md) |
 | local model faults | waiting for the local host |
 
 ## 22 Nov (Opus, side session): backend for processes, cost limit, presets, plugins
