@@ -286,3 +286,12 @@ See the 22 Nov section of `docs/status/harness.md`. New routes for the UI sessio
 carry `limit_by` and `cost`. Next: a live run of each (a background server stopped from the app;
 a cost-capped run; a creator run that writes a skill; `cuse plugin defaults` then `/page-md`).
 loop.py was touched in two places only: budget() and the preset brief in the first message.
+
+## 22 Nov (Opus, side session): vision clicking and everyday Chrome
+
+The C2 row is now: own desktop clicks by sight (29/30 on the sight bench, 0 wrong); screen second
+pass: clicking done, keys by sight on the own desktop not. Sight bench on the person's desktop 30/30.
+Everyday Chrome falls CDP → extension → UIA/sight. Next: the owner ticks chrome://inspect and runs
+`python -m cuse --browser everyday "open example.com and read its heading"`; a grounding fixture
+(a spot with no edge region); posted keys on the own desktop. Designs: `vision-click.md`,
+`everyday-chrome.md`.
