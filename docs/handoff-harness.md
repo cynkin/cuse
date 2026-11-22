@@ -268,3 +268,14 @@ provenance switched on (watch the ask counts) -> presence -> sign-in tool -> the
 | own desktop (C2) | spike only; clicking fails |
 | screen second pass, speed second pass, W16-W22 | not started |
 | local model faults | waiting for the local host |
+
+## 22 Nov (Opus, side session): backend for processes, cost limit, presets, plugins
+
+See the 22 Nov section of `docs/status/harness.md`. New routes for the UI session:
+`GET /api/processes` (rows: pid, command, kind, started, state running|ended|stopped, session),
+`POST /api/processes/<pid>/stop` ({stopped, message}; 404 for a pid cuse did not start),
+`POST /api/presets` (name, description, brief, mode, toolsets, effort, limits, memory, overwrite),
+`POST /api/plugins` ({name, description} or {defaults: true}); `GET/PUT /api/settings` limits now
+carry `limit_by` and `cost`. Next: a live run of each (a background server stopped from the app;
+a cost-capped run; a creator run that writes a skill; `cuse plugin defaults` then `/page-md`).
+loop.py was touched in two places only: budget() and the preset brief in the first message.
