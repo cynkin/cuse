@@ -295,3 +295,11 @@ Everyday Chrome falls CDP → extension → UIA/sight. Next: the owner ticks chr
 `python -m cuse --browser everyday "open example.com and read its heading"`; a grounding fixture
 (a spot with no edge region); posted keys on the own desktop. Designs: `vision-click.md`,
 `everyday-chrome.md`. Live goal by the driver clicked both targets (2 clicks, 0 misses) once cuse.toml had the screen toolset.
+
+## 23 Nov (Opus, side session): child sessions
+
+Delegated children are real sessions now (`docs/designs/child-sessions.md`). For the UI:
+`GET /api/sessions` rows have `parent` (id or null) and `children` (ids). The parent's event
+stream has `{"type": "child", "session", "n", "goal", "kind"}` the moment a child starts. Nest a
+child under its parent in the sidebar and link both ways. Old `sub/` children of older sessions
+are not migrated.
