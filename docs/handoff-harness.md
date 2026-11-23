@@ -303,7 +303,6 @@ CDP into the owner's running Chrome works (prompt-watcher fix). Sight: tool benc
 On the person's desktop, yes for clicks (no misses through screen_click); not for whole goals on
 the own desktop (app_open of a script there does nothing) or for keys by sight there. Next: those
 two, then a larger goal set while the PC stays unlocked.
-/^>>>>>>> origin/harness$/d
 ## 23 Nov (Opus, side session): child sessions
 
 Delegated children are real sessions now (`docs/designs/child-sessions.md`). For the UI:
@@ -311,3 +310,30 @@ Delegated children are real sessions now (`docs/designs/child-sessions.md`). For
 stream has `{"type": "child", "session", "n", "goal", "kind"}` the moment a child starts. Nest a
 child under its parent in the sidebar and link both ways. Old `sub/` children of older sessions
 are not migrated.
+
+## 24 Nov (Opus): looser limits, Phase A of the DSH comparison
+
+`docs/designs/looser-limits.md`, status in `docs/status/harness.md`. The owner now wants better
+results over minimal tokens.
+- Done:
+  - cost is the default guard;
+  - no step or time cap;
+  - new-token counting;
+  - 40k results;
+  - trim, not stub;
+  - no stage 0;
+  - 256k trigger;
+  - overflow retry;
+  - optional plan-first.
+- Next:
+  - Phase B (each needs a design first):
+    - no cache break when a tool set opens mid-run;
+    - fork sub-agents on the parent's prefix;
+    - measure reasoning_content, then decide. DeepSeek returns 400 without it, so stripping is
+      only possible inside a compaction.
+  - Phase C: programmatic tool calls, with each inner call gated. That is Fable's work (gate.py).
+- Open:
+  - web-login fails on the provenance rule (a password from the page into a secret field). The bench
+    task needs a way to supply the password, not a looser gate.
+  - A live run past 256k.
+  - A new installer, so the app gets these changes.
