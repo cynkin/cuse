@@ -438,3 +438,29 @@ bad-password counter before and after. The Cua v2 tasks then run through
 both arms: cuse's loop with only that arm's MCP tools (`deepseek:deepseek-flash`, text only). How
 cuse's MCP client hands cua's image blocks to a text-only driver is not checked yet: check it
 before that run.
+
+**Update, 24 Nov 17:12: the cua-driver arm runs.**
+- **Binary:** the owner chose the release binary. It is `cua-driver-rs-0.61.2-windows-x86_64-binary.zip`
+  from trycua/cua's GitHub release `cua-driver-rs-v0.61.2`, the clone's own version, and its SHA-256
+  matches the release's SHA256SUMS. It is kept in `C:\Users\Lohith\cua-release-0.61.2\`.
+- **How it ran:** `cua-driver mcp`, unelevated, telemetry and update checks off, no autostart.
+  Bounded mode needs `expires_after`, `idle_timeout`, and `resources.desktop.windows` (pid and
+  window) in its manifest. `scripts/bench_cua_h2h.py` now writes one manifest per window under test.
+- **The PC was still locked.** cua-driver reads windows behind the lock screen; cuse refuses to by
+  design. So only the cua arm has numbers so far (`runs/bench_cua_h2h/20261124-171230.json`; 3
+  cold, 10 warm):
+
+| Window | cua-driver cold / warm | Rows | Reply size | Images | cuse (bulk app_read, from `bench_reads`, unlocked) |
+|---|---|---|---|---|---|
+| Calculator | 1.07 / 1.04 s | 0 | 161 chars | 1 | 0.026 s, 34 controls |
+| Electron (Claude app) | 0.95 / 1.04 s | 221 | 27.4k chars | 1 | 0.16 s, 116 controls |
+| Edge | 0.57 / 0.55 s | 95 | 19.0k chars | 0 | 0.34 s, 287 controls |
+| Excel (450 cells) | 1.47 / 1.57 s | 183 | 17.3k chars | 1 | 0.58 s, 101 controls (outlined) |
+| Settings | did not open while locked | | | | 0.48 s |
+
+- **Calculator:** cua-driver at medium integrity sees no rows. That matches its own install note and
+  is unlike cuse's 34 controls.
+- **Not like for like yet:** the cuse figures are in-process reads, not MCP round trips, and were
+  taken unlocked. The fair rerun is `bench_cua_h2h.py --arms cuse,cua` on an unlocked PC, then the
+  Cua v2 tasks.
+- **Failed sign-ins:** 0 → 0.
