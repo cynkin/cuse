@@ -8,7 +8,7 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 - **Computer use next (24/25 Nov, `docs/designs/computer-use-next.md`).** Sections 1-8 are built,
   tested and pushed. Details are in `docs/status/harness.md` (24/25 Nov entry) and
   `docs/compare-computer-use.md` section 12.
-  - Open: the owner's click to live-check the elevated device worker.
+  - Elevated device worker: checked live on 24 Nov (two helper bugs found and fixed).
   - Done 24 Nov evening: the app bench (3/4), the screen bench (5/5), sight on the person's
     desktop (30/30), the MCP head-to-head, and the Cua v2 BenchLab tasks (section 12).
   - Next: cuse's background-condition disturbances (front changes, pointer).
