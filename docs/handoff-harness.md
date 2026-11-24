@@ -350,3 +350,22 @@ answered the reasoning question (case 2).
 - Open:
   - web-login and the provenance rule.
   - Forks in the UI: the copied part shown collapsed (UI session).
+
+## 24 Nov (Opus): Phase C built (run_code)
+
+`docs/designs/run-code.md` is built, attacked and reviewed by Opus in place of Fable. See its "As
+built" and "Review (no Fable)" sections and the status entry of the same date.
+- **State.**
+  - run_code is on for large models where the sandbox is available.
+  - The bench pass rate held (28/29, as before).
+  - Flash rarely writes programs, so no saving shows yet.
+- **Next:**
+  - A new installer, so the app gets Phases A to C (`cuse_tools.py` is not a data file in the
+    frozen build; run_code is off there for want of a plain Python).
+  - The two direct-call follow-ups from the review:
+    - a direct `web_fetch` whose address carries private text is never checked (a read does
+      not "leave");
+    - `provenance.verdict` matches named places by substring.
+- **Open:**
+  - web-login and the provenance rule.
+  - Forks in the UI.
