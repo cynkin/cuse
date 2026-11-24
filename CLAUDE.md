@@ -68,10 +68,12 @@ be undone.
   the owner out. One browser at a time. Check the counter around browser runs:
   `([ADSI]"WinNT://$env:COMPUTERNAME/$env:USERNAME,user").BadPasswordAttempts.Value`
 - Never stop a program by name; only processes a script started, by id.
-- The harness never elevates on its own and never clicks or avoids a Windows administrator prompt.
-  From 17 Nov the owner may tick "Allow administrator commands in this session": cuse then starts
-  its own helper, the owner clicks the one Windows prompt, and commands still pass the gate
-  (`docs/designs/bridge.md`, section 4). Without the tick, admin windows go to the owner.
+- Elevation (changed 24 Nov: the never-elevate rule is removed). With "Allow administrator
+  commands" ticked for a task, cuse starts its own admin helper, the owner clicks that one Windows
+  prompt, and cuse then runs admin commands, starts programs elevated and operates elevated windows
+  through the helper; every action still passes the gate (`docs/designs/bridge.md`, section 4;
+  `docs/designs/computer-use-next.md`). cuse never clicks, reads or auto-accepts a UAC prompt and
+  never turns off the secure desktop. Without the tick, admin windows go to the owner.
 - The agent stays in its working folder and never touches saved logins, credential stores or
   the owner's personal folders. `--yes` is for sandboxes only.
 - The bench approver refuses whatever a task does not list. Never loosen it to pass a task.
