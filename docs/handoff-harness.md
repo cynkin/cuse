@@ -337,3 +337,16 @@ results over minimal tokens.
     task needs a way to supply the password, not a looser gate.
   - A live run past 256k.
   - A new installer, so the app gets these changes.
+
+## 24 Nov (Opus): Phase B built
+
+`docs/designs/cache-forks.md` is built and tested. See the status entry of the same date. The probe
+answered the reasoning question (case 2).
+- Next:
+  - keep the PC awake while a run works, and do not count standby against the seconds budget. The
+    bench lost a night to it.
+  - Phase C: programmatic tool calls, gated per inner call (Fable).
+  - A new installer, so the app gets Phase A and B.
+- Open:
+  - web-login and the provenance rule.
+  - Forks in the UI: the copied part shown collapsed (UI session).

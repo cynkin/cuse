@@ -182,6 +182,27 @@ Which is better: DSH, because it has validated replay and an explicit signature.
 reasoning from old messages is not safe mid-run (it rewrites the prefix) but is free inside a stage-0/1
 rewrite that is already happening.
 
+### Probe (24 Nov)
+
+`scripts/probe_reasoning.py`, model `deepseek:deepseek-flash`, thinking on (high), ~5.4k-token history,
+turn 1 = tool call + final answer, both with reasoning (531 characters in all), then "Now add 1 to it."
+
+```
+turn-1 reasoning chars: 531
+A1: prompt=5499 cached=5248 completion=2
+A2: prompt=5499 cached=5248 completion=50
+B: prompt=5379 cached=5120 completion=21
+C: prompt=5499 cached=5248 completion=36
+CASE 2: billed and kept (A=5499 > B=5379, diff 120 tokens)
+```
+
+**Case 2: billed and kept.** Old reasoning counts in `prompt_tokens` (120 tokens for 531 characters) and
+the full history (A) is cached at 95% across the turn boundary, also right after B (C = A). Removing the
+reasoning (B) did not return 400 for earlier turns, but it changes the prefix, so it misses the cache
+from the first removed block (5120 cached vs 5248). So: keep it during normal steps; drop it only inside
+a compaction. Caveat: the reasoning here was short; the one-sample 29% in the app log is therefore not
+explained by the server dropping reasoning.
+
 ## 6. Programmatic and batched tool calls
 
 DSH: programmatic tool calling (PTC) exists but is disabled in the base config
