@@ -174,8 +174,27 @@ Every item is an addition. Effort is an estimate.
      | Checking cost per run, DeepSeek prices | $0.0026 | $0.0033 |
      | Share of the run's cost | 33% | 35% |
 
-     So the check is about a third of a run's cost. The bench with the check on and off decides
-     whether it pays for itself (`claude-code-adoption.md` §0).
+     So the check is about a third of a run's cost.
+   - **Bench, 24 Nov evening:** DeepSeek Flash, mixed and hard sets, one run each.
+
+     | Set | Check on: pass | Cost | Median s | Check off: pass | Cost | Median s |
+     |---|---|---|---|---|---|---|
+     | mixed | 7/8 | $0.131 | 55 | 8/8 | $0.062 | 31 |
+     | hard | 11/13 | $0.119 | 42 | 13/13 | $0.076 | 26 |
+     | both | 18/21 | $0.250 | | 21/21 | $0.138 | |
+
+     - With the check off, the run lost no passes and made no false "done". It cost 45% less and was
+       about 40% faster.
+     - The three failures with the check on were:
+       - mixed-two-categories gave up after 13 asks;
+       - hard-form-retry submitted twice;
+       - hard-compaction never compacted.
+
+       None of them was a false "done" caught by the check.
+     - One run per arm is noisy, but nothing favours the check. Following the owner's decision,
+       `[limits] review` now defaults to 0 (off) and stays as a switch.
+     - The `search_text` change landed while the bench ran. With no new options used, it gives the
+       same output as before.
    - **Is it worth it?** It is the one guard against a false "done", which is the costliest failure
      for a person who is away. At about a quarter of a run that is already cheap, keep it. To lower
      it: skip the forked review when the quick pass is sure, as the code already does, and keep the
