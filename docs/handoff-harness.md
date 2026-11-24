@@ -9,10 +9,11 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
   tested and pushed. Details are in `docs/status/harness.md` (24/25 Nov entry) and
   `docs/compare-computer-use.md` section 12.
   - Open: the owner's click to live-check the elevated device worker.
-  - Open: an unlocked PC to rerun `bench_harness --set app` and `--set screen` and the
-    person-desktop sight bench.
-  - Open: the cua-driver binary, which needs VS's Spectre-mitigated libs or a release download, for
-    `scripts/bench_cua_h2h.py` and the Cua v2 tasks.
+  - Done 24 Nov evening: the app bench (3/4), the screen bench (5/5), sight on the person's
+    desktop (30/30), the MCP head-to-head, and the Cua v2 BenchLab tasks (section 12).
+  - Next: cuse's background-condition disturbances (front changes, pointer).
+  - Next: a cua-driver standard-mode rerun.
+  - Next: `npm ci` for the CDB-G02 and CDB-G03 apps.
 
 - **Head-to-head bench (22 Nov).** `scripts/bench_h2h.py` (design `docs/designs/h2h-bench.md`): ten tasks standing
   for OSWorld, WindowsAgentArena, WebVoyager/WebArena, Terminal-Bench and tau-bench, run on cuse and, by hand, on

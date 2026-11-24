@@ -464,3 +464,64 @@ before that run.
   taken unlocked. The fair rerun is `bench_cua_h2h.py --arms cuse,cua` on an unlocked PC, then the
   Cua v2 tasks.
 - **Failed sign-ins:** 0 → 0.
+
+**Update, 24 Nov evening: the PC unlocked; both arms run like for like.**
+
+*Read speed through MCP on both sides* (`runs/bench_cua_h2h/20261124-184637.json` and
+`-184722.json`; cold is the median of 3 fresh servers, warm the median of 10 reads):
+
+| Window | cuse (`cuse.mcp_device`) cold / warm, rows, chars | cua-driver cold / warm, rows, chars, images |
+|---|---|---|
+| Settings | 0.85 / 0.35 s, 44 rows, 1.8k | 1.01 / 0.94 s, 92 rows, 9.2k, 1 |
+| Calculator | 0.25 / 0.13 s, 34 rows, 0.9k | 0.76 / 0.70 s, 42 rows, 3.5k, 1 |
+| Electron (Claude app) | 0.20 / 0.16 s, 121 rows, 5.6k | 0.88 / 0.83 s, 221 rows, 27.4k, 1 |
+| Edge | 0.32 / 0.17 s, 66 rows, 3.8k | 0.59 / 0.56 s, 95 rows, 19.0k, 0 |
+| Excel (450 cells) | 1.30 / 0.70 s, 101 rows (outlined), 3.3k | 1.07 / 1.08 s, 183 rows, 17.3k, 1 |
+
+- **Speed:** cuse is 2-5x faster per read everywhere except a cold Excel read.
+- **Reply size:** cuse's replies are 4-7x smaller, so fewer driver tokens.
+- **Rows:** cua-driver names more rows, because cuse outlines large parts of a window.
+- **Calculator:** cua-driver sees 42 rows on an unlocked PC; on the locked PC it saw 0.
+- **Own desktop on:** not applicable to this measure. cuse's own desktop lists only the windows on
+  that desktop, and the windows under test were on the person's. Every read was refused as
+  "not listed", which is correct.
+
+*Cua Driver Bench v2, Windows port.* One run per task, background condition, the same driver for
+both arms: `deepseek:deepseek-flash` in cuse's loop with only that arm's MCP tools. cuse's arm went
+through `cuse.mcp_device` (mode goal); cua-driver's ran bounded, with a manifest for BenchLab and
+the display. The GUI-only guard and sentinel ran in every trial. Rows are in
+`C:\Users\Lohith\cdb-run\out`.
+
+| Task | cuse: checker | cuse: disturbed | cua-driver: checker | cua-driver: disturbed |
+|---|---|---|---|---|
+| MB-09 drag reorder | fail | front 1, key loss | fail | no |
+| MB-10 hover toolbar | **pass** | front 1, pointer | fail (timeout) | pointer |
+| MB-11 tooltip | fail (timeout) | front 1, pointer | fail | pointer |
+| IR-01 form with prompt | **pass** | front 3, pointer | fail | clipboard |
+| IR-02 banner over button | **pass** | front 1, clipboard | fail | no |
+| IR-03 save prompt | fail (timeout) | 1 key leaked, pointer | fail (timeout) | front 1, pointer |
+| IR-04 cookie overlay | fail | front 3, pointer | fail | no |
+| **Checker passes** | **3/7** | | **0/7** | |
+| **Full passes (undisturbed)** | **0/7** | | **0/7** | |
+
+What this shows:
+- **cuse completes more:** 3 of 7 tasks against 0, with no wrong-target clicks.
+- **cuse disturbs the person in the background condition.** It brings BenchLab forward, and the
+  sight route moves the real pointer. That is the work section 3 began, and it is not done. The
+  next fix to make: keep the front with the person in trials like these, and prefer posted input
+  over the borrowed pointer.
+- **cua-driver's 0/7 is not its fair score.** Even with BenchLab and the display in its manifest,
+  bounded mode refused part of its own observation (15 refusals in MB-09). Its published Windows
+  run used standard mode. A standard-mode rerun is needed before cua-driver's completion is
+  judged.
+- **The guard's first attempt** counted the runner's own `bash` as a side door, so the runner was
+  moved to PowerShell, started outside each trial.
+- **Not run:** CDB-G02 and CDB-G03 need `npm ci` for their Electron apps. CDB-G04 needs Chrome, so
+  it was not run under the browser rules.
+- **Failed Windows sign-ins:** 0 throughout.
+
+*cuse's own benches, unlocked:*
+- **App:** 3/4. app-calculator, which failed before, now passes. app-editor-save is the old open
+  fail: it writes the file with a file tool.
+- **Screen:** 5/5 (canvas-page skipped: it needs a visible browser).
+- **Sight on the person's desktop:** 30/30, median 0.82 s (baseline 30/30). No loss.
