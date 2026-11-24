@@ -391,3 +391,50 @@ turns; wrong clicks; false "done" claims; gate prompts and refusals; failed Wind
 
 **Report.** k/n with Wilson intervals per arm and task; a table per metric; every miss explained
 from the logs.
+
+---
+
+## 12. Head-to-head, 24 Nov 2026: built, partly run, cua-driver arm blocked
+
+`computer-use-next.md` sections 1-8 are built (as built: that file's last section). The section-11
+test was started; this is what ran and what could not.
+
+**Could not run yet, and why.**
+- **The cua-driver arm.** `cargo build --release -p cua-driver --locked` at 0c4e933 fails in the
+  build script of `msvc_spectre_libs` 0.1.3. `regorus`, its policy engine, needs it, and it panics
+  because Visual Studio's Spectre-mitigated MSVC libraries are not installed. Two ways on, both the
+  owner's call:
+  - add the VS component "MSVC ... Spectre-mitigated libs" (system-wide tooling);
+  - approve downloading the matching release binary from GitHub.
+
+  Rustup did fetch the clone's pinned toolchain (1.97.1) into the user profile, because the clone
+  carries a `rust-toolchain.toml`. Nothing of cua-driver was run.
+- **Every task that needs the person's desktop.** The PC was locked during the run (owner away).
+  cuse refuses every read and input there (`[refused: secure_desktop]`), which is correct. The
+  Cua v2 tasks, the six desktop bench tasks and the person-desktop sight bench wait for an
+  unlocked session. `bench_harness --set app` ran and gave 0/4: every task refused on the lock, and
+  the runs gave up honestly.
+
+**What ran (cuse only).**
+
+| Measure | Result |
+|---|---|
+| Read speed, bulk against the old walk (`scripts/bench_reads.py`, median of 10 cold reads, OCR off, same controls) | Electron (Claude app) 0.16 s vs 1.15 s; Edge 0.34 vs 0.64; Excel (450 cells) 0.58 vs 1.51; Calculator 0.026 vs 0.058; Settings 0.48 vs 0.55 |
+| Warm reads | Bulk wins everywhere except Excel, where the walk skips folded regions. A folded window is now walked live, so warm is 0.34 vs 0.34 |
+| Calculator from a medium-integrity process | 34 controls. cua-driver's claim of about one element (section 4's note) does not hold here |
+| Sight bench, cuse's own desktop, PC locked, 30 clicks | 29/30: text 20/20, marks 9/9, one grounding miss in empty space, 0 clicks on a wrong target (baseline 29/30). After a fix: the first run had one wrong mark pick (17/18), because the 64 → 400 answer cap had also reached mark picks. Picks keep 64 now |
+| Isolated browser, live start | Seeded profile, deleted after; BadPasswordAttempts 0 → 0 |
+| Failed Windows sign-ins over the whole session | 0 |
+
+**Ready to run, once unblocked.** `scripts/bench_cua_h2h.py --cua <cua-driver.exe>` reads the same
+windows through both MCP servers:
+- **cuse:** `python -m cuse.mcp_device --mode goal --toolsets app`;
+- **cua-driver:** `cua-driver mcp`, bounded, with a manifest of its read and desktop-input tools
+  only. Telemetry and update checks are off; it runs unelevated with no autostart.
+
+For each read it records cold and warm seconds, reply characters, images and rows named, and the
+bad-password counter before and after. The Cua v2 tasks then run through
+`launch\windows_session.py` with both servers in an `--mcp-config` file, and the same driver for
+both arms: cuse's loop with only that arm's MCP tools (`deepseek:deepseek-flash`, text only). How
+cuse's MCP client hands cua's image blocks to a text-only driver is not checked yet: check it
+before that run.
