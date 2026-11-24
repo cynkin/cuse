@@ -74,6 +74,12 @@ be undone.
   through the helper; every action still passes the gate (`docs/designs/bridge.md`, section 4;
   `docs/designs/computer-use-next.md`). cuse never clicks, reads or auto-accepts a UAC prompt and
   never turns off the secure desktop. Without the tick, admin windows go to the owner.
+- CAPTCHAs and bot checks (changed 24 Nov): handed to the owner by default. With the Settings
+  switch or the task's tick on, every agent of the run solves every kind with its own tools
+  (`browser_look`, `browser_point`), hidden browser and sub-agents included; it asks only for
+  codes, e-mail checks, payments and sign-ins not in the vault; never an outside solving service
+  (`docs/designs/captcha.md`). Tests and benches use local pages only, never a live third-party
+  CAPTCHA.
 - The agent stays in its working folder and never touches saved logins, credential stores or
   the owner's personal folders. `--yes` is for sandboxes only.
 - The bench approver refuses whatever a task does not list. Never loosen it to pass a task.
