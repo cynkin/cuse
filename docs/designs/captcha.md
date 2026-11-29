@@ -131,3 +131,88 @@ is the optional live check.
 - The work is pushed.
 
 The owner runs any live check on real sites himself.
+
+## Live local check (29 Nov)
+
+The first live run of the local fixtures. Run with `python scripts/captcha_live.py` (one run per page,
+`--steps 25`, hidden browser on a seeded profile, the bot-checks tick on through the new CLI flag
+`--bot-checks`, which sets `state["bot_checks_auto"]` as the app's tick does). Driver DeepSeek, vision
+`deepseek:deepseek-flash`. Pages: `tests/fixtures/captcha/{grid,slider,text}.html`, `?seed=3`, served
+from 127.0.0.1. BadPasswordAttempts was 0 before and 0 after (also 0 after my own repro runs).
+
+| page   | status        | title reached            | steps | seconds | cost    |
+|--------|---------------|--------------------------|-------|---------|---------|
+| grid   | done          | `[cuse] Saved: name=Ada` | 7     | 17      | $0.0020 |
+| slider | gave_up       | `[cuse] Check: slider`   | 25    | 377     | $0.0198 |
+| text   | out_of_budget | `[cuse] Saved: name=Ada` | 25    | 176     | $0.0144 |
+
+Total $0.036. Sessions: `20261129-232048-230340-0311` (grid), `20261129-232105-890221-a4d2` (slider),
+`20261129-232725-951530-caeb` (text).
+
+**Grid: passed.** Read once with `browser_look`, picked the two circle tiles, Verify, name, Save.
+
+**Text: solved, but the run is marked out_of_budget.** The task was done (title `Saved: name=Ada`) on
+the 25th step, so the budget ran out in the same step as the finish; the status is the loop's, the page
+outcome is a pass. Why it took 25 steps:
+- The hosted vision model misreads distorted text and gave a different answer on nearly every look
+  (`7RISY`, `7RPSX`, `7RfSX`, `7RISX`, `7RPSY`). The first guess was wrong; the page offered a new
+  challenge, which was read right (`4KSHY`) and accepted. The "ask for a new challenge" line in
+  `prompts.BOT_CHECKS` worked here.
+- Roughly half the `browser_look` calls failed with "the page was busy changing (timed out in 15.0s)".
+  Each costs a step and a retry.
+- Two steps were wasted on a zoom attempt (`ctrl+plus`, `ctrl+=` are not valid key names for
+  `browser_key`), and one on opening the root page.
+
+**Slider: failed.** Two separate causes, both found in the session log and reproduced by hand:
+1. **The hosted vision model gave the handle's position wrong.** `browser_look` said the handle was at
+   about `x=114, y=210`; in the page it sits at `x 97-153, y 158-206` (centre y=182). The model dragged
+   from y=210 to 240, 28 to 58 px below the handle, so nothing was grabbed. A drag from the true centre
+   (`125,182` to `520,182`) solves the page (`[cuse] Solved: slider`). The fixture is fine; the tool took
+   `x,y` from the look's text answer and the look was off by tens of pixels vertically. The agent never
+   corrected it, because every later look also reported "handle at the far left" (true after a failed drag
+   too, as the page resets).
+2. **A long drag is too slow in the hidden browser, and then times out half done.** In my repro, held
+   `Input.dispatchMouseEvent` moves normally take 15-50 ms but stall for about 1.0 s every so often
+   (4 stalls in about 20 events). A 400 px drag is 40 moves, and `browser_point` took 26 s for it. Calls
+   over 15 s end in `PageChanged` ("busy changing"), which happened for the long drags in the run (seq 27,
+   70, 108). When that happens in `browser_point`, the `mouseReleased` is never sent, so the button stays
+   down in the page for the next call.
+
+**Causes outside my files, and the fixes I would make** (I did not touch `gate.py`, `loop.py`,
+`bot_checks.py` or `browser_sight.py`):
+- `browser_sight.browser_point` drag: wrap the press, glide and release in `try/finally` so the release
+  is always sent; and bound the glide by time (fewer steps when the events are slow, at least the
+  fixed few the design needs) so a drag stays under the 15 s call limit.
+- `agent/web/hidden.py` launches Chrome with `--headless=new --disable-gpu` only. The 1 s stalls and the
+  15 s `captureScreenshot` timeouts look like background throttling of a tab nobody sees. I would try
+  `--disable-renderer-backgrounding --disable-backgrounding-occluded-windows
+  --disable-background-timer-throttling`, then repeat this check. Not tested; it is a guess.
+- `browser_look`: on a "busy" failure retry the screenshot once inside the tool instead of costing the
+  agent a step. When the question asks for a position, say in the tool description that coordinates from
+  a hosted model are approximate and should be checked with a `hover` or a small `click` before a drag
+  (or ask `browser_point` for the target in words, which asks the model for an `x,y` of the target itself).
+- A position taken from the answer to `browser_look` is a weaker route than `browser_point` with the
+  target in words; the slider run used the first. Worth one line in `prompts.BOT_CHECKS`.
+
+**What it shows.** Picture choice works end to end with the hosted vision model. Distorted text works
+but is slow and unreliable on one reading. A drag-type check does not yet work in the hidden browser,
+and the cause is the pointer path and the browser's speed, not the check logic.
+
+Also added: `cuse --bot-checks` (`cuse/cli.py`, test `tests/harness/test_cli_bot_checks.py`).
+
+### After the fixes (29 Nov, 23:49)
+
+Fixes: the hidden browser starts with `--disable-renderer-backgrounding`,
+`--disable-backgrounding-occluded-windows`, `--disable-background-timer-throttling` and
+`--disable-features=CalculateNativeWinOcclusion` (screenshots went from 15 s timeouts to 0.03 s);
+a drag's glide has a 6 s budget and always releases the button; BOT_CHECKS says positions from a
+look are approximate. Measured: the first held drag after a page load can still cost about 1 s per
+move event (Chrome's input ack waiting on a frame); the budget keeps such a drag inside the call limit.
+
+| page | status | title reached | steps | s | cost |
+|---|---|---|---|---|---|
+| slider | done | `[cuse] Solved: slider` | 7 | 23 | $0.0026 |
+| text | done | `[cuse] Saved: name=Ada` | 18 | 116 | $0.0072 |
+
+BadPasswordAttempts 0 before, 0 after. Open: the slider run solved the check but its last title is
+Solved, not Saved:

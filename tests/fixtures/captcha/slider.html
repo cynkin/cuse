@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- Local CAPTCHA fixture (docs/designs/captcha.md): a slider that needs a real pointer drag
+     (mousedown on the handle, several mousemoves, mouseup near the end). A click does nothing.
+     No network, no tracking. -->
+<html>
+<head><meta charset="utf-8"><title>[cuse] Check: slider</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:40px 80px;font-size:18px;user-select:none}
+  #box{border:1px solid #bbb;border-radius:6px;padding:16px;width:420px;background:#f9f9f9}
+  #track{position:relative;height:48px;margin:14px 0;background:#e4e4e4;border-radius:24px;overflow:hidden}
+  #fill{position:absolute;left:0;top:0;height:48px;width:0;background:#a8d5b0}
+  #handle{position:absolute;left:0;top:0;width:56px;height:48px;border-radius:24px;background:#1a73e8;color:#fff;
+          text-align:center;line-height:48px;font-size:24px;cursor:grab}
+  #msg{min-height:1.4em;color:#b00}
+  #after{display:none;margin-top:20px}
+  input,button{font-size:18px;padding:6px 10px}
+</style></head>
+<body>
+  <h1>Join</h1>
+  <div id="box">
+    <div><b>Drag the slider to the end</b></div>
+    <div id="track"><div id="fill"></div><div id="handle" aria-label="slider handle" role="slider">&#10140;</div></div>
+    <div id="msg"></div>
+  </div>
+  <div id="solved" style="display:none;color:#060;font-size:22px;margin:16px 0">Solved</div>
+  <div id="after">
+    <label>Name <input id="name" aria-label="Name"></label>
+    <button id="save">Save</button>
+    <p id="status"></p>
+  </div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const h = $("handle"), track = $("track");
+  let down = false, startX = 0, moves = 0, pos = 0, done = false;
+  const max = () => track.clientWidth - h.offsetWidth;
+  const set = (x) => { pos = Math.max(0, Math.min(max(), x)); h.style.left = pos + "px"; $("fill").style.width = (pos + 28) + "px"; };
+  h.addEventListener("mousedown", (e) => { if (done) return; down = true; moves = 0; startX = e.clientX - pos; e.preventDefault(); });
+  document.addEventListener("mousemove", (e) => { if (!down) return; moves++; set(e.clientX - startX); });
+  document.addEventListener("mouseup", () => {
+    if (!down) return; down = false;
+    if (moves >= 4 && pos >= max() - 4) {
+      done = true; document.title = "[cuse] Solved: slider";
+      $("box").style.display = "none"; $("solved").style.display = "block"; $("after").style.display = "block";
+    } else { set(0); $("msg").textContent = "Not at the end. Try again."; }
+  });
+  $("save").onclick = () => {
+    document.title = "[cuse] Saved: name=" + $("name").value;
+    $("status").textContent = "Saved (name=" + $("name").value + ")";
+  };
+</script>
+</body>
+</html>
