@@ -85,6 +85,22 @@ kind of check (`no-hardcoding.md`).
   - Its gate facts are the page's (`_page_facts`), as for `browser_scroll`.
 - **Desktop windows:** a check in a desktop window uses the existing `screen_click` and `screen_drag`.
 
+## Vision model
+
+`models.vision` may name an Ollama model or a hosted one that reads images (for example
+`deepseek:deepseek-flash`). The first usable entry of the role is the one used (`system.vision_choice`);
+the role is read on its own, never falling back to the driver.
+- **Ollama:** unchanged (`ollama.generate`, `agent.vision.locate`).
+- **Hosted:** `browser_look` sends the shot and the question through cuse's own model layer
+  (`llm.Model`, one image part plus one text part). `browser_point` with words asks for the target's
+  centre as exactly `x,y` in the picture's pixels and states the picture's size in the prompt (width
+  capped at `sight.model_width`). The reply is parsed strictly; anything else, or a point outside the
+  picture, is refused with a line telling the agent to rephrase or give `x,y`. The point is scaled back
+  to the shot, divided by the device-pixel ratio, and goes down the same eased pointer path.
+- The picture goes to that one model only, never down a chain to another provider.
+- `system.available()` counts a hosted vision model as ready without pinging a host. The desktop
+  `look` tool uses the same choice.
+
 ## What it does not do
 
 - No paid or outside solving service, and no human-solver farm. Nothing about the check leaves
