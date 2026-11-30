@@ -12,7 +12,7 @@ Branch `harness`. The repository is private.
 4. The design of whatever you are about to build, in `docs/designs/`:
    `app.md`, `terminal.md`, `hooks.md`, `mcp.md`, `session-search.md`, `gaps.md`,
    `local-models.md`, `local-harness.md`, `distribution.md`, `next-features.md`,
-   `app-controls.md`, `parity.md`, `mobile.md`, `sandbox.md`, `conversation.md`,
+   `app-controls.md`, `parity.md`, `mobile.md`, `phone-app.md`, `sandbox.md`, `conversation.md`,
    `live-view.md`, `platform.md`, `bridge.md`, `verification.md`, `core-next.md`.
 
 The idea to hold on to: more freedom for the agent than any other harness, with stronger
@@ -27,7 +27,7 @@ be undone.
   "Done when" section. If you change the behaviour, change the design in the same commit.
 - **Four tiers (from 16 Nov).** Each tier does only what the tier below cannot.
   1. **Fable (lead):** designs, and builds or reviews the crucial parts itself: anything in
-     `gate.py`, `approve.py`, `hooks.py`, `mcp.py`, `sandbox/`, `app/remote.py`, and any design
+     `gate.py`, `approve.py`, `hooks.py`, `mcp.py`, `sandbox/`, `app/remote.py`, `app/phone_router.py`, `app/relay_client.py`, `relay/`, and any design
      a weaker model would get wrong. Reads every diff that touches those before a commit.
   2. **Opus (second planner):** takes one design, reads the code it touches, splits it into
      jobs with files that do not overlap, writes a brief per job, hands them to Sonnet,

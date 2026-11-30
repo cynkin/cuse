@@ -78,3 +78,10 @@ def test_terminal_view_gets_the_ticks(monkeypatch):
                                   goal=["x"], resume=None, sign_ins=False, admin=True, bot_checks=True)
     cli.terminal(args, Config(), None)
     assert seen["ticks"] == {"admin_auto": True, "bot_checks_auto": True, "visible": True}
+
+
+@pytest.fixture(autouse=True)
+def _a_key_is_set(monkeypatch):
+    """These tests are about runs, not first run (test_cli_firstrun.py): a key counts as set."""
+    from cuse.tui import firstrun
+    monkeypatch.setattr(firstrun, "needs_key", lambda cfg: False)

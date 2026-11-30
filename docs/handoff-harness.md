@@ -5,6 +5,14 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 
 ## State
 
+- **The phone app (1 Dec, `docs/designs/phone-app.md`).** Built and tried end to end on this PC:
+  the relay Worker (`relay/`), the laptop's relay client, the phone router (every desktop route
+  classified), the desktop UI over the relay (`transport.js`), the Capacitor Android project
+  (`phone/`, `phone/build-apk.ps1` gives a debug APK). Its "As built" section lists what was tried
+  and what was not. Next: the owner deploys the relay (`relay/README.md`) and installs the APK;
+  then "Stay connected" notifications and APK updates from the laptop (section 7, steps 5-6);
+  then, with the owner's yes, remove the tunnel and the old PWA.
+
 - **Computer use next (24/25 Nov, `docs/designs/computer-use-next.md`).** Sections 1-8 are built,
   tested and pushed. Details are in `docs/status/harness.md` (24/25 Nov entry) and
   `docs/compare-computer-use.md` section 12.
