@@ -11,7 +11,9 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
   (`test_10a_clipboard`, which also fails on the commit before: the PC's clipboard was held). Under
   WSL (`cuse-ubuntu`, a new distro on `D:`) the Linux gate tests pass 217 of 217 and no other gate
   test got worse. Reviewed by an Opus subagent (Fable was out of credits); its three must-fix
-  findings are fixed. Fable may still read it when it has credits. Next: phase 1 of the design.
+  findings are fixed. Fable may still read it when it has credits. OCR on Linux (section 5d: RapidOCR, then Tesseract) and
+  `scripts/install-linux.sh` are built; the installer passes in `cuse-ubuntu`, its pacman branch is
+  untried until the owner runs it on Arch. Next: phase 1 of the design.
   Status: `docs/status/ubuntu.md`, "Gate (1 Dec)" and "The WSL machine".
 - **The phone app (1 Dec, `docs/designs/phone-app.md`).** Built and tried end to end on this PC:
   the relay Worker (`relay/`), the laptop's relay client, the phone router (every desktop route
