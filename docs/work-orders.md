@@ -152,6 +152,10 @@ against constrained; add both rows to `docs/status/local-models.md`. Then the fi
 
 ## W3 Ubuntu
 
+Done 16 Nov (`docs/status/ubuntu.md`). The rest of Linux (Ubuntu, Arch, WSL: the gate's Linux
+folders, the browser, desktop apps over AT-SPI, the services, packages) is planned in
+`docs/designs/linux.md`, section 9 for the order.
+
 **Read:** `docs/status/terminal.md` section "Ubuntu" (the eight changes, with file and line).
 
 **Steps:** make exactly those eight changes. `registry.load()` keeps `{module: reason}` for a
