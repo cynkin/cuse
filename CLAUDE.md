@@ -45,6 +45,10 @@ be undone.
 - **Finish means run.** Tests, then a live run or the bench, then update `docs/status/` and the
   handoff, then commit and push. `git add -A -- . ':(exclude)@AutomationLog.txt'`.
 - **No rule may name a bench task, a site or an app** (`docs/designs/no-hardcoding.md`).
+- **Claude tooling** (`.claude/`): skills `finish`, `gate-change`, `wsl-test`, `new-design` hold the
+  procedures above; `.claude/hooks/cuse_hooks.py` refuses the commands this PC has punished before
+  (kill by name, fresh browser profiles, `python -` heredocs, bare `wsl.exe`, long commands) and
+  compiles every edited `.py`. If a guard is wrong, fix the guard; never work around it.
 
 ## Layout
 
