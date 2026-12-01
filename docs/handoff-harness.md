@@ -5,6 +5,14 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 
 ## State
 
+- **Linux (1 Dec, `docs/designs/linux.md`).** Design committed. Section 2 (the gate on Linux and
+  WSL) is built and committed: `cuse/platform_paths.py`, changes in `cuse/gate.py` and
+  `agent/hands/risk.py`, `tests/harness/test_gate_linux.py`. Windows suite: 3083 passed, 1 failed
+  (`test_10a_clipboard`, which also fails on the commit before: the PC's clipboard was held). Under
+  WSL (`cuse-ubuntu`, a new distro on `D:`) the Linux gate tests pass 217 of 217 and no other gate
+  test got worse. Reviewed by an Opus subagent (Fable was out of credits); its three must-fix
+  findings are fixed. Fable may still read it when it has credits. Next: phase 1 of the design.
+  Status: `docs/status/ubuntu.md`, "Gate (1 Dec)" and "The WSL machine".
 - **The phone app (1 Dec, `docs/designs/phone-app.md`).** Built and tried end to end on this PC:
   the relay Worker (`relay/`), the laptop's relay client, the phone router (every desktop route
   classified), the desktop UI over the relay (`transport.js`), the Capacitor Android project
