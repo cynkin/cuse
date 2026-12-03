@@ -5,6 +5,18 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 
 ## State
 
+- **Research pane (3 Dec, `docs/designs/research-pane.md`).** Built by an Opus subagent and
+  reviewed by the session lead: the browser pane became a Browser / Search / Crawl / Data / Sources
+  workspace, with new tools `web_crawl` (robots.txt, delay, page cap, same site by default) and
+  `web_extract` (tables, JSON-LD, meta, selector records; every row has `_source`; JSON and CSV).
+  The person can use the pane: during a run through Take over, after which the model gets a note
+  (URL, title, tabs, searches; never typed text); with no run, the pane opens its own isolated,
+  seeded browser and offers "Continue from <host>" to the next request. Gate-related changes:
+  seven new routes `LAPTOP_ONLY` in `phone_router.py`, and the pane note enters the run as a
+  reminder, not as the person's words. Tests pass (see status). Not run live: no real model
+  has called the tools, and the pane's own Chrome is untested. Known gap: with `same_site=false`
+  the gate judges only the start address, as with `web_fetch` redirects.
+  Screens are in `docs/screens/research-pane/`.
 - **Linux (1 Dec, `docs/designs/linux.md`).** Design committed. Section 2 (the gate on Linux and
   WSL) is built and committed: `cuse/platform_paths.py`, changes in `cuse/gate.py` and
   `agent/hands/risk.py`, `tests/harness/test_gate_linux.py`. Windows suite: 3083 passed, 1 failed

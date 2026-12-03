@@ -13,7 +13,7 @@ Branch `harness`. The repository is private.
    `app.md`, `terminal.md`, `hooks.md`, `mcp.md`, `session-search.md`, `gaps.md`,
    `local-models.md`, `local-harness.md`, `distribution.md`, `next-features.md`,
    `app-controls.md`, `parity.md`, `mobile.md`, `phone-app.md`, `sandbox.md`, `conversation.md`,
-   `live-view.md`, `platform.md`, `bridge.md`, `verification.md`, `core-next.md`, `linux.md`.
+   `live-view.md`, `platform.md`, `bridge.md`, `verification.md`, `core-next.md`, `linux.md`, `research-pane.md`.
 
 The idea to hold on to: more freedom for the agent than any other harness, with stronger
 safety. Block harmful targets, not initiative; ask the person only where a wrong guess cannot
