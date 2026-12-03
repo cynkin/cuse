@@ -10,6 +10,16 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; [ -x \"$py\" ] || py=python3; \"$py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/ui_token_lint.py\" hook",
+            "timeout": 15
+          }
+        ]
       }
     ],
     "PostToolUse": [
