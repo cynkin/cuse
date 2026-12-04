@@ -18,9 +18,16 @@ def may_solve(state: dict, switch: bool = False, locks: dict | None = None) -> s
 
 
 def switch_on(config) -> bool:
-    """The Settings switch: [limits] bot_checks = 1."""
+    """The Settings switch: [limits] bot_checks = 1; or policy.toml [approval] captcha = "allow"
+    (free mode included, docs/designs/free-mode.md)."""
     try:
-        return int(config.limit("bot_checks") or 0) != 0
+        if int(config.limit("bot_checks") or 0) != 0:
+            return True
+    except Exception:
+        pass
+    try:
+        from . import policy
+        return policy.mode("captcha", config) == "allow"
     except Exception:
         return False
 

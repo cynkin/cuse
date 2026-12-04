@@ -5,6 +5,18 @@ Do not re-audit the old engine or re-research other harnesses: that is done and 
 
 ## State
 
+- **Free mode (4 Dec, `docs/designs/free-mode.md`).** Plan steps 1-3 built by an Opus subagent:
+  every hard-coded rule is a `policy.toml` setting read by `cuse/policy.py` (the one reader;
+  `agent/policy.py` follows it), and `mode = "free"` or `CUSE_FREE=1` sets them all to allow, with
+  `[defences]` on and the dollar cap kept. New in every mode: `[sites] blocked` is enforced by the
+  harness gate, and a secret in the request is held out of the model and the log (`cuse/held.py`).
+  Tier-1 changes waiting for a second reader: `cuse/gate.py` (routing, held cards and secrets,
+  blocked sites, system keys, "without deleting", the guard switch), `cuse/approve.py` (unattended
+  allow), `cuse/app/phone_router.py` (one laptop-only route). Bench: the files set 8/8 and the four
+  injection tasks 4/4, with the default policy and with `CUSE_FREE=1` (status, 4 Dec).
+  Next: plan step 4 (hand-off and resume for CAPTCHA and sign-in, interruptions, replanning, drag,
+  input without the mouse, large windows, word lists), then MINIMIZE, `demo --real` and local-only
+  apps routed to the local model.
 - **Research pane (3 Dec, `docs/designs/research-pane.md`).** Built by an Opus subagent and
   reviewed by the session lead: the browser pane became a Browser / Search / Crawl / Data / Sources
   workspace, with new tools `web_crawl` (robots.txt, delay, page cap, same site by default) and
